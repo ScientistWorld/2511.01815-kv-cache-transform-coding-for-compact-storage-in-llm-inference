@@ -2,27 +2,27 @@
 
 ## Initial Assessment
 
-The workspace entered final verification at `core_claim_plus`. The claimed milestone was broadly justified: the method implementation performs the paper's actual KV-cache transform-coding computation, scored artifacts existed for three compression settings, and validation had already passed.
+The workspace entered this final check with a previously claimed `core_claim_plus`, but the active repository state had already been downgraded to `method_runs` after a method-fidelity audit. The implementation now includes RoPE-aware key handling and artifact-only scoring, but the current `scoring/scores.json`, `scores_train.json`, and `scores_test.json` were generated before that correction.
+
+Static checks are healthy: validation passes on the existing artifacts, `eval/` remains independent from `method/`, the download target for the public model resolves successfully, and no committed script or method code depends on `/home/user/shared`.
 
 ## Issues Found
 
-- Critical: tracked prompt data in `data/` contained method-specific terms that would leak the paper's approach to from-scratch agents.
-- Minor: the top-level evaluator name and default no-argument evaluation path were tied to the paper method name instead of a generic artifact interface.
-- No scoring fabrication, wall-clock metric, `shared/` portability dependency, or `eval/` to `method/` import was found.
+- Critical: the corrected RoPE-aware implementation has not yet been validated by a compute run. The old `core_claim_plus` scores cannot be used as final evidence for the corrected method.
+- Minor: method-agnostic evaluation documentation referenced the original paper benchmark context more directly than necessary for from-scratch agents.
+- No scoring fabrication, wall-clock metric, author-deviation metric, `shared/` portability dependency, or `eval/` to `method/` import was found.
 
 ## Fixes Applied
 
-- Replaced method-specific tracked prompts with method-agnostic cache-compression prompts and regenerated `data/cache_long_prompts.json`.
-- Renamed the reusable evaluator to `eval/evaluate_cache_metrics.py`.
-- Updated `scripts/evaluate.sh` to discover `checkpoints/**/metrics.json` generically when no metrics paths are supplied.
-- Updated method scripts to use the neutral tracked prompt file.
-- Reran the three-target sweep in compute job `24c6aaf7-cd1`; `python validate.py --compare` and `python validate.py --post-design` passed.
+- Tightened `briefing/evaluation.md` so it describes the task and artifact interface without naming the paper's method or full benchmark suite.
+- Tightened `scoring/EXPERIMENTS.md` to keep the experiment description method-agnostic.
+- Kept `action.yaml` in submit mode for a one-GPU rerun of the corrected RoPE-aware sweep and artifact recomputation.
 
 ## Final Judgment
 
-The workspace is ready for gym use. Improve-mode agents can build on the implemented method, and from-scratch agents can use the method-agnostic problem, data, and evaluation surfaces without being handed the paper's algorithm.
+The workspace is partially ready: the packaging and evaluation design look sound, but final gym sign-off must wait for the submitted rerun to regenerate scores from the corrected implementation. The correct current milestone is therefore `method_runs`, not `core_claim_plus`.
 
-- Milestone: core_claim_plus
-- Ready for gym use: yes
-- Confidence: high
-- Key limitation: compact fidelity-proxy benchmark rather than the paper's full downstream long-context suite
+- Milestone: method_runs
+- Ready for gym use: partial
+- Confidence: medium
+- Key limitation: corrected RoPE-aware implementation is pending GPU validation.

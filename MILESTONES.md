@@ -32,5 +32,10 @@
 - Hardened evaluation so `eval/` recomputes scored metrics from raw logits, byte counts, and reconstruction error sums rather than trusting method-written summary metrics.
 - Downgraded the active milestone pending a compute rerun of the corrected RoPE-aware implementation.
 
+### [2026-05-31 08:41] - method_runs
+- Final verification confirmed the model download endpoint resolves successfully and static validation passes on existing artifacts.
+- The existing scored artifacts predate the RoPE-aware correction, so `core_claim_plus` cannot be signed off until the corrected implementation is rerun.
+- Keeping the active action as a GPU submission to regenerate scores from the corrected artifact format.
+
 ## Stop Justification
 - Not stopped; submitting a corrected RoPE-aware compute rerun.
