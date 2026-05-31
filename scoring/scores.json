@@ -1,0 +1,16 @@
+{
+  "experiments": {
+    "cache_transform_coding_core": {
+      "results": {
+        "kvtc16x": {
+          "compression_ratio": 81.79873045313165,
+          "quality_retention_percent": 100.0,
+          "next_token_kl": 0.16534210368990898,
+          "top1_agreement_percent": 100.0,
+          "key_relative_mse": 0.0021207427489571273,
+          "value_relative_mse": 0.42878711223602295
+        }
+      }
+    }
+  }
+}
