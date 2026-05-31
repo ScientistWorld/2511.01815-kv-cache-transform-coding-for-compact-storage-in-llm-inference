@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -26,5 +26,11 @@
 - Compute job `24c6aaf7-cd1` reran the compact three-target sweep after the cleanup and passed `python validate.py --compare` and `python validate.py --post-design`.
 - The verified cleaned-data results preserve the claim: `kvtc8x` reached 14.716x compression, `kvtc16x` reached 21.089x, and `kvtc32x` reached 43.136x, all with 100% top-1 agreement and KL below `1.2e-04`.
 
+### [2026-05-31 08:34] - method_runs
+- A method-fidelity audit found that the prior scored version compressed Hugging Face key caches after RoPE instead of removing rotary position embeddings before calibration/compression.
+- Added inverse/reapply RoPE handling for key-cache flattening and restoration, matching the paper's pre-RoPE compression requirement.
+- Hardened evaluation so `eval/` recomputes scored metrics from raw logits, byte counts, and reconstruction error sums rather than trusting method-written summary metrics.
+- Downgraded the active milestone pending a compute rerun of the corrected RoPE-aware implementation.
+
 ## Stop Justification
-- Completed at milestone `core_claim_plus`.
+- Not stopped; submitting a corrected RoPE-aware compute rerun.

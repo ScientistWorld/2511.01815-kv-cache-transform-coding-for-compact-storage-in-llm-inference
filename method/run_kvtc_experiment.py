@@ -8,7 +8,14 @@ import torch
 import torch.nn.functional as F
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from method.kvtc import calibrate, compress_flat_cache, flatten_cache, unflatten_cache
+from method.kvtc import (
+    apply_rotary_to_flat_cache,
+    calibrate,
+    compress_flat_cache,
+    flatten_cache,
+    rotary_spec_from_config,
+    unflatten_cache,
+)
 
 
 def _load_prompts(path: Path) -> dict[str, list[str]]:
@@ -25,13 +32,21 @@ def _tokenize(tokenizer, text: str, max_tokens: int, device: torch.device) -> to
 def _collect_cache_matrices(model, tokenizer, prompts: list[str], args, device: torch.device):
     key_mats = []
     value_mats = []
+    rotary_spec = rotary_spec_from_config(model.config)
     for index, text in enumerate(prompts, start=1):
         print(f"[kvtc] collecting calibration cache {index}/{len(prompts)}", flush=True)
         ids = _tokenize(tokenizer, text, args.max_tokens, device)
         if ids.shape[1] < args.sink_tokens + 4:
             continue
         outputs = model(input_ids=ids, use_cache=True)
-        key_flat, key_meta = flatten_cache(outputs.past_key_values, "key", args.sink_tokens, min(args.window_tokens, ids.shape[1] // 4))
+        key_flat, key_meta = flatten_cache(
+            outputs.past_key_values,
+            "key",
+            args.sink_tokens,
+            min(args.window_tokens, ids.shape[1] // 4),
+            rotary_spec=rotary_spec,
+            undo_rope=True,
+        )
         value_flat, value_meta = flatten_cache(outputs.past_key_values, "value", args.sink_tokens, min(args.window_tokens, ids.shape[1] // 4))
         key_mats.append(key_flat[key_meta["compress_start"] : key_meta["compress_end"]])
         value_mats.append(value_flat[value_meta["compress_start"] : value_meta["compress_end"]])
@@ -40,10 +55,9 @@ def _collect_cache_matrices(model, tokenizer, prompts: list[str], args, device: 
     return key_mats, value_mats
 
 
-def _relative_mse(original: torch.Tensor, restored: torch.Tensor) -> float:
+def _sse_pair(original: torch.Tensor, restored: torch.Tensor) -> tuple[float, float]:
     diff = original - restored
-    denom = torch.mean(original * original).clamp_min(1e-12)
-    return float((torch.mean(diff * diff) / denom).item())
+    return float((diff * diff).sum().item()), float((original * original).sum().clamp_min(1e-12).item())
 
 
 def _patch_cache_template(template_cache, restored_past):
@@ -99,15 +113,27 @@ def _evaluate_prompt(model, tokenizer, text: str, key_cal, value_cal, args, devi
     ids = _tokenize(tokenizer, text, args.max_tokens, device)
     if ids.shape[1] < args.sink_tokens + 6:
         raise RuntimeError("Evaluation prompt is too short.")
+    rotary_spec = rotary_spec_from_config(model.config)
     prefix = ids[:, :-1]
     probe = ids[:, -1:]
     prefix_outputs = model(input_ids=prefix, use_cache=True)
-    key_flat, key_meta = flatten_cache(prefix_outputs.past_key_values, "key", args.sink_tokens, min(args.window_tokens, prefix.shape[1] // 4))
+    key_flat, key_meta = flatten_cache(
+        prefix_outputs.past_key_values,
+        "key",
+        args.sink_tokens,
+        min(args.window_tokens, prefix.shape[1] // 4),
+        rotary_spec=rotary_spec,
+        undo_rope=True,
+    )
     value_flat, value_meta = flatten_cache(prefix_outputs.past_key_values, "value", args.sink_tokens, min(args.window_tokens, prefix.shape[1] // 4))
     key_encoded, key_restored = compress_flat_cache(key_flat, key_meta, key_cal)
     value_encoded, value_restored = compress_flat_cache(value_flat, value_meta, value_cal)
+    if rotary_spec is not None:
+        key_restored_for_model = apply_rotary_to_flat_cache(key_restored, key_meta, rotary_spec, inverse=False)
+    else:
+        key_restored_for_model = key_restored
     restored_legacy = unflatten_cache(
-        key_restored,
+        key_restored_for_model,
         value_restored,
         key_meta,
         value_meta,
@@ -126,6 +152,12 @@ def _evaluate_prompt(model, tokenizer, text: str, key_cal, value_cal, args, devi
     compressed_log_probs = F.log_softmax(compressed_next.float(), dim=-1)
     kl = F.kl_div(compressed_log_probs, original_log_probs.exp(), reduction="batchmean")
     top1_same = torch.argmax(original_next, dim=-1).eq(torch.argmax(compressed_next, dim=-1)).float().mean()
+    key_original = key_flat[key_meta["compress_start"] : key_meta["compress_end"]]
+    key_reconstructed = key_restored[key_meta["compress_start"] : key_meta["compress_end"]]
+    value_original = value_flat[value_meta["compress_start"] : value_meta["compress_end"]]
+    value_reconstructed = value_restored[value_meta["compress_start"] : value_meta["compress_end"]]
+    key_error_sse, key_original_sse = _sse_pair(key_original, key_reconstructed)
+    value_error_sse, value_original_sse = _sse_pair(value_original, value_reconstructed)
     original_bytes = 0
     compressed_bytes = 0
     if key_encoded is not None:
@@ -139,10 +171,16 @@ def _evaluate_prompt(model, tokenizer, text: str, key_cal, value_cal, args, devi
         "compression_ratio": compression_ratio,
         "next_token_kl": float(kl.item()),
         "top1_agreement_percent": float(top1_same.item() * 100.0),
-        "key_relative_mse": _relative_mse(key_flat[key_meta["compress_start"] : key_meta["compress_end"]], key_restored[key_meta["compress_start"] : key_meta["compress_end"]]),
-        "value_relative_mse": _relative_mse(value_flat[value_meta["compress_start"] : value_meta["compress_end"]], value_restored[value_meta["compress_start"] : value_meta["compress_end"]]),
+        "key_relative_mse": key_error_sse / max(key_original_sse, 1e-12),
+        "value_relative_mse": value_error_sse / max(value_original_sse, 1e-12),
         "compressed_bytes": compressed_bytes,
         "original_bytes_16bit": original_bytes,
+        "original_logits": original_next.float().cpu().squeeze(0).tolist(),
+        "compressed_logits": compressed_next.float().cpu().squeeze(0).tolist(),
+        "key_error_sse": key_error_sse,
+        "key_original_sse": key_original_sse,
+        "value_error_sse": value_error_sse,
+        "value_original_sse": value_original_sse,
     }
 
 

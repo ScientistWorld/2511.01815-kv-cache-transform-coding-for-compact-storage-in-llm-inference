@@ -1,5 +1,5 @@
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
-milestone: core_claim_plus
-notes: "Verified core_claim_plus gym after removing method leakage from visible data/eval surfaces; compute rerun and validation passed."
+milestone: method_runs
+notes: "Rerun the corrected RoPE-aware kvtc sweep and recompute scores from raw logits/error artifacts."

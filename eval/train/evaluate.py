@@ -2,24 +2,14 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 from pathlib import Path
 from typing import Any
 
+from eval.artifact_metrics import METRIC_KEYS, method_items, score_rows, validate_rows
 
 SLICE = "train"
 SPLIT_PARITY = 0
 EXPERIMENT = "cache_transform_coding_core"
-METRIC_KEYS = (
-    "compression_ratio",
-    "next_token_kl",
-    "top1_agreement_percent",
-    "key_relative_mse",
-    "value_relative_mse",
-    "compressed_bytes",
-    "original_bytes_16bit",
-)
-REQUIRED_ROW_KEYS = set(METRIC_KEYS)
 
 
 def _load_json(path: Path) -> dict[str, Any]:
@@ -27,60 +17,15 @@ def _load_json(path: Path) -> dict[str, Any]:
         return json.load(handle)
 
 
-def _method_items(raw: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
-    items = []
-    for name, value in raw.items():
-        if name == "per_prompt":
-            continue
-        if isinstance(value, dict) and any(key in value for key in METRIC_KEYS):
-            items.append((name, value))
-    return items
-
-
-def _slice_rows(raw: dict[str, Any], metrics_path: Path) -> list[dict[str, float]]:
+def _slice_rows(raw: dict[str, Any], metrics_path: Path) -> list[dict[str, Any]]:
     rows = raw.get("per_prompt")
     if not isinstance(rows, list):
         raise ValueError(f"{metrics_path} does not contain per_prompt rows required for the train/test split")
     sliced = [row for index, row in enumerate(rows) if index % 2 == SPLIT_PARITY]
     if not sliced:
         raise ValueError(f"{metrics_path} has no rows assigned to the {SLICE} slice")
-    for row_index, row in enumerate(sliced):
-        missing = sorted(REQUIRED_ROW_KEYS.difference(row))
-        if missing:
-            raise ValueError(f"{metrics_path} {SLICE} row {row_index} is missing required metrics: {missing}")
+    validate_rows(sliced, metrics_path)
     return sliced
-
-
-def _mean(rows: list[dict[str, float]], key: str) -> float:
-    return float(sum(float(row[key]) for row in rows) / len(rows))
-
-
-def _compression_ratio_from_bytes(rows: list[dict[str, float]]) -> float:
-    original = sum(float(row["original_bytes_16bit"]) for row in rows)
-    compressed = sum(float(row["compressed_bytes"]) for row in rows)
-    return float(original / max(1.0, compressed))
-
-
-def _kl_quality_proxy_percent(next_token_kl: float) -> float:
-    # Pinsker-style retention proxy: KL=0 maps to 100, larger shifts reduce it continuously.
-    return float(100.0 * max(0.0, 1.0 - math.sqrt(max(0.0, next_token_kl) / 2.0)))
-
-
-def _score_rows(rows: list[dict[str, float]]) -> dict[str, float]:
-    top1_agreement = _mean(rows, "top1_agreement_percent")
-    next_token_kl = _mean(rows, "next_token_kl")
-    return {
-        "compression_ratio": _compression_ratio_from_bytes(rows),
-        "quality_retention_percent": min(100.0, top1_agreement),
-        "kl_quality_proxy_percent": _kl_quality_proxy_percent(next_token_kl),
-        "next_token_kl": next_token_kl,
-        "top1_agreement_percent": top1_agreement,
-        "key_relative_mse": _mean(rows, "key_relative_mse"),
-        "value_relative_mse": _mean(rows, "value_relative_mse"),
-        "max_next_token_kl": float(max(float(row["next_token_kl"]) for row in rows)),
-        "max_key_relative_mse": float(max(float(row["key_relative_mse"]) for row in rows)),
-        "max_value_relative_mse": float(max(float(row["value_relative_mse"]) for row in rows)),
-    }
 
 
 def _result_key(method_name: str, metrics_path: Path, existing: dict[str, dict[str, float]]) -> str:
@@ -100,9 +45,9 @@ def evaluate(metrics_paths: list[Path]) -> dict[str, Any]:
     for metrics_path in metrics_paths:
         raw = _load_json(metrics_path)
         rows = _slice_rows(raw, metrics_path)
-        for method_name, _metrics in _method_items(raw):
+        for method_name, _metrics in method_items(raw):
             key = _result_key(method_name, metrics_path, results)
-            results[key] = _score_rows(rows)
+            results[key] = score_rows(rows)
     if not results:
         raise ValueError("No method entries were found in the supplied metrics files")
     return {"experiments": {EXPERIMENT: {"results": results}}}

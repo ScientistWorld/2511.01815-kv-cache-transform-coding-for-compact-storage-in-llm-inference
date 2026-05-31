@@ -9,6 +9,12 @@ import torch
 
 
 @dataclass
+class RotarySpec:
+    theta: float
+    partial_rotary_factor: float = 1.0
+
+
+@dataclass
 class QuantBlock:
     start: int
     size: int
@@ -43,11 +49,81 @@ def _legacy_cache(past_key_values: Any) -> tuple[tuple[torch.Tensor, torch.Tenso
     return tuple(past_key_values)
 
 
+def rotary_spec_from_config(config: Any) -> RotarySpec | None:
+    theta = getattr(config, "rope_theta", None)
+    if theta is None:
+        return None
+    partial = float(getattr(config, "partial_rotary_factor", 1.0))
+    return RotarySpec(theta=float(theta), partial_rotary_factor=partial)
+
+
+def _rotate_half(x: torch.Tensor) -> torch.Tensor:
+    half = x.shape[-1] // 2
+    x1 = x[..., :half]
+    x2 = x[..., half:]
+    return torch.cat((-x2, x1), dim=-1)
+
+
+def _rotary_cos_sin(seq_len: int, rotary_dim: int, theta: float, device: torch.device) -> tuple[torch.Tensor, torch.Tensor]:
+    if rotary_dim <= 0 or rotary_dim % 2:
+        raise ValueError(f"Rotary dimension must be a positive even value, got {rotary_dim}.")
+    positions = torch.arange(seq_len, dtype=torch.float32, device=device)
+    freqs = torch.arange(0, rotary_dim, 2, dtype=torch.float32, device=device)
+    inv_freq = 1.0 / (theta ** (freqs / rotary_dim))
+    angles = torch.outer(positions, inv_freq)
+    emb = torch.cat((angles, angles), dim=-1)
+    return emb.cos(), emb.sin()
+
+
+def apply_rotary_to_flat_cache(
+    flat: torch.Tensor,
+    meta: dict[str, Any],
+    rotary_spec: RotarySpec,
+    *,
+    inverse: bool,
+) -> torch.Tensor:
+    """Apply or undo RoPE on flattened key-cache rows.
+
+    Hugging Face caches store keys after rotary position embeddings have been
+    applied.  kvtc follows the paper by compressing pre-RoPE keys, then
+    reapplying RoPE before the restored cache is reused by the model.
+    """
+    if meta.get("kind") != "key":
+        return flat
+    seq_len = int(meta["seq_len"])
+    restored = flat.clone()
+    offset = 0
+    for layer_shape in meta["layer_shapes"]:
+        _, heads, _, head_dim = layer_shape
+        width = heads * head_dim
+        rotary_dim = int(head_dim * rotary_spec.partial_rotary_factor)
+        rotary_dim -= rotary_dim % 2
+        if rotary_dim <= 0:
+            offset += width
+            continue
+        layer = restored[:, offset : offset + width].reshape(seq_len, heads, head_dim)
+        rotary_part = layer[..., :rotary_dim]
+        pass_part = layer[..., rotary_dim:]
+        cos, sin = _rotary_cos_sin(seq_len, rotary_dim, rotary_spec.theta, layer.device)
+        cos = cos[:, None, :]
+        sin = sin[:, None, :]
+        if inverse:
+            rotated = rotary_part * cos - _rotate_half(rotary_part) * sin
+        else:
+            rotated = rotary_part * cos + _rotate_half(rotary_part) * sin
+        layer = torch.cat((rotated, pass_part), dim=-1) if pass_part.numel() else rotated
+        restored[:, offset : offset + width] = layer.reshape(seq_len, width)
+        offset += width
+    return restored
+
+
 def flatten_cache(
     past_key_values: Any,
     kind: str,
     sink_tokens: int,
     window_tokens: int,
+    rotary_spec: RotarySpec | None = None,
+    undo_rope: bool = False,
 ) -> tuple[torch.Tensor, dict[str, Any]]:
     """Flatten one side of a KV cache into token rows and concatenated layer/head features."""
     index = 0 if kind == "key" else 1
@@ -67,6 +143,9 @@ def flatten_cache(
         "compress_start": compress_start,
         "compress_end": compress_end,
     }
+    if kind == "key" and undo_rope and rotary_spec is not None:
+        flat = apply_rotary_to_flat_cache(flat, meta, rotary_spec, inverse=True)
+        meta["rope_removed"] = True
     return flat, meta
 
 

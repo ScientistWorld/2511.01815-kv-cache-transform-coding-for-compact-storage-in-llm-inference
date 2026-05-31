@@ -15,6 +15,8 @@
 - Compute job `edcc6f66-bfe` completed the higher-rank, longer-context sweep and restored `core_claim_plus`: the actual kvtc codec now runs at three distinct compression settings while preserving next-token behavior.
 - The main artifact evaluator now writes continuous KL-retention and worst-prompt reconstruction/shift constraint metrics to `scoring/scores.json`, matching the richer train/test scoring outputs.
 - Final verification removed method-specific leakage from gym-visible prompt data and evaluator naming, then compute job `24c6aaf7-cd1` reran the three-target sweep and passed both `python validate.py --compare` and `python validate.py --post-design`.
+- Added RoPE-aware key handling after a fidelity audit: keys are inverse-rotated before kvtc calibration/compression and rotated back before the restored cache is reused by the model. This corrected version is pending compute validation.
+- Hardened scoring artifacts so `eval/` recomputes metrics from raw next-token logits, byte counts, and reconstruction error sums rather than trusting method-written metric summaries.
 
 ## Results
 
@@ -26,10 +28,13 @@
 - CPU validation job `0ed9e519-d80` completed `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python validate.py --post-design` in the compute container. Train/test scores preserve the same method keys and show distinct slice values, which validates the reusable benchmark split.
 - After enriching the artifact evaluator, local `python validate.py --compare` passes with `scoring/scores.json` containing `kvtc8x`, `kvtc16x`, and `kvtc32x` plus KL-retention and max-error constraint metrics.
 - Compute-node verification job `24c6aaf7-cd1` reran the cleaned prompt sweep. Final scored results are: `kvtc8x` `compression_ratio=14.716`, `quality_retention_percent=100.0`, `next_token_kl=7.58e-05`; `kvtc16x` `compression_ratio=21.089`, `quality_retention_percent=100.0`, `next_token_kl=7.50e-05`; `kvtc32x` `compression_ratio=43.136`, `quality_retention_percent=100.0`, `next_token_kl=1.16e-04`. Train/test score files were also regenerated from the same artifacts.
+- The 2026-05-31 08:28 results above came from the pre-RoPE-correction implementation. They remain useful smoke artifacts, but the active milestone is downgraded until the RoPE-aware implementation is rerun.
 
 ## Remaining
 
 - Higher-fidelity reproduction would scale calibration/evaluation tokens further, add downstream task accuracy, and implement RoPE-neutral key hooks for closer parity with the paper's full Llama/Mistral/Qwen benchmark suite.
+- Rerun `scripts/method_sweep.sh` on a GPU to validate the RoPE-aware kvtc implementation and regenerate `scoring/scores.json`, `scores_train.json`, and `scores_test.json`.
+- After the rerun, restore the milestone only if the corrected implementation preserves the compression/fidelity claim.
 - Additional baselines beyond the paper-reported KIVI reference remain future work.
 
 ## Issues
@@ -47,6 +52,8 @@
 - Local Python lacks torch, so the updated higher-rank kvtc path can only be smoke-tested inside the compute container.
 - Job `edcc6f66-bfe` resolved the previous collapsed-target limitation: the higher-rank, longer-context setting gives separate compression ratios for `kvtc8x`, `kvtc16x`, and `kvtc32x`, and validation passed on the compute path.
 - Final verification found that the tracked prompt data included method-specific terms such as transform-coding concepts, which would leak the paper's approach in from-scratch mode. The prompt data and evaluator path names were neutralized, and job `24c6aaf7-cd1` regenerated scores from the cleaned data.
+- Method-fidelity audit found a missing algorithmic detail: key caches were compressed after RoPE. The code now removes RoPE before key compression and reapplies it after restoration, but compute validation is pending.
+- Evaluation audit found that scoring trusted method-written summary metrics. The evaluator now recomputes scored metrics from raw logits and reconstruction sums written by the method artifact.
 
 ## Deviations from Paper
 
@@ -68,5 +75,5 @@
      the paper you implemented? If not, you replaced the method. -->
 
 - Paper: calibration uses 160K-200K tokens and large Llama/Mistral/Qwen reasoning models. Current job: short tracked prompts and Qwen2.5-1.5B-Instruct for a first runnable smoke test, because the goal of this turn is to verify the actual codec end-to-end before scaling.
-- Paper: keys are compressed before/without rotary positional distortion. Current job: compresses the cache tensors exposed by Hugging Face for Qwen2.5. The PCA/DP/quantization/DEFLATE computation is preserved, but full RoPE-neutral hooks remain to be added for closer paper parity.
+- Paper: keys are compressed before/without rotary positional distortion. Current code now removes RoPE from Hugging Face key-cache tensors before kvtc calibration/compression and reapplies RoPE before cache reuse; the corrected path is pending compute validation.
 - Paper: Table 2 reports downstream task averages over long-context Llama/Mistral/Qwen evaluations. Current scores use a compact next-token cache-fidelity proxy on a small prompt set; this keeps the storage/fidelity constraint measurable without rerunning the paper's full benchmark suite.
