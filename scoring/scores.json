@@ -5,38 +5,38 @@
         "kvtc8x": {
           "compression_ratio": 14.715961645129102,
           "quality_retention_percent": 100.0,
-          "kl_quality_proxy_percent": 99.38430866293541,
-          "next_token_kl": 7.581516450727577e-05,
+          "kl_quality_proxy_percent": 99.38194706789503,
+          "next_token_kl": 7.639788537671161e-05,
           "top1_agreement_percent": 100.0,
-          "key_relative_mse": 0.00015623762010363862,
-          "value_relative_mse": 0.013926980784162879,
-          "max_next_token_kl": 0.00012912048259750009,
-          "max_key_relative_mse": 0.00017141131684184074,
-          "max_value_relative_mse": 0.014905686490237713
+          "key_relative_mse": 0.00015623762052186717,
+          "value_relative_mse": 0.013926980464211095,
+          "max_next_token_kl": 0.0001291091172126736,
+          "max_key_relative_mse": 0.00017141131994079546,
+          "max_value_relative_mse": 0.014905685468772224
         },
         "kvtc16x": {
           "compression_ratio": 21.088592221423895,
           "quality_retention_percent": 100.0,
-          "kl_quality_proxy_percent": 99.3876930266172,
-          "next_token_kl": 7.498396593064172e-05,
+          "kl_quality_proxy_percent": 99.36974434113213,
+          "next_token_kl": 7.944443910699131e-05,
           "top1_agreement_percent": 100.0,
-          "key_relative_mse": 0.0001584439851285424,
-          "value_relative_mse": 0.014419923536479473,
-          "max_next_token_kl": 0.0001314004184678197,
-          "max_key_relative_mse": 0.0001736338745104149,
-          "max_value_relative_mse": 0.015399915166199207
+          "key_relative_mse": 0.000158443983544813,
+          "value_relative_mse": 0.014419923302571937,
+          "max_next_token_kl": 0.00013091057728827416,
+          "max_key_relative_mse": 0.00017363387139120244,
+          "max_value_relative_mse": 0.015399914135911862
         },
         "kvtc32x": {
           "compression_ratio": 43.13643557227954,
           "quality_retention_percent": 100.0,
-          "kl_quality_proxy_percent": 99.2370889020765,
-          "next_token_kl": 0.00011640666866696847,
+          "kl_quality_proxy_percent": 99.23714394451318,
+          "next_token_kl": 0.00011638987227857915,
           "top1_agreement_percent": 100.0,
-          "key_relative_mse": 0.00022549269851879217,
-          "value_relative_mse": 0.02052834117785096,
-          "max_next_token_kl": 0.00019473333668429404,
-          "max_key_relative_mse": 0.0002581887529231608,
-          "max_value_relative_mse": 0.021962985396385193
+          "key_relative_mse": 0.00022549270276922624,
+          "value_relative_mse": 0.0205283414017424,
+          "max_next_token_kl": 0.00020116522034026066,
+          "max_key_relative_mse": 0.0002581887638710763,
+          "max_value_relative_mse": 0.02196298446012687
         }
       }
     }
