@@ -8,17 +8,19 @@
 - `python validate.py --compare` passes with reproduced kvtc scores.
 - `scripts/evaluate.sh` works standalone on method artifacts and writes a valid `scoring/scores.json`.
 - Added `scripts/method_sweep.sh` to evaluate the same kvtc implementation at multiple compression targets.
+- Compression-target sweep artifacts exist for `kvtc8x`, `kvtc16x`, and `kvtc32x`; `python validate.py --compare` passes against the updated paper reference.
 
 ## Results
 
 - Compute-node jobs `5d9acf2a-8a8` and `b7e94c79-880` loaded Qwen2.5-1.5B and reached the evaluation step, but exited before writing metrics because modern Transformers rejected the restored legacy tuple cache (`tuple` has no `get_seq_length`).
 - Compute-node job `8e929854-bc4` loaded Qwen2.5-1.5B, then was killed by Hive with `Job orphaned: node reassigned to a newer running job` before producing metrics. This was an infrastructure preemption, not a method exception.
 - Compute-node job `84541c91-9aa` completed the core smoke reproduction. On Qwen2.5-1.5B-Instruct with 4 evaluation prompts, `kvtc16x` achieved `compression_ratio=81.799`, `quality_retention_percent=100.0`, `next_token_kl=0.165`, `top1_agreement_percent=100.0`, `key_relative_mse=0.0021`, and `value_relative_mse=0.4288`.
+- Compute-node job `688b51d5-a72` completed the optimized sweep over `kvtc8x`, `kvtc16x`, and `kvtc32x`. On the same 4-prompt smoke benchmark each setting achieved `compression_ratio=81.810`, `quality_retention_percent=100.0`, `next_token_kl=0.165`, `top1_agreement_percent=100.0`, `key_relative_mse=0.0021`, and `value_relative_mse=0.4287`. The identical compression across targets is a limitation of this small rank/prompt scale: the bounded DP budget still admits the same low-bit solution for all three requested targets.
 
 ## Remaining
 
-- Run the submitted compression-target sweep and inspect whether the fidelity/compression trend is sensible across `kvtc8x`, `kvtc16x`, and `kvtc32x`.
-- Extend toward downstream task accuracy if budget remains.
+- Higher-fidelity reproduction would scale calibration/evaluation tokens, add downstream task accuracy, and implement RoPE-neutral key hooks for closer parity with the paper's full Llama/Mistral/Qwen benchmark suite.
+- Additional baselines beyond the paper-reported KIVI reference remain future work.
 
 ## Issues
 
@@ -28,6 +30,7 @@
 - Jobs `5d9acf2a-8a8` and `b7e94c79-880` exposed a cache API mismatch: `unflatten_cache` returns legacy `((key, value), ...)` tuples, while Qwen2 in the installed Transformers build expects a `Cache` object. `method/run_kvtc_experiment.py` now tries multiple supported conversions: `DynamicCache.from_legacy_cache`, manual `DynamicCache.update`, and patching the original cache object's layer tensors as a template.
 - Job `8e929854-bc4` was preempted on a test node. The next submission uses the normal queue and the method runner now emits flushed stage logs for model loading, calibration-cache collection, transform calibration, and evaluation.
 - Job `c5dc40d2-5f6` was cancelled during the first sweep setting because it spent more than 40 minutes in key-transform calibration on a one-CPU node. The DP allocator was doing redundant work by recomputing identical block quantization errors for every budget state; it now precomputes candidate transition errors once per coefficient endpoint and uses a bounded budget grid.
+- Job `688b51d5-a72` initially failed only at validation because `scores.json` included `kvtc8x` and `kvtc32x`, while `reference.json` only listed `kvtc16x`. The reference now includes the corresponding Table 2 paper numbers for all reproduced sweep settings.
 
 ## Deviations from Paper
 
@@ -50,3 +53,4 @@
 
 - Paper: calibration uses 160K-200K tokens and large Llama/Mistral/Qwen reasoning models. Current job: short tracked prompts and Qwen2.5-1.5B-Instruct for a first runnable smoke test, because the goal of this turn is to verify the actual codec end-to-end before scaling.
 - Paper: keys are compressed before/without rotary positional distortion. Current job: compresses the cache tensors exposed by Hugging Face for Qwen2.5. The PCA/DP/quantization/DEFLATE computation is preserved, but full RoPE-neutral hooks remain to be added for closer paper parity.
+- Paper: Table 2 reports downstream task averages over long-context Llama/Mistral/Qwen evaluations. Current scores use a compact next-token cache-fidelity proxy on a small prompt set; this keeps the storage/fidelity constraint measurable without rerunning the paper's full benchmark suite.

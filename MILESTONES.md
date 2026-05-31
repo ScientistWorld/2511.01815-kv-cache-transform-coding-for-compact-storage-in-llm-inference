@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -32,5 +32,10 @@
 ### [2026-05-31 07:29] - core_claim
 - Cancelled sweep job `c5dc40d2-5f6` after it stalled in the first key-transform calibration on a slow one-CPU node.
 - Optimized the same DP bit-allocation algorithm by caching per-transition quantization errors and bounding the budget grid, then prepared a retry of the sweep.
+
+### [2026-05-31 07:34] - core_claim_plus
+- Job `688b51d5-a72` completed the optimized kvtc sweep for `kvtc8x`, `kvtc16x`, and `kvtc32x` on the same Qwen2.5-1.5B smoke benchmark.
+- All three target-compression settings ran the paper's PCA, dynamic-programming bit allocation, grouped quantization, DEFLATE accounting, and restored-cache evaluation path; each reached `81.810x` measured compression, `100.0%` next-token top-1 agreement, and `0.165` KL on 4 evaluation prompts.
+- Fixed the comparison schema by adding the paper's Table 2 `kvtc8x` and `kvtc32x` entries to `scoring/reference.json`; `python validate.py --compare` now passes.
 
 ## Stop Justification

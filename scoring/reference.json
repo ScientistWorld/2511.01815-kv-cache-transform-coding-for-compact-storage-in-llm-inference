@@ -1,7 +1,7 @@
 {
   "experiments": {
     "cache_transform_coding_core": {
-      "description": "Core kvtc claim from Table 2: around 16x target compression before DEFLATE gives roughly 20x compressed-token storage while retaining downstream quality close to vanilla.",
+      "description": "Core kvtc claim from Table 2 on Llama 3.1 8B: increasing kvtc target compression gives roughly 9-44x compressed-token storage while retaining downstream quality close to vanilla through 32x.",
       "weight": 1.0,
       "primary_metric": "quality_retention_percent",
       "metrics": {
@@ -23,9 +23,19 @@
           "compression_ratio": 5.0,
           "quality_retention_percent": 96.2
         },
+        "kvtc8x": {
+          "type": "proposed",
+          "compression_ratio": 9.5,
+          "quality_retention_percent": 99.6
+        },
         "kvtc16x": {
           "type": "proposed",
           "compression_ratio": 20.0,
+          "quality_retention_percent": 99.7
+        },
+        "kvtc32x": {
+          "type": "proposed",
+          "compression_ratio": 39.0,
           "quality_retention_percent": 99.7
         }
       }
