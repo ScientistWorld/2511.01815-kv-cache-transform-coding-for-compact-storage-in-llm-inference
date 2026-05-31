@@ -1,4 +1,4 @@
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Run CPU train/test post-hoc scoring over final checkpoint metrics; scripts/run.sh writes scores_train/test.json."
+notes: "Artifact parity split over final kvtc8x/16x/32x metrics; 30 train metric values and 30 test metric values. Compression train/test gaps are 0.07-0.46%, KL test/train ratios are 1.44-2.71; top-1 diagnostics remain saturated at 100% and are unweighted."
