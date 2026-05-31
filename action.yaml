@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Audited distribution paths; scripts/download.sh now fetches the Qwen model from Hugging Face relative to the repo and repairs partial downloads."
+notes: "Completed core_claim_plus. Main, train, and test evaluators pass validation; scores now include compression, quality-retention, KL, reconstruction, and worst-prompt constraint metrics."

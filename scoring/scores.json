@@ -3,28 +3,40 @@
     "cache_transform_coding_core": {
       "results": {
         "kvtc8x": {
-          "compression_ratio": 14.704680807352826,
+          "compression_ratio": 14.7046706564643,
           "quality_retention_percent": 100.0,
+          "kl_quality_proxy_percent": 99.48202907707156,
           "next_token_kl": 5.365877539986741e-05,
           "top1_agreement_percent": 100.0,
           "key_relative_mse": 0.00015557732695015147,
-          "value_relative_mse": 0.013973933411762118
+          "value_relative_mse": 0.013973933411762118,
+          "max_next_token_kl": 0.00015586592780891806,
+          "max_key_relative_mse": 0.00017172163643408567,
+          "max_value_relative_mse": 0.01515546627342701
         },
         "kvtc16x": {
-          "compression_ratio": 21.07046002966483,
+          "compression_ratio": 21.06960584362966,
           "quality_retention_percent": 100.0,
+          "kl_quality_proxy_percent": 99.48093679635487,
           "next_token_kl": 5.3885321875668524e-05,
           "top1_agreement_percent": 100.0,
           "key_relative_mse": 0.00015807316958671436,
-          "value_relative_mse": 0.014461890561506152
+          "value_relative_mse": 0.014461890561506152,
+          "max_next_token_kl": 0.00015339322271756828,
+          "max_key_relative_mse": 0.00017422482778783888,
+          "max_value_relative_mse": 0.015645980834960938
         },
         "kvtc32x": {
-          "compression_ratio": 43.0963182490504,
+          "compression_ratio": 43.095236237236435,
           "quality_retention_percent": 100.0,
+          "kl_quality_proxy_percent": 99.55090469855963,
           "next_token_kl": 4.03373179551636e-05,
           "top1_agreement_percent": 100.0,
           "key_relative_mse": 0.00022394018378690816,
-          "value_relative_mse": 0.02069556526839733
+          "value_relative_mse": 0.02069556526839733,
+          "max_next_token_kl": 9.232908632839099e-05,
+          "max_key_relative_mse": 0.0002474960347171873,
+          "max_value_relative_mse": 0.02239217795431614
         }
       }
     }

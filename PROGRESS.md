@@ -13,6 +13,7 @@
 - Milestone bookkeeping was corrected to keep the current claim at `core_claim`: the sweep reuses the same compact smoke setting, and all target-compression variants collapse to the same allocation at this scale.
 - Follow-up audit on 2026-05-31 found the same core method is real, but the equal sweep metrics are not a strong `core_claim_plus`; the next submitted job increases prompt length, PCA rank, and protected-window size to test a more meaningful second setting.
 - Compute job `edcc6f66-bfe` completed the higher-rank, longer-context sweep and restored `core_claim_plus`: the actual kvtc codec now runs at three distinct compression settings while preserving next-token behavior.
+- The main artifact evaluator now writes continuous KL-retention and worst-prompt reconstruction/shift constraint metrics to `scoring/scores.json`, matching the richer train/test scoring outputs.
 
 ## Results
 
@@ -21,6 +22,8 @@
 - Compute-node job `84541c91-9aa` completed the core smoke reproduction. On Qwen2.5-1.5B-Instruct with 4 evaluation prompts, `kvtc16x` achieved `compression_ratio=81.799`, `quality_retention_percent=100.0`, `next_token_kl=0.165`, `top1_agreement_percent=100.0`, `key_relative_mse=0.0021`, and `value_relative_mse=0.4288`.
 - Compute-node job `688b51d5-a72` completed the optimized sweep over `kvtc8x`, `kvtc16x`, and `kvtc32x`. On the same 4-prompt smoke benchmark each setting achieved `compression_ratio=81.810`, `quality_retention_percent=100.0`, `next_token_kl=0.165`, `top1_agreement_percent=100.0`, `key_relative_mse=0.0021`, and `value_relative_mse=0.4287`. The identical compression across targets is a limitation of this small rank/prompt scale: the bounded DP budget still admits the same low-bit solution for all three requested targets.
 - Compute-node job `edcc6f66-bfe` completed the scaled sweep with longer tracked prompts, `rank=1024`, `max_tokens=512`, `sink_tokens=4`, and `window_tokens=64`. Results: `kvtc8x` reached `compression_ratio=14.705`, `quality_retention_percent=100.0`, `next_token_kl=5.37e-05`, `key_relative_mse=0.00016`, `value_relative_mse=0.0140`; `kvtc16x` reached `compression_ratio=21.070`, `quality_retention_percent=100.0`, `next_token_kl=5.39e-05`, `key_relative_mse=0.00016`, `value_relative_mse=0.0145`; `kvtc32x` reached `compression_ratio=43.096`, `quality_retention_percent=100.0`, `next_token_kl=4.03e-05`, `key_relative_mse=0.00022`, and `value_relative_mse=0.0207`.
+- CPU validation job `0ed9e519-d80` completed `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python validate.py --post-design` in the compute container. Train/test scores preserve the same method keys and show distinct slice values, which validates the reusable benchmark split.
+- After enriching `eval/evaluate_kvtc.py`, local `python validate.py --compare` passes with `scoring/scores.json` containing `kvtc8x`, `kvtc16x`, and `kvtc32x` plus KL-retention and max-error constraint metrics.
 
 ## Remaining
 
