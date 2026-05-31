@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Retry the kvtc smoke test after wrapping reconstructed legacy KV tuples as Transformers DynamicCache objects; expect metrics.json, scores.json, and validate.py --compare to complete."
+notes: "Retry kvtc smoke test with robust restored-cache conversion: DynamicCache.from_legacy_cache, manual DynamicCache.update, and template cache tensor replacement."

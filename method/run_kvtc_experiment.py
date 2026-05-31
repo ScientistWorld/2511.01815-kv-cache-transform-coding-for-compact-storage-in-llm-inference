@@ -45,14 +45,51 @@ def _relative_mse(original: torch.Tensor, restored: torch.Tensor) -> float:
     return float((torch.mean(diff * diff) / denom).item())
 
 
-def _as_transformers_cache(restored_past):
+def _patch_cache_template(template_cache, restored_past):
+    for layer_index, (key_tensor, value_tensor) in enumerate(restored_past):
+        if hasattr(template_cache, "key_cache") and hasattr(template_cache, "value_cache"):
+            template_cache.key_cache[layer_index] = key_tensor
+            template_cache.value_cache[layer_index] = value_tensor
+            continue
+        if hasattr(template_cache, "layers"):
+            layer = template_cache.layers[layer_index]
+            for key_attr, value_attr in (
+                ("keys", "values"),
+                ("key_cache", "value_cache"),
+                ("key_states", "value_states"),
+            ):
+                if hasattr(layer, key_attr) and hasattr(layer, value_attr):
+                    setattr(layer, key_attr, key_tensor)
+                    setattr(layer, value_attr, value_tensor)
+                    break
+    return template_cache
+
+
+def _as_transformers_cache(restored_past, template_cache=None):
     """Return a cache object for modern Transformers while keeping legacy support."""
+    if hasattr(restored_past, "get_seq_length"):
+        return restored_past
     try:
         from transformers.cache_utils import DynamicCache
     except ImportError:
-        return restored_past
-    if hasattr(DynamicCache, "from_legacy_cache"):
-        return DynamicCache.from_legacy_cache(restored_past)
+        DynamicCache = None
+    if DynamicCache is not None:
+        if hasattr(DynamicCache, "from_legacy_cache"):
+            converted = DynamicCache.from_legacy_cache(restored_past)
+            if hasattr(converted, "get_seq_length"):
+                return converted
+        try:
+            converted = DynamicCache()
+            for layer_index, (key_tensor, value_tensor) in enumerate(restored_past):
+                converted.update(key_tensor, value_tensor, layer_index)
+            if hasattr(converted, "get_seq_length"):
+                return converted
+        except Exception:
+            pass
+    if template_cache is not None:
+        patched = _patch_cache_template(template_cache, restored_past)
+        if hasattr(patched, "get_seq_length"):
+            return patched
     return restored_past
 
 
@@ -64,13 +101,11 @@ def _evaluate_prompt(model, tokenizer, text: str, key_cal, value_cal, args, devi
     prefix = ids[:, :-1]
     probe = ids[:, -1:]
     prefix_outputs = model(input_ids=prefix, use_cache=True)
-    original_next = model(input_ids=probe, past_key_values=prefix_outputs.past_key_values, use_cache=True).logits[:, -1, :]
-
     key_flat, key_meta = flatten_cache(prefix_outputs.past_key_values, "key", args.sink_tokens, min(args.window_tokens, prefix.shape[1] // 4))
     value_flat, value_meta = flatten_cache(prefix_outputs.past_key_values, "value", args.sink_tokens, min(args.window_tokens, prefix.shape[1] // 4))
     key_encoded, key_restored = compress_flat_cache(key_flat, key_meta, key_cal)
     value_encoded, value_restored = compress_flat_cache(value_flat, value_meta, value_cal)
-    restored_past = unflatten_cache(
+    restored_legacy = unflatten_cache(
         key_restored,
         value_restored,
         key_meta,
@@ -78,7 +113,12 @@ def _evaluate_prompt(model, tokenizer, text: str, key_cal, value_cal, args, devi
         device=device,
         dtype=next(model.parameters()).dtype,
     )
-    restored_past = _as_transformers_cache(restored_past)
+
+    original_next = model(input_ids=probe, past_key_values=prefix_outputs.past_key_values, use_cache=True).logits[:, -1, :]
+    restored_past = _as_transformers_cache(restored_legacy)
+    if not hasattr(restored_past, "get_seq_length") and hasattr(prefix_outputs.past_key_values, "get_seq_length"):
+        template_outputs = model(input_ids=prefix, use_cache=True)
+        restored_past = _as_transformers_cache(restored_legacy, template_outputs.past_key_values)
     compressed_next = model(input_ids=probe, past_key_values=restored_past, use_cache=True).logits[:, -1, :]
 
     original_log_probs = F.log_softmax(original_next.float(), dim=-1)

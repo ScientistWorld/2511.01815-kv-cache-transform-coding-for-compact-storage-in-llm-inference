@@ -16,4 +16,8 @@
 - Reviewed failed job `5d9acf2a-8a8`: the model loaded and the kvtc pipeline reached restored-cache evaluation, but Transformers rejected the reconstructed cache because it was a legacy tuple.
 - Patched the method runner to convert reconstructed legacy caches to `DynamicCache` when supported, and prepared a retry of the same smoke experiment.
 
+### [2026-05-31 06:22] - none
+- Reviewed failed retry `b7e94c79-880`: the first cache compatibility patch was insufficient in the installed Transformers build, and the restored cache still reached Qwen2 as a tuple.
+- Extended cache conversion to support manual `DynamicCache.update` construction and template-cache tensor replacement before resubmitting the smoke experiment.
+
 ## Stop Justification
