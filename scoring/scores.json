@@ -2,13 +2,29 @@
   "experiments": {
     "cache_transform_coding_core": {
       "results": {
-        "kvtc16x": {
-          "compression_ratio": 81.79873045313165,
+        "kvtc8x": {
+          "compression_ratio": 81.80988316863355,
           "quality_retention_percent": 100.0,
-          "next_token_kl": 0.16534210368990898,
+          "next_token_kl": 0.16458910703659058,
           "top1_agreement_percent": 100.0,
-          "key_relative_mse": 0.0021207427489571273,
-          "value_relative_mse": 0.42878711223602295
+          "key_relative_mse": 0.002120694931363687,
+          "value_relative_mse": 0.42874662578105927
+        },
+        "kvtc16x": {
+          "compression_ratio": 81.80988316863355,
+          "quality_retention_percent": 100.0,
+          "next_token_kl": 0.16458910703659058,
+          "top1_agreement_percent": 100.0,
+          "key_relative_mse": 0.002120694931363687,
+          "value_relative_mse": 0.42874662578105927
+        },
+        "kvtc32x": {
+          "compression_ratio": 81.80988316863355,
+          "quality_retention_percent": 100.0,
+          "next_token_kl": 0.16458910703659058,
+          "top1_agreement_percent": 100.0,
+          "key_relative_mse": 0.002120694931363687,
+          "value_relative_mse": 0.42874662578105927
         }
       }
     }
