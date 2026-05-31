@@ -14,6 +14,7 @@
 - Follow-up audit on 2026-05-31 found the same core method is real, but the equal sweep metrics are not a strong `core_claim_plus`; the next submitted job increases prompt length, PCA rank, and protected-window size to test a more meaningful second setting.
 - Compute job `edcc6f66-bfe` completed the higher-rank, longer-context sweep and restored `core_claim_plus`: the actual kvtc codec now runs at three distinct compression settings while preserving next-token behavior.
 - The main artifact evaluator now writes continuous KL-retention and worst-prompt reconstruction/shift constraint metrics to `scoring/scores.json`, matching the richer train/test scoring outputs.
+- Final verification removed method-specific leakage from gym-visible prompt data and evaluator naming, then compute job `24c6aaf7-cd1` reran the three-target sweep and passed both `python validate.py --compare` and `python validate.py --post-design`.
 
 ## Results
 
@@ -23,7 +24,8 @@
 - Compute-node job `688b51d5-a72` completed the optimized sweep over `kvtc8x`, `kvtc16x`, and `kvtc32x`. On the same 4-prompt smoke benchmark each setting achieved `compression_ratio=81.810`, `quality_retention_percent=100.0`, `next_token_kl=0.165`, `top1_agreement_percent=100.0`, `key_relative_mse=0.0021`, and `value_relative_mse=0.4287`. The identical compression across targets is a limitation of this small rank/prompt scale: the bounded DP budget still admits the same low-bit solution for all three requested targets.
 - Compute-node job `edcc6f66-bfe` completed the scaled sweep with longer tracked prompts, `rank=1024`, `max_tokens=512`, `sink_tokens=4`, and `window_tokens=64`. Results: `kvtc8x` reached `compression_ratio=14.705`, `quality_retention_percent=100.0`, `next_token_kl=5.37e-05`, `key_relative_mse=0.00016`, `value_relative_mse=0.0140`; `kvtc16x` reached `compression_ratio=21.070`, `quality_retention_percent=100.0`, `next_token_kl=5.39e-05`, `key_relative_mse=0.00016`, `value_relative_mse=0.0145`; `kvtc32x` reached `compression_ratio=43.096`, `quality_retention_percent=100.0`, `next_token_kl=4.03e-05`, `key_relative_mse=0.00022`, and `value_relative_mse=0.0207`.
 - CPU validation job `0ed9e519-d80` completed `scripts/evaluate_train.sh`, `scripts/evaluate_test.sh`, and `python validate.py --post-design` in the compute container. Train/test scores preserve the same method keys and show distinct slice values, which validates the reusable benchmark split.
-- After enriching `eval/evaluate_kvtc.py`, local `python validate.py --compare` passes with `scoring/scores.json` containing `kvtc8x`, `kvtc16x`, and `kvtc32x` plus KL-retention and max-error constraint metrics.
+- After enriching the artifact evaluator, local `python validate.py --compare` passes with `scoring/scores.json` containing `kvtc8x`, `kvtc16x`, and `kvtc32x` plus KL-retention and max-error constraint metrics.
+- Compute-node verification job `24c6aaf7-cd1` reran the cleaned prompt sweep. Final scored results are: `kvtc8x` `compression_ratio=14.716`, `quality_retention_percent=100.0`, `next_token_kl=7.58e-05`; `kvtc16x` `compression_ratio=21.089`, `quality_retention_percent=100.0`, `next_token_kl=7.50e-05`; `kvtc32x` `compression_ratio=43.136`, `quality_retention_percent=100.0`, `next_token_kl=1.16e-04`. Train/test score files were also regenerated from the same artifacts.
 
 ## Remaining
 
@@ -44,6 +46,7 @@
 - The latest continuation did not find a completed CPU-validation job directory after the prior `action: submit`, so it validated locally and prepared a GPU rerun instead.
 - Local Python lacks torch, so the updated higher-rank kvtc path can only be smoke-tested inside the compute container.
 - Job `edcc6f66-bfe` resolved the previous collapsed-target limitation: the higher-rank, longer-context setting gives separate compression ratios for `kvtc8x`, `kvtc16x`, and `kvtc32x`, and validation passed on the compute path.
+- Final verification found that the tracked prompt data included method-specific terms such as transform-coding concepts, which would leak the paper's approach in from-scratch mode. The prompt data and evaluator path names were neutralized, and job `24c6aaf7-cd1` regenerated scores from the cleaned data.
 
 ## Deviations from Paper
 

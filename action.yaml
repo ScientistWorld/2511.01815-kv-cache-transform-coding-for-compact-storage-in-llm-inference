@@ -1,5 +1,5 @@
-action: submit
-gpus: 1
-test: true
+action: done
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Rerun the compact kvtc sweep after removing method-specific leakage from tracked prompt data and evaluator naming; validate main/train/test scores."
+notes: "Verified core_claim_plus gym after removing method leakage from visible data/eval surfaces; compute rerun and validation passed."

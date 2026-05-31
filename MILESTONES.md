@@ -20,5 +20,11 @@
 - All three settings preserved 100% next-token top-1 agreement on the tracked evaluation prompts, with KL below `5.4e-05` and value relative MSE at or below `0.0207`.
 - `python validate.py --compare` passed after the compute run, including artifact-only evaluation and import-separation checks.
 
+### [2026-05-31 08:28] - core_claim_plus
+- Final verification found method-specific terms in tracked prompt data and evaluator naming that would have leaked the paper's approach to from-scratch agents.
+- Removed the leakage by replacing tracked prompts with method-agnostic cache-compression text, renaming the artifact evaluator to `eval/evaluate_cache_metrics.py`, and making `scripts/evaluate.sh` discover method artifacts generically.
+- Compute job `24c6aaf7-cd1` reran the compact three-target sweep after the cleanup and passed `python validate.py --compare` and `python validate.py --post-design`.
+- The verified cleaned-data results preserve the claim: `kvtc8x` reached 14.716x compression, `kvtc16x` reached 21.089x, and `kvtc32x` reached 43.136x, all with 100% top-1 agreement and KL below `1.2e-04`.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
