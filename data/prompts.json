@@ -1,0 +1,16 @@
+{
+  "calibration": [
+    "A cache-aware language model server keeps long prompts in memory because many user turns share the same prefix. Compression is useful only if the restored keys and values preserve the next-token distribution.",
+    "In a programming assistant session, the user first pastes a source file, then asks a series of questions. The prefix is stable, while each answer appends a short continuation.",
+    "Transform coding first rotates correlated features into principal components. Quantization can then spend more bits on high-variance coordinates and no bits on negligible trailing coordinates.",
+    "A retrieval benchmark places a random key inside a long document. The model must preserve enough contextual information to recover the value after the cache is compressed and restored.",
+    "Principal component analysis is calibrated once on representative prompts. Later requests reuse the same projection matrix and do not change model parameters.",
+    "Entropy coding is lossless. It reduces the byte stream produced by quantization, but it cannot repair distortion introduced by too few quantization bits."
+  ],
+  "evaluation": [
+    "The engineer studies a cache compression algorithm. The method keeps sink tokens exact, projects the middle tokens with PCA, quantizes the coefficients, and restores the cache before decoding.",
+    "During an editing conversation, a long file prefix is reused. The cache is compressed while idle and decompressed when the next user message arrives.",
+    "A small benchmark checks whether compressed keys and values lead to nearly the same logits as the original cache for the next token.",
+    "Adaptive bit allocation should assign larger precision to early principal components and zero precision to components that contribute little energy."
+  ]
+}

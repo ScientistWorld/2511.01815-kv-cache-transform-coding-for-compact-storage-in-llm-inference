@@ -1,0 +1,144 @@
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import torch
+import torch.nn.functional as F
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+from method.kvtc import calibrate, compress_flat_cache, flatten_cache, unflatten_cache
+
+
+def _load_prompts(path: Path) -> dict[str, list[str]]:
+    with path.open("r", encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def _tokenize(tokenizer, text: str, max_tokens: int, device: torch.device) -> torch.Tensor:
+    encoded = tokenizer(text, return_tensors="pt", truncation=True, max_length=max_tokens)
+    return encoded.input_ids.to(device)
+
+
+@torch.inference_mode()
+def _collect_cache_matrices(model, tokenizer, prompts: list[str], args, device: torch.device):
+    key_mats = []
+    value_mats = []
+    for text in prompts:
+        ids = _tokenize(tokenizer, text, args.max_tokens, device)
+        if ids.shape[1] < args.sink_tokens + 4:
+            continue
+        outputs = model(input_ids=ids, use_cache=True)
+        key_flat, key_meta = flatten_cache(outputs.past_key_values, "key", args.sink_tokens, min(args.window_tokens, ids.shape[1] // 4))
+        value_flat, value_meta = flatten_cache(outputs.past_key_values, "value", args.sink_tokens, min(args.window_tokens, ids.shape[1] // 4))
+        key_mats.append(key_flat[key_meta["compress_start"] : key_meta["compress_end"]])
+        value_mats.append(value_flat[value_meta["compress_start"] : value_meta["compress_end"]])
+    if not key_mats:
+        raise RuntimeError("No calibration matrices were collected; prompts are too short.")
+    return key_mats, value_mats
+
+
+def _relative_mse(original: torch.Tensor, restored: torch.Tensor) -> float:
+    diff = original - restored
+    denom = torch.mean(original * original).clamp_min(1e-12)
+    return float((torch.mean(diff * diff) / denom).item())
+
+
+@torch.inference_mode()
+def _evaluate_prompt(model, tokenizer, text: str, key_cal, value_cal, args, device: torch.device):
+    ids = _tokenize(tokenizer, text, args.max_tokens, device)
+    if ids.shape[1] < args.sink_tokens + 6:
+        raise RuntimeError("Evaluation prompt is too short.")
+    prefix = ids[:, :-1]
+    probe = ids[:, -1:]
+    prefix_outputs = model(input_ids=prefix, use_cache=True)
+    original_next = model(input_ids=probe, past_key_values=prefix_outputs.past_key_values, use_cache=True).logits[:, -1, :]
+
+    key_flat, key_meta = flatten_cache(prefix_outputs.past_key_values, "key", args.sink_tokens, min(args.window_tokens, prefix.shape[1] // 4))
+    value_flat, value_meta = flatten_cache(prefix_outputs.past_key_values, "value", args.sink_tokens, min(args.window_tokens, prefix.shape[1] // 4))
+    key_encoded, key_restored = compress_flat_cache(key_flat, key_meta, key_cal)
+    value_encoded, value_restored = compress_flat_cache(value_flat, value_meta, value_cal)
+    restored_past = unflatten_cache(
+        key_restored,
+        value_restored,
+        key_meta,
+        value_meta,
+        device=device,
+        dtype=next(model.parameters()).dtype,
+    )
+    compressed_next = model(input_ids=probe, past_key_values=restored_past, use_cache=True).logits[:, -1, :]
+
+    original_log_probs = F.log_softmax(original_next.float(), dim=-1)
+    compressed_log_probs = F.log_softmax(compressed_next.float(), dim=-1)
+    kl = F.kl_div(compressed_log_probs, original_log_probs.exp(), reduction="batchmean")
+    top1_same = torch.argmax(original_next, dim=-1).eq(torch.argmax(compressed_next, dim=-1)).float().mean()
+    original_bytes = 0
+    compressed_bytes = 0
+    if key_encoded is not None:
+        original_bytes += key_encoded.uncompressed_bytes_16bit
+        compressed_bytes += key_encoded.compressed_bytes
+    if value_encoded is not None:
+        original_bytes += value_encoded.uncompressed_bytes_16bit
+        compressed_bytes += value_encoded.compressed_bytes
+    compression_ratio = original_bytes / max(1, compressed_bytes)
+    return {
+        "compression_ratio": compression_ratio,
+        "next_token_kl": float(kl.item()),
+        "top1_agreement_percent": float(top1_same.item() * 100.0),
+        "key_relative_mse": _relative_mse(key_flat[key_meta["compress_start"] : key_meta["compress_end"]], key_restored[key_meta["compress_start"] : key_meta["compress_end"]]),
+        "value_relative_mse": _relative_mse(value_flat[value_meta["compress_start"] : value_meta["compress_end"]], value_restored[value_meta["compress_start"] : value_meta["compress_end"]]),
+        "compressed_bytes": compressed_bytes,
+        "original_bytes_16bit": original_bytes,
+    }
+
+
+def _mean_dict(rows: list[dict[str, float]]) -> dict[str, float]:
+    keys = rows[0].keys()
+    return {key: float(sum(row[key] for row in rows) / len(rows)) for key in keys}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--model", default="data/downloads/Qwen2.5-1.5B-Instruct")
+    parser.add_argument("--prompts", type=Path, default=Path("data/prompts.json"))
+    parser.add_argument("--output-dir", type=Path, default=Path("checkpoints/kvtc_smoke"))
+    parser.add_argument("--target-compression", type=float, default=16.0)
+    parser.add_argument("--rank", type=int, default=128)
+    parser.add_argument("--max-tokens", type=int, default=128)
+    parser.add_argument("--sink-tokens", type=int, default=4)
+    parser.add_argument("--window-tokens", type=int, default=16)
+    args = parser.parse_args()
+
+    torch.manual_seed(0)
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dtype = torch.float16 if device.type == "cuda" else torch.float32
+    tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
+    model = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype=dtype, local_files_only=True).to(device)
+    model.eval()
+
+    prompts = _load_prompts(args.prompts)
+    key_mats, value_mats = _collect_cache_matrices(model, tokenizer, prompts["calibration"], args, device)
+    key_cal = calibrate(key_mats, rank=args.rank, target_compression=args.target_compression)
+    value_cal = calibrate(value_mats, rank=args.rank, target_compression=args.target_compression)
+
+    rows = [_evaluate_prompt(model, tokenizer, text, key_cal, value_cal, args, device) for text in prompts["evaluation"]]
+    metrics = _mean_dict(rows)
+    metrics.update(
+        {
+            "num_eval_prompts": len(rows),
+            "target_compression": args.target_compression,
+            "rank": args.rank,
+            "sink_tokens": args.sink_tokens,
+            "window_tokens": args.window_tokens,
+            "model": args.model,
+        }
+    )
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    with (args.output_dir / "metrics.json").open("w", encoding="utf-8") as handle:
+        json.dump({"kvtc16x": metrics, "per_prompt": rows}, handle, indent=2)
+    print(json.dumps(metrics, indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -26,5 +26,5 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+METRICS_PATH="${1:-checkpoints/kvtc_smoke/metrics.json}"
+python -m eval.evaluate_kvtc --metrics "$METRICS_PATH" --scores scoring/scores.json

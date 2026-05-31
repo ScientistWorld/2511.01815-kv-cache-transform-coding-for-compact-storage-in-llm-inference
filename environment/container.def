@@ -16,9 +16,8 @@
 # Only OS-level packages (apt-get) belong in %post.
 # Putting pip install in %post is the #1 cause of build failures.
 
-# --- CPU-only base (default) ---
 Bootstrap: docker
-From: python:3.11-slim
+From: nvidia/cuda:12.1.0-runtime-ubuntu22.04
 
 # --- GPU / CUDA base (uncomment if your paper needs GPU) ---
 # Bootstrap: docker
@@ -42,17 +41,11 @@ From: python:3.11-slim
 
 %post
     apt-get update && apt-get install -y --no-install-recommends \
+        python3 python3-pip python3-dev ca-certificates \
         tmux nano vim-tiny less curl wget git && \
     ln -sf /usr/bin/vim.tiny /usr/bin/vim && \
+    ln -sf /usr/bin/python3 /usr/local/bin/python && \
     rm -rf /var/lib/apt/lists/*
-
-    # If using the CUDA base image (which lacks Python), uncomment:
-    # apt-get update && apt-get install -y --no-install-recommends \
-    #     python3 python3-pip python3-dev \
-    #     libomp-dev libgl1-mesa-glx libglib2.0-0 \
-    #     tmux nano vim-tiny less curl wget git && \
-    # ln -sf /usr/bin/vim.tiny /usr/bin/vim && \
-    # rm -rf /var/lib/apt/lists/*
 
     # *** DO NOT put pip install here. Use setup.sh instead. ***
 

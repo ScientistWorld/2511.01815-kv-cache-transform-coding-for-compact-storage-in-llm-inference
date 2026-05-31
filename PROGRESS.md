@@ -2,19 +2,24 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Implemented kvtc calibration and compression/decompression code in `method/`.
+- Implemented artifact-only evaluation in `eval/`.
+- Added a small tracked prompt set and scripts for a first GPU smoke test.
+- `python validate.py --reference-only` passes after staging tracked method/eval files.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No compute-node results yet. The pending job will write `checkpoints/kvtc_smoke/metrics.json` and `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the submitted GPU job and inspect compression/fidelity scores.
+- If the smoke test succeeds, compare `scoring/scores.json` with `scoring/reference.json` and decide whether it supports `method_runs` or `core_claim`.
+- Extend toward downstream task accuracy if budget remains.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The first reproduction is scaled down to short prompts and a smaller available Qwen2.5 model to fit the initial smoke test.
 
 ## Deviations from Paper
 
@@ -35,3 +40,5 @@
      The test: could someone reading your code identify which algorithm from
      the paper you implemented? If not, you replaced the method. -->
 
+- Paper: calibration uses 160K-200K tokens and large Llama/Mistral/Qwen reasoning models. Current job: short tracked prompts and Qwen2.5-1.5B-Instruct for a first runnable smoke test, because the goal of this turn is to verify the actual codec end-to-end before scaling.
+- Paper: keys are compressed before/without rotary positional distortion. Current job: compresses the cache tensors exposed by Hugging Face for Qwen2.5. The PCA/DP/quantization/DEFLATE computation is preserved, but full RoPE-neutral hooks remain to be added for closer paper parity.
