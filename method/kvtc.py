@@ -221,8 +221,15 @@ def calibrate(
     mean = data.mean(dim=0)
     centered = data - mean
     max_rank = min(rank, centered.shape[0], centered.shape[1])
-    _, _, vh = torch.linalg.svd(centered, full_matrices=False)
-    basis = vh[:max_rank].T.contiguous()
+    if torch.cuda.is_available() and max_rank < min(centered.shape):
+        # The paper uses randomized SVD for calibration.  Using pca_lowrank here
+        # keeps larger smoke settings tractable while preserving the PCA step.
+        centered_for_pca = centered.to("cuda")
+        _, _, basis = torch.pca_lowrank(centered_for_pca, q=max_rank, center=False, niter=4)
+        basis = basis.cpu().contiguous()
+    else:
+        _, _, vh = torch.linalg.svd(centered, full_matrices=False)
+        basis = vh[:max_rank].T.contiguous()
     coeffs = centered @ basis
     blocks = _dp_allocate(coeffs, data.shape[1], target_compression, group_sizes, bit_widths)
     return KVTCCalibration(mean=mean, basis=basis, blocks=blocks, original_features=data.shape[1], target_compression=target_compression)

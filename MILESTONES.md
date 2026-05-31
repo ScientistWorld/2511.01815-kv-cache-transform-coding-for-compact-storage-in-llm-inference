@@ -10,5 +10,9 @@
 - Compute-node artifacts show high compression with preserved next-token top-1 behavior on the compact smoke benchmark.
 - The reproduction is scaled down from the paper's full benchmark suite and omits full RoPE-neutral key hooks, so the honest milestone remains `core_claim`.
 
+### [2026-05-31 07:40] - core_claim
+- Audited the implementation and confirmed it is not a surrogate: the code compresses and restores real KV-cache tensors using the paper's transform-coding pipeline.
+- Prepared a higher-rank, longer-context sweep to determine whether the workspace can honestly recover `core_claim_plus`.
+
 ## Stop Justification
-- Not stopped yet. A CPU validation job is being submitted to verify the packaged scorer state.
+- Not stopped yet. A GPU job is being submitted for the higher-rank, longer-context kvtc sweep.

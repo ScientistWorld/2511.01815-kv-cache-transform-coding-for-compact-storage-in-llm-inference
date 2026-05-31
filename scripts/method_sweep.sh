@@ -5,17 +5,19 @@ set -e
 
 cd /home/user
 
+python data/build_long_prompts.py --output data/kvtc_long_prompts.json
+
 for TARGET in 8 16 32; do
   python -m method.run_kvtc_experiment \
     --model data/downloads/Qwen2.5-1.5B-Instruct \
-    --prompts data/prompts.json \
+    --prompts data/kvtc_long_prompts.json \
     --output-dir "checkpoints/kvtc_${TARGET}x" \
     --method-name "kvtc${TARGET}x" \
     --target-compression "$TARGET" \
-    --rank 128 \
-    --max-tokens 128 \
+    --rank 1024 \
+    --max-tokens 512 \
     --sink-tokens 4 \
-    --window-tokens 16
+    --window-tokens 64
 done
 
 bash scripts/evaluate.sh \

@@ -11,6 +11,7 @@
 - Compression-target sweep artifacts exist for `kvtc8x`, `kvtc16x`, and `kvtc32x`; `python validate.py --compare` passes against the updated paper reference.
 - Continuation audit on 2026-05-31 confirmed the implementation is a real kvtc transform-coding pipeline, evaluation remains method-independent and artifact-based, and `scripts/evaluate.sh` works standalone on the three produced metric artifacts.
 - Milestone bookkeeping was corrected to keep the current claim at `core_claim`: the sweep reuses the same compact smoke setting, and all target-compression variants collapse to the same allocation at this scale.
+- Follow-up audit on 2026-05-31 found the same core method is real, but the equal sweep metrics are not a strong `core_claim_plus`; the next submitted job increases prompt length, PCA rank, and protected-window size to test a more meaningful second setting.
 
 ## Results
 
@@ -35,6 +36,8 @@
 - Job `c5dc40d2-5f6` was cancelled during the first sweep setting because it spent more than 40 minutes in key-transform calibration on a one-CPU node. The DP allocator was doing redundant work by recomputing identical block quantization errors for every budget state; it now precomputes candidate transition errors once per coefficient endpoint and uses a bounded budget grid.
 - Job `688b51d5-a72` initially failed only at validation because `scores.json` included `kvtc8x` and `kvtc32x`, while `reference.json` only listed `kvtc16x`. The reference now includes the corresponding Table 2 paper numbers for all reproduced sweep settings.
 - Local validation after the reference fix passes with `python validate.py --compare`; a CPU test job is being submitted to verify the packaged scorer on the compute path without spending GPU time.
+- The latest continuation did not find a completed CPU-validation job directory after the prior `action: submit`, so it validated locally and prepared a GPU rerun instead.
+- Local Python lacks torch, so the updated higher-rank kvtc path can only be smoke-tested inside the compute container.
 
 ## Deviations from Paper
 
