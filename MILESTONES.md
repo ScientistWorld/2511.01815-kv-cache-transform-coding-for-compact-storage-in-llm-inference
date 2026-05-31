@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -42,5 +42,11 @@
 - The job failed while writing `metrics.json` because the summary reducer tried to average raw logit vectors added for artifact-only scoring.
 - Fixed the reducer so summary metrics average only scalar numeric fields; raw logits remain in `per_prompt` rows for `eval/` to recompute scores.
 
+### [2026-05-31 09:05] - core_claim_plus
+- Job `67727c44-d6f` completed the corrected RoPE-aware kvtc sweep for `kvtc8x`, `kvtc16x`, and `kvtc32x`.
+- The corrected implementation reached 14.716x, 21.089x, and 43.136x compression respectively while preserving 100% next-token top-1 agreement on the compact benchmark.
+- KL remained below `1.9e-04` on train/test slices and `python validate.py --compare` plus `python validate.py --post-design` both passed after the rerun.
+- The active milestone is restored to `core_claim_plus`.
+
 ## Stop Justification
-- Not stopped; submitting a corrected RoPE-aware compute rerun.
+- Reproduced the core claim and an additional compression-setting sweep with the corrected RoPE-aware implementation; environment is packaged for gym use.
