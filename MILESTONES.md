@@ -49,4 +49,4 @@
 - The active milestone is restored to `core_claim_plus`.
 
 ## Stop Justification
-- Reproduced the core claim and an additional compression-setting sweep with the corrected RoPE-aware implementation; environment is packaged for gym use.
+- Completed at milestone `core_claim_plus`.
