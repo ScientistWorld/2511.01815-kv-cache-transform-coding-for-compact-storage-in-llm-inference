@@ -1,0 +1,203 @@
+{
+  "experiments": {
+    "general_quality_compression": {
+      "description": "Main mid-sized model benchmark from Table 2: quality under KV cache compression on GSM8K, MMLU, Qasper, Lost-in-the-Middle, and RULER variable tracking.",
+      "weight": 0.45,
+      "primary_metric": "quality_avg",
+      "metrics": {
+        "quality_avg": {"higher_is_better": true, "coefficient": 1.0},
+        "compression_ratio_midpoint": {"higher_is_better": true, "coefficient": 0.25},
+        "quality_drop_avg": {"higher_is_better": false, "coefficient": -0.5}
+      },
+      "results": {
+        "llama31_8b_vanilla": {
+          "type": "baseline",
+          "compression_ratio_midpoint": 1.0,
+          "quality_avg": 71.38,
+          "quality_drop_avg": 0.0,
+          "gsm8k": 56.8,
+          "mmlu": 60.5,
+          "qasper": 40.4,
+          "litm": 99.4,
+          "ruler_vt": 99.8
+        },
+        "llama31_8b_kvtc16x": {
+          "type": "proposed",
+          "compression_ratio_range": [18, 22],
+          "compression_ratio_midpoint": 20.0,
+          "quality_avg": 71.22,
+          "quality_drop_avg": 0.16,
+          "gsm8k": 56.9,
+          "mmlu": 60.1,
+          "qasper": 40.7,
+          "litm": 99.3,
+          "ruler_vt": 99.1
+        },
+        "mn_minitron_8b_vanilla": {
+          "type": "baseline",
+          "compression_ratio_midpoint": 1.0,
+          "quality_avg": 72.16,
+          "quality_drop_avg": 0.0,
+          "gsm8k": 59.1,
+          "mmlu": 64.3,
+          "qasper": 38.2,
+          "litm": 99.8,
+          "ruler_vt": 99.4
+        },
+        "mn_minitron_8b_kvtc16x": {
+          "type": "proposed",
+          "compression_ratio_range": [17, 21],
+          "compression_ratio_midpoint": 19.0,
+          "quality_avg": 72.22,
+          "quality_drop_avg": -0.06,
+          "gsm8k": 60.3,
+          "mmlu": 64.1,
+          "qasper": 38.6,
+          "litm": 99.3,
+          "ruler_vt": 98.8
+        },
+        "mistral_nemo_12b_vanilla": {
+          "type": "baseline",
+          "compression_ratio_midpoint": 1.0,
+          "quality_avg": 72.82,
+          "quality_drop_avg": 0.0,
+          "gsm8k": 61.9,
+          "mmlu": 64.5,
+          "qasper": 38.4,
+          "litm": 99.5,
+          "ruler_vt": 99.8
+        },
+        "mistral_nemo_12b_kvtc16x": {
+          "type": "proposed",
+          "compression_ratio_range": [17, 20],
+          "compression_ratio_midpoint": 18.5,
+          "quality_avg": 72.66,
+          "quality_drop_avg": 0.16,
+          "gsm8k": 62.0,
+          "mmlu": 64.4,
+          "qasper": 37.6,
+          "litm": 99.8,
+          "ruler_vt": 99.5
+        }
+      }
+    },
+    "reasoning_quality_compression": {
+      "description": "Reasoning-model benchmark from Table 3: AIME 2024, AIME 2025, and LiveCodeBench quality under cache compression.",
+      "weight": 0.25,
+      "primary_metric": "reasoning_avg",
+      "metrics": {
+        "reasoning_avg": {"higher_is_better": true, "coefficient": 1.0},
+        "compression_ratio_midpoint": {"higher_is_better": true, "coefficient": 0.2},
+        "reasoning_drop_avg": {"higher_is_better": false, "coefficient": -0.5}
+      },
+      "results": {
+        "qwen25_r1_15b_vanilla": {
+          "type": "baseline",
+          "compression_ratio_midpoint": 1.0,
+          "reasoning_avg": 21.43,
+          "reasoning_drop_avg": 0.0,
+          "aime24": 26.2,
+          "aime25": 21.7,
+          "livecodebench": 16.4
+        },
+        "qwen25_r1_15b_kvtc8x": {
+          "type": "proposed",
+          "compression_ratio_midpoint": 9.0,
+          "reasoning_avg": 21.9,
+          "reasoning_drop_avg": -0.47,
+          "aime24": 25.4,
+          "aime25": 24.2,
+          "livecodebench": 16.1
+        },
+        "qwen25_r1_7b_vanilla": {
+          "type": "baseline",
+          "compression_ratio_midpoint": 1.0,
+          "reasoning_avg": 42.8,
+          "reasoning_drop_avg": 0.0,
+          "aime24": 50.9,
+          "aime25": 40.8,
+          "livecodebench": 36.7
+        },
+        "qwen25_r1_7b_kvtc8x": {
+          "type": "proposed",
+          "compression_ratio_range": [9, 11],
+          "compression_ratio_midpoint": 10.0,
+          "reasoning_avg": 43.27,
+          "reasoning_drop_avg": -0.47,
+          "aime24": 52.5,
+          "aime25": 40.8,
+          "livecodebench": 36.5
+        }
+      }
+    },
+    "multigpu_long_context": {
+      "description": "Large-model pipeline-parallel benchmark from Table 4: Llama 3.3 70B Instruct on MATH-500, NIAH, and Lost-in-the-Middle.",
+      "weight": 0.2,
+      "primary_metric": "large_model_avg",
+      "metrics": {
+        "large_model_avg": {"higher_is_better": true, "coefficient": 1.0},
+        "compression_ratio_midpoint": {"higher_is_better": true, "coefficient": 0.2},
+        "large_model_drop_avg": {"higher_is_better": false, "coefficient": -0.5}
+      },
+      "results": {
+        "llama33_70b_vanilla": {
+          "type": "baseline",
+          "compression_ratio_midpoint": 1.0,
+          "large_model_avg": 91.87,
+          "large_model_drop_avg": 0.0,
+          "math500": 75.6,
+          "niah": 100.0,
+          "litm": 100.0
+        },
+        "llama33_70b_kvtc10x": {
+          "type": "proposed",
+          "compression_ratio_midpoint": 10.0,
+          "large_model_avg": 91.47,
+          "large_model_drop_avg": 0.4,
+          "math500": 74.4,
+          "niah": 100.0,
+          "litm": 100.0
+        },
+        "llama33_70b_kvtc20x": {
+          "type": "proposed",
+          "compression_ratio_midpoint": 20.0,
+          "large_model_avg": 90.87,
+          "large_model_drop_avg": 1.0,
+          "math500": 72.6,
+          "niah": 100.0,
+          "litm": 100.0
+        }
+      }
+    },
+    "cache_reuse_latency": {
+      "description": "Latency benchmark from Table 5: compression/decompression timings and TTFT versus recomputing KV cache on Mistral NeMo 12B.",
+      "weight": 0.1,
+      "primary_metric": "ttft_speedup",
+      "metrics": {
+        "ttft_speedup": {"higher_is_better": true, "coefficient": 1.0},
+        "decompression_ttft_ms": {"higher_is_better": false, "coefficient": -0.2},
+        "compression_plus_decompression_ms": {"higher_is_better": false, "coefficient": -0.1}
+      },
+      "results": {
+        "mistral_nemo_12b_bs8_ctx8k": {
+          "type": "proposed",
+          "compression_ms": 379,
+          "decompression_ms": 267,
+          "vanilla_recompute_ttft_ms": 3098,
+          "decompression_ttft_ms": 380,
+          "compression_plus_decompression_ms": 646,
+          "ttft_speedup": 8.15
+        },
+        "mistral_nemo_12b_bs2_ctx16k": {
+          "type": "proposed",
+          "compression_ms": 194,
+          "decompression_ms": 143,
+          "vanilla_recompute_ttft_ms": 1780,
+          "decompression_ttft_ms": 208,
+          "compression_plus_decompression_ms": 337,
+          "ttft_speedup": 8.56
+        }
+      }
+    }
+  }
+}
