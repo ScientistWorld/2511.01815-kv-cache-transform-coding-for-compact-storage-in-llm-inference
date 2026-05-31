@@ -148,6 +148,7 @@ dist/
 *.whl
 *.so
 *.so.*
+core.*
 
 # Hidden package variants
 .pylib/
