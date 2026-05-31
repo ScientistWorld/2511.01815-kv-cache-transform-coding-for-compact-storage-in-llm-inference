@@ -21,4 +21,4 @@
 - `python validate.py --compare` passed after the compute run, including artifact-only evaluation and import-separation checks.
 
 ## Stop Justification
-- Completed at `core_claim_plus`. Higher milestones would require adding the paper's full downstream task suite, more reported baselines, and RoPE-neutral key-cache hooks beyond the current compact storage/fidelity reproduction.
+- Completed at milestone `core_claim_plus`.
