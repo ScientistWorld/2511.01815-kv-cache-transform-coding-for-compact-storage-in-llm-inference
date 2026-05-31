@@ -37,5 +37,10 @@
 - The existing scored artifacts predate the RoPE-aware correction, so `core_claim_plus` cannot be signed off until the corrected implementation is rerun.
 - Keeping the active action as a GPU submission to regenerate scores from the corrected artifact format.
 
+### [2026-05-31 08:44] - method_runs
+- Job `847dc900-819` ran the corrected RoPE-aware method through calibration and all evaluation prompts for the first sweep setting.
+- The job failed while writing `metrics.json` because the summary reducer tried to average raw logit vectors added for artifact-only scoring.
+- Fixed the reducer so summary metrics average only scalar numeric fields; raw logits remain in `per_prompt` rows for `eval/` to recompute scores.
+
 ## Stop Justification
 - Not stopped; submitting a corrected RoPE-aware compute rerun.

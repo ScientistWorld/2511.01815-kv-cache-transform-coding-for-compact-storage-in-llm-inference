@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import numbers
 from pathlib import Path
 
 import torch
@@ -184,9 +185,13 @@ def _evaluate_prompt(model, tokenizer, text: str, key_cal, value_cal, args, devi
     }
 
 
-def _mean_dict(rows: list[dict[str, float]]) -> dict[str, float]:
+def _mean_dict(rows: list[dict[str, object]]) -> dict[str, float]:
     keys = rows[0].keys()
-    return {key: float(sum(row[key] for row in rows) / len(rows)) for key in keys}
+    return {
+        key: float(sum(float(row[key]) for row in rows) / len(rows))
+        for key in keys
+        if all(isinstance(row.get(key), numbers.Real) for row in rows)
+    }
 
 
 def main() -> None:

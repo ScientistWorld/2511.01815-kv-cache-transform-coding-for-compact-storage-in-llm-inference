@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
-test: false
+test: true
 milestone: method_runs
-notes: "Rerun the corrected RoPE-aware kvtc sweep and recompute scores from raw logits/error artifacts."
+notes: "Retry the corrected RoPE-aware kvtc sweep after fixing summary averaging for raw logit artifacts."

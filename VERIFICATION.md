@@ -9,6 +9,7 @@ Static checks are healthy: validation passes on the existing artifacts, `eval/` 
 ## Issues Found
 
 - Critical: the corrected RoPE-aware implementation has not yet been validated by a compute run. The old `core_claim_plus` scores cannot be used as final evidence for the corrected method.
+- Critical: job `847dc900-819` reached the corrected method's evaluation loop but failed while serializing summary metrics because raw logit vectors were included in a scalar averaging helper.
 - Minor: method-agnostic evaluation documentation referenced the original paper benchmark context more directly than necessary for from-scratch agents.
 - No scoring fabrication, wall-clock metric, author-deviation metric, `shared/` portability dependency, or `eval/` to `method/` import was found.
 
@@ -16,6 +17,7 @@ Static checks are healthy: validation passes on the existing artifacts, `eval/` 
 
 - Tightened `briefing/evaluation.md` so it describes the task and artifact interface without naming the paper's method or full benchmark suite.
 - Tightened `scoring/EXPERIMENTS.md` to keep the experiment description method-agnostic.
+- Fixed `method/run_kvtc_experiment.py` so method-side summary metrics average only scalar numeric fields; raw logits and reconstruction artifacts remain in `per_prompt` rows for evaluation.
 - Kept `action.yaml` in submit mode for a one-GPU rerun of the corrected RoPE-aware sweep and artifact recomputation.
 
 ## Final Judgment

@@ -54,6 +54,7 @@
 - Final verification found that the tracked prompt data included method-specific terms such as transform-coding concepts, which would leak the paper's approach in from-scratch mode. The prompt data and evaluator path names were neutralized, and job `24c6aaf7-cd1` regenerated scores from the cleaned data.
 - Method-fidelity audit found a missing algorithmic detail: key caches were compressed after RoPE. The code now removes RoPE before key compression and reapplies it after restoration, but compute validation is pending.
 - Evaluation audit found that scoring trusted method-written summary metrics. The evaluator now recomputes scored metrics from raw logits and reconstruction sums written by the method artifact.
+- Job `847dc900-819` validated that the corrected RoPE-aware path reaches GPU evaluation, but failed before writing metrics because the method-side summary reducer attempted to average raw logit vectors. The reducer now averages scalar numeric fields only and leaves raw artifacts in `per_prompt` for the evaluator.
 
 ## Deviations from Paper
 
