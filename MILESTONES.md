@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -23,5 +23,10 @@
 ### [2026-05-31 06:35] - none
 - Reviewed job `8e929854-bc4`: Hive killed the test-node run as an orphaned job after model loading, so it produced no method metrics and does not justify a higher milestone.
 - Added flushed stage logging to the method runner and prepared a normal-queue retry to avoid test-node preemption.
+
+### [2026-05-31 06:45] - core_claim
+- Job `84541c91-9aa` completed the actual kvtc pipeline end to end on Qwen2.5-1.5B-Instruct: PCA calibration, DP bit allocation, grouped quantization, DEFLATE accounting, restored-cache decoding, and artifact-only evaluation.
+- Reproduced the central compression/fidelity claim on the smoke benchmark: `kvtc16x` reached `81.799x` compression with `100.0%` next-token top-1 agreement and `0.165` KL on 4 evaluation prompts.
+- Prepared a compression-target sweep to test the same claim beyond the single core setting.
 
 ## Stop Justification

@@ -4,5 +4,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: none
-notes: "Normal-queue retry after test-node preemption; method runner now emits flushed stage logs and should complete kvtc metrics, scoring, and validation."
+milestone: core_claim
+notes: "Run a compression-target sweep for core_claim_plus: kvtc8x, kvtc16x, and kvtc32x on the same Qwen2.5 smoke benchmark, then evaluate all artifacts together."

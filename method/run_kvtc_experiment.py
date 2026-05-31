@@ -156,6 +156,7 @@ def main() -> None:
     parser.add_argument("--model", default="data/downloads/Qwen2.5-1.5B-Instruct")
     parser.add_argument("--prompts", type=Path, default=Path("data/prompts.json"))
     parser.add_argument("--output-dir", type=Path, default=Path("checkpoints/kvtc_smoke"))
+    parser.add_argument("--method-name", default=None)
     parser.add_argument("--target-compression", type=float, default=16.0)
     parser.add_argument("--rank", type=int, default=128)
     parser.add_argument("--max-tokens", type=int, default=128)
@@ -193,9 +194,13 @@ def main() -> None:
             "model": args.model,
         }
     )
+    method_name = args.method_name
+    if method_name is None:
+        compression_label = int(args.target_compression) if args.target_compression.is_integer() else args.target_compression
+        method_name = f"kvtc{compression_label}x"
     args.output_dir.mkdir(parents=True, exist_ok=True)
     with (args.output_dir / "metrics.json").open("w", encoding="utf-8") as handle:
-        json.dump({"kvtc16x": metrics, "per_prompt": rows}, handle, indent=2)
+        json.dump({method_name: metrics, "per_prompt": rows}, handle, indent=2)
     print(json.dumps(metrics, indent=2))
 
 

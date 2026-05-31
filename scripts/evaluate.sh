@@ -26,5 +26,7 @@ cd /home/user
 
 mkdir -p scoring
 
-METRICS_PATH="${1:-checkpoints/kvtc_smoke/metrics.json}"
-python -m eval.evaluate_kvtc --metrics "$METRICS_PATH" --scores scoring/scores.json
+if [ "$#" -eq 0 ]; then
+  set -- checkpoints/kvtc_smoke/metrics.json
+fi
+python -m eval.evaluate_kvtc --metrics "$@" --scores scoring/scores.json

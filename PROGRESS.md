@@ -5,19 +5,19 @@
 - Implemented kvtc calibration and compression/decompression code in `method/`.
 - Implemented artifact-only evaluation in `eval/`.
 - Added a small tracked prompt set and scripts for a first GPU smoke test.
-- `python validate.py --reference-only` passes.
-- `scripts/evaluate.sh` works standalone on a synthetic metrics artifact and writes a valid `scoring/scores.json`.
+- `python validate.py --compare` passes with reproduced kvtc scores.
+- `scripts/evaluate.sh` works standalone on method artifacts and writes a valid `scoring/scores.json`.
+- Added `scripts/method_sweep.sh` to evaluate the same kvtc implementation at multiple compression targets.
 
 ## Results
 
 - Compute-node jobs `5d9acf2a-8a8` and `b7e94c79-880` loaded Qwen2.5-1.5B and reached the evaluation step, but exited before writing metrics because modern Transformers rejected the restored legacy tuple cache (`tuple` has no `get_seq_length`).
 - Compute-node job `8e929854-bc4` loaded Qwen2.5-1.5B, then was killed by Hive with `Job orphaned: node reassigned to a newer running job` before producing metrics. This was an infrastructure preemption, not a method exception.
-- No completed scores yet. The next job should write `checkpoints/kvtc_smoke/metrics.json` and `scoring/scores.json`.
+- Compute-node job `84541c91-9aa` completed the core smoke reproduction. On Qwen2.5-1.5B-Instruct with 4 evaluation prompts, `kvtc16x` achieved `compression_ratio=81.799`, `quality_retention_percent=100.0`, `next_token_kl=0.165`, `top1_agreement_percent=100.0`, `key_relative_mse=0.0021`, and `value_relative_mse=0.4288`.
 
 ## Remaining
 
-- Run the submitted GPU job and inspect compression/fidelity scores.
-- If the smoke test succeeds, compare `scoring/scores.json` with `scoring/reference.json` and decide whether it supports `method_runs` or `core_claim`.
+- Run the submitted compression-target sweep and inspect whether the fidelity/compression trend is sensible across `kvtc8x`, `kvtc16x`, and `kvtc32x`.
 - Extend toward downstream task accuracy if budget remains.
 
 ## Issues
