@@ -14,7 +14,7 @@ def main() -> None:
     with args.metrics.open("r", encoding="utf-8") as handle:
         raw = json.load(handle)
     metrics = raw["kvtc16x"]
-    quality_retention = max(0.0, 100.0 - 25.0 * metrics["next_token_kl"])
+    quality_retention = metrics["top1_agreement_percent"]
     scores = {
         "experiments": {
             "cache_transform_coding_core": {

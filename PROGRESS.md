@@ -5,7 +5,8 @@
 - Implemented kvtc calibration and compression/decompression code in `method/`.
 - Implemented artifact-only evaluation in `eval/`.
 - Added a small tracked prompt set and scripts for a first GPU smoke test.
-- `python validate.py --reference-only` passes after staging tracked method/eval files.
+- `python validate.py --reference-only` passes.
+- `scripts/evaluate.sh` works standalone on a synthetic metrics artifact and writes a valid `scoring/scores.json`.
 
 ## Results
 
@@ -20,6 +21,8 @@
 ## Issues
 
 - The first reproduction is scaled down to short prompts and a smaller available Qwen2.5 model to fit the initial smoke test.
+- Audit on 2026-05-31 found no compute-node scores or logs, so the method still needs to run before any milestone above `none` can be claimed.
+- The evaluator initially converted KL to a quality-retention percentage with an arbitrary formula; this was fixed to use directly measured next-token top-1 agreement.
 
 ## Deviations from Paper
 
