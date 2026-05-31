@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Run a compression-target sweep for core_claim_plus: kvtc8x, kvtc16x, and kvtc32x on the same Qwen2.5 smoke benchmark, then evaluate all artifacts together."
+notes: "Retry the kvtc8x/16x/32x compression sweep after optimizing DP allocation by caching transition errors and bounding the budget grid."

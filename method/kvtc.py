@@ -160,33 +160,38 @@ def _dp_allocate(
     target_compression: float,
     group_sizes: tuple[int, ...],
     bit_widths: tuple[int, ...],
+    max_budget_units: int = 2048,
 ) -> list[QuantBlock]:
     rows, cols = coeffs.shape
     budget_bits = max(1, int(rows * original_features * 16 / target_compression))
-    unit = max(1, rows)
+    unit = max(1, rows, math.ceil(budget_bits / max_budget_units))
     budget_units = max(1, budget_bits // unit)
     inf = float("inf")
     best = [[inf] * (budget_units + 1) for _ in range(cols + 1)]
     back: list[list[tuple[int, int, int] | None]] = [[None] * (budget_units + 1) for _ in range(cols + 1)]
     best[0] = [0.0] * (budget_units + 1)
     for i in range(1, cols + 1):
+        transitions: list[tuple[int, int, int, float]] = []
+        for size in group_sizes:
+            if size > i:
+                continue
+            block = coeffs[:, i - size : i]
+            for bits in bit_widths:
+                raw_cost = 0 if bits == 0 else rows * size * bits + 32
+                cost = math.ceil(raw_cost / unit)
+                if cost <= budget_units:
+                    transitions.append((size, bits, cost, _simulate_error(block, bits)))
         for budget in range(budget_units + 1):
             if budget > 0 and best[i][budget - 1] < best[i][budget]:
                 best[i][budget] = best[i][budget - 1]
                 back[i][budget] = back[i][budget - 1]
-            for size in group_sizes:
-                if size > i:
+            for size, bits, cost, error in transitions:
+                if cost > budget:
                     continue
-                block = coeffs[:, i - size : i]
-                for bits in bit_widths:
-                    raw_cost = 0 if bits == 0 else rows * size * bits + 32
-                    cost = math.ceil(raw_cost / unit)
-                    if cost > budget:
-                        continue
-                    candidate = best[i - size][budget - cost] + _simulate_error(block, bits)
-                    if candidate < best[i][budget]:
-                        best[i][budget] = candidate
-                        back[i][budget] = (size, bits, cost)
+                candidate = best[i - size][budget - cost] + error
+                if candidate < best[i][budget]:
+                    best[i][budget] = candidate
+                    back[i][budget] = (size, bits, cost)
     blocks: list[QuantBlock] = []
     i = cols
     budget = min(range(budget_units + 1), key=lambda b: best[cols][b])

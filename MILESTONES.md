@@ -29,4 +29,8 @@
 - Reproduced the central compression/fidelity claim on the smoke benchmark: `kvtc16x` reached `81.799x` compression with `100.0%` next-token top-1 agreement and `0.165` KL on 4 evaluation prompts.
 - Prepared a compression-target sweep to test the same claim beyond the single core setting.
 
+### [2026-05-31 07:29] - core_claim
+- Cancelled sweep job `c5dc40d2-5f6` after it stalled in the first key-transform calibration on a slow one-CPU node.
+- Optimized the same DP bit-allocation algorithm by caching per-transition quantization errors and bounding the budget grid, then prepared a retry of the sweep.
+
 ## Stop Justification

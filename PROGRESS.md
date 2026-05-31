@@ -27,6 +27,7 @@
 - The evaluator initially converted KL to a quality-retention percentage with an arbitrary formula; this was fixed to use directly measured next-token top-1 agreement.
 - Jobs `5d9acf2a-8a8` and `b7e94c79-880` exposed a cache API mismatch: `unflatten_cache` returns legacy `((key, value), ...)` tuples, while Qwen2 in the installed Transformers build expects a `Cache` object. `method/run_kvtc_experiment.py` now tries multiple supported conversions: `DynamicCache.from_legacy_cache`, manual `DynamicCache.update`, and patching the original cache object's layer tensors as a template.
 - Job `8e929854-bc4` was preempted on a test node. The next submission uses the normal queue and the method runner now emits flushed stage logs for model loading, calibration-cache collection, transform calibration, and evaluation.
+- Job `c5dc40d2-5f6` was cancelled during the first sweep setting because it spent more than 40 minutes in key-transform calibration on a one-CPU node. The DP allocator was doing redundant work by recomputing identical block quantization errors for every budget state; it now precomputes candidate transition errors once per coefficient endpoint and uses a bounded budget grid.
 
 ## Deviations from Paper
 
