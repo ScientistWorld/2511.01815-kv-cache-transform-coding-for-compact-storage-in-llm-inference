@@ -25,7 +25,8 @@ def _tokenize(tokenizer, text: str, max_tokens: int, device: torch.device) -> to
 def _collect_cache_matrices(model, tokenizer, prompts: list[str], args, device: torch.device):
     key_mats = []
     value_mats = []
-    for text in prompts:
+    for index, text in enumerate(prompts, start=1):
+        print(f"[kvtc] collecting calibration cache {index}/{len(prompts)}", flush=True)
         ids = _tokenize(tokenizer, text, args.max_tokens, device)
         if ids.shape[1] < args.sink_tokens + 4:
             continue
@@ -165,16 +166,22 @@ def main() -> None:
     torch.manual_seed(0)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     dtype = torch.float16 if device.type == "cuda" else torch.float32
+    print(f"[kvtc] loading tokenizer and model from {args.model} on {device}", flush=True)
     tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
     model = AutoModelForCausalLM.from_pretrained(args.model, torch_dtype=dtype, local_files_only=True).to(device)
     model.eval()
 
     prompts = _load_prompts(args.prompts)
     key_mats, value_mats = _collect_cache_matrices(model, tokenizer, prompts["calibration"], args, device)
+    print(f"[kvtc] calibrating key transform with {len(key_mats)} matrices", flush=True)
     key_cal = calibrate(key_mats, rank=args.rank, target_compression=args.target_compression)
+    print(f"[kvtc] calibrating value transform with {len(value_mats)} matrices", flush=True)
     value_cal = calibrate(value_mats, rank=args.rank, target_compression=args.target_compression)
 
-    rows = [_evaluate_prompt(model, tokenizer, text, key_cal, value_cal, args, device) for text in prompts["evaluation"]]
+    rows = []
+    for index, text in enumerate(prompts["evaluation"], start=1):
+        print(f"[kvtc] evaluating compressed cache {index}/{len(prompts['evaluation'])}", flush=True)
+        rows.append(_evaluate_prompt(model, tokenizer, text, key_cal, value_cal, args, device))
     metrics = _mean_dict(rows)
     metrics.update(
         {

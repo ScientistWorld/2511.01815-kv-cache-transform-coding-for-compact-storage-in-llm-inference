@@ -11,6 +11,7 @@
 ## Results
 
 - Compute-node jobs `5d9acf2a-8a8` and `b7e94c79-880` loaded Qwen2.5-1.5B and reached the evaluation step, but exited before writing metrics because modern Transformers rejected the restored legacy tuple cache (`tuple` has no `get_seq_length`).
+- Compute-node job `8e929854-bc4` loaded Qwen2.5-1.5B, then was killed by Hive with `Job orphaned: node reassigned to a newer running job` before producing metrics. This was an infrastructure preemption, not a method exception.
 - No completed scores yet. The next job should write `checkpoints/kvtc_smoke/metrics.json` and `scoring/scores.json`.
 
 ## Remaining
@@ -25,6 +26,7 @@
 - Audit on 2026-05-31 found no compute-node scores or logs, so the method still needs to run before any milestone above `none` can be claimed.
 - The evaluator initially converted KL to a quality-retention percentage with an arbitrary formula; this was fixed to use directly measured next-token top-1 agreement.
 - Jobs `5d9acf2a-8a8` and `b7e94c79-880` exposed a cache API mismatch: `unflatten_cache` returns legacy `((key, value), ...)` tuples, while Qwen2 in the installed Transformers build expects a `Cache` object. `method/run_kvtc_experiment.py` now tries multiple supported conversions: `DynamicCache.from_legacy_cache`, manual `DynamicCache.update`, and patching the original cache object's layer tensors as a template.
+- Job `8e929854-bc4` was preempted on a test node. The next submission uses the normal queue and the method runner now emits flushed stage logs for model loading, calibration-cache collection, transform calibration, and evaluation.
 
 ## Deviations from Paper
 

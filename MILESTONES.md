@@ -20,4 +20,8 @@
 - Reviewed failed retry `b7e94c79-880`: the first cache compatibility patch was insufficient in the installed Transformers build, and the restored cache still reached Qwen2 as a tuple.
 - Extended cache conversion to support manual `DynamicCache.update` construction and template-cache tensor replacement before resubmitting the smoke experiment.
 
+### [2026-05-31 06:35] - none
+- Reviewed job `8e929854-bc4`: Hive killed the test-node run as an orphaned job after model loading, so it produced no method metrics and does not justify a higher milestone.
+- Added flushed stage logging to the method runner and prepared a normal-queue retry to avoid test-node preemption.
+
 ## Stop Justification

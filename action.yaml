@@ -3,6 +3,6 @@
 # only after your turn ends. Sleeping blocks the entire pipeline.
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: none
-notes: "Retry kvtc smoke test with robust restored-cache conversion: DynamicCache.from_legacy_cache, manual DynamicCache.update, and template cache tensor replacement."
+notes: "Normal-queue retry after test-node preemption; method runner now emits flushed stage logs and should complete kvtc metrics, scoring, and validation."
