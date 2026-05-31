@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
-milestone: core_claim
-notes: "Run a higher-rank, longer-context kvtc sweep (rank 1024, 512-token prompts, sink 4/window 64) to test whether the reproduction can honestly restore core_claim_plus."
+milestone: core_claim_plus
+notes: "Restored core_claim_plus: job edcc6f66-bfe completed the higher-rank, longer-context kvtc sweep at 8x/16x/32x targets with 14.70x/21.07x/43.10x compression and 100% next-token agreement; validation passed."
