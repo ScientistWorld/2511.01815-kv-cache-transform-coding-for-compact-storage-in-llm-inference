@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "GPU smoke test for the implemented kvtc pipeline: load local Qwen2.5-1.5B, calibrate PCA/DP quantization on real KV caches, compress/decompress evaluation caches, write scores, and validate."
+notes: "Retry the kvtc smoke test after wrapping reconstructed legacy KV tuples as Transformers DynamicCache objects; expect metrics.json, scores.json, and validate.py --compare to complete."

@@ -45,6 +45,17 @@ def _relative_mse(original: torch.Tensor, restored: torch.Tensor) -> float:
     return float((torch.mean(diff * diff) / denom).item())
 
 
+def _as_transformers_cache(restored_past):
+    """Return a cache object for modern Transformers while keeping legacy support."""
+    try:
+        from transformers.cache_utils import DynamicCache
+    except ImportError:
+        return restored_past
+    if hasattr(DynamicCache, "from_legacy_cache"):
+        return DynamicCache.from_legacy_cache(restored_past)
+    return restored_past
+
+
 @torch.inference_mode()
 def _evaluate_prompt(model, tokenizer, text: str, key_cal, value_cal, args, device: torch.device):
     ids = _tokenize(tokenizer, text, args.max_tokens, device)
@@ -67,6 +78,7 @@ def _evaluate_prompt(model, tokenizer, text: str, key_cal, value_cal, args, devi
         device=device,
         dtype=next(model.parameters()).dtype,
     )
+    restored_past = _as_transformers_cache(restored_past)
     compressed_next = model(input_ids=probe, past_key_values=restored_past, use_cache=True).logits[:, -1, :]
 
     original_log_probs = F.log_softmax(original_next.float(), dim=-1)

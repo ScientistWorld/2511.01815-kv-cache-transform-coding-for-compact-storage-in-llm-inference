@@ -12,4 +12,8 @@
 - Audited the continuation workspace: no real scores or job logs were present, and no milestone above `none` is justified yet.
 - Verified the implementation is a real kvtc-style codec rather than a surrogate, fixed the evaluator's quality-retention calculation, and prepared another GPU smoke-test submission.
 
+### [2026-05-31 06:12] - none
+- Reviewed failed job `5d9acf2a-8a8`: the model loaded and the kvtc pipeline reached restored-cache evaluation, but Transformers rejected the reconstructed cache because it was a legacy tuple.
+- Patched the method runner to convert reconstructed legacy caches to `DynamicCache` when supported, and prepared a retry of the same smoke experiment.
+
 ## Stop Justification

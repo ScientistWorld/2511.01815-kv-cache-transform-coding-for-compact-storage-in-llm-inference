@@ -10,7 +10,8 @@
 
 ## Results
 
-- No compute-node results yet. The pending job will write `checkpoints/kvtc_smoke/metrics.json` and `scoring/scores.json`.
+- First compute-node job `5d9acf2a-8a8` loaded Qwen2.5-1.5B and reached the evaluation step, but exited before writing metrics because modern Transformers rejected the restored legacy tuple cache (`tuple` has no `get_seq_length`).
+- No completed scores yet. The next job should write `checkpoints/kvtc_smoke/metrics.json` and `scoring/scores.json`.
 
 ## Remaining
 
@@ -23,6 +24,7 @@
 - The first reproduction is scaled down to short prompts and a smaller available Qwen2.5 model to fit the initial smoke test.
 - Audit on 2026-05-31 found no compute-node scores or logs, so the method still needs to run before any milestone above `none` can be claimed.
 - The evaluator initially converted KL to a quality-retention percentage with an arbitrary formula; this was fixed to use directly measured next-token top-1 agreement.
+- Job `5d9acf2a-8a8` exposed a cache API mismatch: `unflatten_cache` returns legacy `((key, value), ...)` tuples, while Qwen2 in the installed Transformers build expects a `Cache` object. `method/run_kvtc_experiment.py` now wraps reconstructed caches with `DynamicCache.from_legacy_cache` when that API is available.
 
 ## Deviations from Paper
 
