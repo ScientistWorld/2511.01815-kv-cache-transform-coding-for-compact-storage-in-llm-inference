@@ -13,5 +13,8 @@ set -e
 
 cd /home/user
 
-bash scripts/method_sweep.sh
+bash scripts/evaluate.sh \
+  checkpoints/kvtc_8x/metrics.json \
+  checkpoints/kvtc_16x/metrics.json \
+  checkpoints/kvtc_32x/metrics.json
 python validate.py --compare

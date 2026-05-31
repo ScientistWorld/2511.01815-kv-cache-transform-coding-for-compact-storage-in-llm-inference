@@ -10,6 +10,7 @@
 - Added `scripts/method_sweep.sh` to evaluate the same kvtc implementation at multiple compression targets.
 - Compression-target sweep artifacts exist for `kvtc8x`, `kvtc16x`, and `kvtc32x`; `python validate.py --compare` passes against the updated paper reference.
 - Continuation audit on 2026-05-31 confirmed the implementation is a real kvtc transform-coding pipeline, evaluation remains method-independent and artifact-based, and `scripts/evaluate.sh` works standalone on the three produced metric artifacts.
+- Milestone bookkeeping was corrected to keep the current claim at `core_claim`: the sweep reuses the same compact smoke setting, and all target-compression variants collapse to the same allocation at this scale.
 
 ## Results
 
@@ -33,6 +34,7 @@
 - Job `8e929854-bc4` was preempted on a test node. The next submission uses the normal queue and the method runner now emits flushed stage logs for model loading, calibration-cache collection, transform calibration, and evaluation.
 - Job `c5dc40d2-5f6` was cancelled during the first sweep setting because it spent more than 40 minutes in key-transform calibration on a one-CPU node. The DP allocator was doing redundant work by recomputing identical block quantization errors for every budget state; it now precomputes candidate transition errors once per coefficient endpoint and uses a bounded budget grid.
 - Job `688b51d5-a72` initially failed only at validation because `scores.json` included `kvtc8x` and `kvtc32x`, while `reference.json` only listed `kvtc16x`. The reference now includes the corresponding Table 2 paper numbers for all reproduced sweep settings.
+- Local validation after the reference fix passes with `python validate.py --compare`; a CPU test job is being submitted to verify the packaged scorer on the compute path without spending GPU time.
 
 ## Deviations from Paper
 
