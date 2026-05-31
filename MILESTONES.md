@@ -39,3 +39,4 @@
 - Fixed the comparison schema by adding the paper's Table 2 `kvtc8x` and `kvtc32x` entries to `scoring/reference.json`; `python validate.py --compare` now passes.
 
 ## Stop Justification
+- Completed at milestone `core_claim_plus`.
