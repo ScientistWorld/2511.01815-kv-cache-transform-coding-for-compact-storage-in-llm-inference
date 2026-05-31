@@ -9,6 +9,7 @@
 - `scripts/evaluate.sh` works standalone on method artifacts and writes a valid `scoring/scores.json`.
 - Added `scripts/method_sweep.sh` to evaluate the same kvtc implementation at multiple compression targets.
 - Compression-target sweep artifacts exist for `kvtc8x`, `kvtc16x`, and `kvtc32x`; `python validate.py --compare` passes against the updated paper reference.
+- Continuation audit on 2026-05-31 confirmed the implementation is a real kvtc transform-coding pipeline, evaluation remains method-independent and artifact-based, and `scripts/evaluate.sh` works standalone on the three produced metric artifacts.
 
 ## Results
 
@@ -24,6 +25,7 @@
 
 ## Issues
 
+- Continuation audit found one packaging gap: `scripts/reproduce.sh` reran only the single 16x method path while the current scored deliverable is the three-target sweep. It now calls `scripts/method_sweep.sh` before validation.
 - The first reproduction is scaled down to short prompts and a smaller available Qwen2.5 model to fit the initial smoke test.
 - Audit on 2026-05-31 found no compute-node scores or logs, so the method still needs to run before any milestone above `none` can be claimed.
 - The evaluator initially converted KL to a quality-retention percentage with an arbitrary formula; this was fixed to use directly measured next-token top-1 agreement.

@@ -18,5 +18,5 @@ set -e
 
 cd /home/user
 
-bash scripts/method.sh
+bash scripts/method_sweep.sh
 python validate.py --compare

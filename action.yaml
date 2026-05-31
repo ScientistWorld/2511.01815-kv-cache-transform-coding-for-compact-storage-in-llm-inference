@@ -5,4 +5,4 @@ action: done
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Completed a scaled kvtc reproduction with three target-compression variants. The actual transform-coding pipeline runs on GPU artifacts, evaluate.sh writes scores.json, and python validate.py --compare passes."
+notes: "Continuation audit restored core_claim_plus. Fixed reproduce.sh to rerun the scored kvtc8x/16x/32x sweep; evaluate.sh and python validate.py --compare pass on existing artifacts."
