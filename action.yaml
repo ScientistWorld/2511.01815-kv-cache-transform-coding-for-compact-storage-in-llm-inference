@@ -2,4 +2,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Actual kvtc transform-coding method ran on compute for kvtc8x/16x/32x; scores.json shows 14.70x/21.07x/43.10x compression with 100% top-1 agreement and KL <= 5.4e-05. Train/test split scores are populated and validated; top-1 diagnostics are saturated and unweighted."
+notes: "Audited distribution paths; scripts/download.sh now fetches the Qwen model from Hugging Face relative to the repo and repairs partial downloads."
