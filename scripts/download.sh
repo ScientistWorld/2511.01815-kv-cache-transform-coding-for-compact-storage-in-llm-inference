@@ -7,10 +7,10 @@
 
 set -e
 
-cd /home/user
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 mkdir -p data/downloads
 
-if [ ! -e data/downloads/Qwen2.5-1.5B-Instruct ]; then
+if [ ! -f data/downloads/Qwen2.5-1.5B-Instruct/config.json ]; then
   huggingface-cli download Qwen/Qwen2.5-1.5B-Instruct \
     --local-dir data/downloads/Qwen2.5-1.5B-Instruct \
     --local-dir-use-symlinks False
