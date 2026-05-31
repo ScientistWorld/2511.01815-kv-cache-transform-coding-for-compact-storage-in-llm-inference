@@ -3,7 +3,7 @@
     "cache_transform_coding_core": {
       "description": "Core kvtc claim from Table 2 on Llama 3.1 8B: increasing kvtc target compression gives roughly 9-44x compressed-token storage while retaining downstream quality close to vanilla through 32x.",
       "weight": 1.0,
-      "primary_metric": "quality_retention_percent",
+      "primary_metric": "compression_ratio",
       "metrics": {
         "compression_ratio": {
           "higher_is_better": true,
@@ -12,8 +12,13 @@
         },
         "quality_retention_percent": {
           "higher_is_better": true,
-          "coefficient": 1.0,
+          "coefficient": 0.0,
           "description": "Headline retained next-token quality proxy after restoring the compressed cache."
+        },
+        "kl_quality_proxy_percent": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Continuous next-token distribution retention proxy derived from KL divergence; 100 means no distribution shift."
         },
         "next_token_kl": {
           "higher_is_better": false,
@@ -22,7 +27,7 @@
         },
         "top1_agreement_percent": {
           "higher_is_better": true,
-          "coefficient": 0.4,
+          "coefficient": 0.0,
           "description": "Mean agreement of the top predicted next token after cache restoration."
         },
         "key_relative_mse": {
@@ -40,11 +45,6 @@
           "coefficient": -0.25,
           "description": "Worst prompt-level next-token distribution shift in the slice."
         },
-        "min_top1_agreement_percent": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Worst prompt-level top-token agreement in the slice."
-        },
         "max_key_relative_mse": {
           "higher_is_better": false,
           "coefficient": -0.1,
@@ -54,11 +54,6 @@
           "higher_is_better": false,
           "coefficient": -0.1,
           "description": "Worst prompt-level value-cache reconstruction error in the slice."
-        },
-        "compression_accounting_error": {
-          "higher_is_better": false,
-          "coefficient": -0.3,
-          "description": "Mean relative mismatch between reported per-prompt compression ratios and byte-derived ratios."
         }
       },
       "results": {

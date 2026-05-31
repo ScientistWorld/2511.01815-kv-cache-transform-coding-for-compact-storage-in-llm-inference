@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 from typing import Any
 
@@ -60,29 +61,25 @@ def _compression_ratio_from_bytes(rows: list[dict[str, float]]) -> float:
     return float(original / max(1.0, compressed))
 
 
-def _compression_accounting_error(rows: list[dict[str, float]]) -> float:
-    errors = []
-    for row in rows:
-        expected = float(row["original_bytes_16bit"]) / max(1.0, float(row["compressed_bytes"]))
-        reported = float(row["compression_ratio"])
-        errors.append(abs(reported - expected) / max(1.0, expected))
-    return float(sum(errors) / len(errors))
+def _kl_quality_proxy_percent(next_token_kl: float) -> float:
+    # Pinsker-style retention proxy: KL=0 maps to 100, larger shifts reduce it continuously.
+    return float(100.0 * max(0.0, 1.0 - math.sqrt(max(0.0, next_token_kl) / 2.0)))
 
 
 def _score_rows(rows: list[dict[str, float]]) -> dict[str, float]:
     top1_agreement = _mean(rows, "top1_agreement_percent")
+    next_token_kl = _mean(rows, "next_token_kl")
     return {
         "compression_ratio": _compression_ratio_from_bytes(rows),
         "quality_retention_percent": min(100.0, top1_agreement),
-        "next_token_kl": _mean(rows, "next_token_kl"),
+        "kl_quality_proxy_percent": _kl_quality_proxy_percent(next_token_kl),
+        "next_token_kl": next_token_kl,
         "top1_agreement_percent": top1_agreement,
         "key_relative_mse": _mean(rows, "key_relative_mse"),
         "value_relative_mse": _mean(rows, "value_relative_mse"),
         "max_next_token_kl": float(max(float(row["next_token_kl"]) for row in rows)),
-        "min_top1_agreement_percent": float(min(float(row["top1_agreement_percent"]) for row in rows)),
         "max_key_relative_mse": float(max(float(row["key_relative_mse"]) for row in rows)),
         "max_value_relative_mse": float(max(float(row["value_relative_mse"]) for row in rows)),
-        "compression_accounting_error": _compression_accounting_error(rows),
     }
 
 

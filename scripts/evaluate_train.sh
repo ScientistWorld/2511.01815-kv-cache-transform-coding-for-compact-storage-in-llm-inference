@@ -13,10 +13,30 @@ cd /home/user
 
 mkdir -p scoring
 
-if [ "$#" -gt 0 ]; then
-  metrics_files=("$@")
-else
-  mapfile -t metrics_files < <(find checkpoints -mindepth 2 -maxdepth 3 -type f -name metrics.json | sort)
+metrics_roots=("$@")
+if [ "${#metrics_roots[@]}" -eq 0 ]; then
+  metrics_roots=(checkpoints)
+fi
+
+metrics_files=()
+for root in "${metrics_roots[@]}"; do
+  if [ -d "$root" ]; then
+    while IFS= read -r metrics_file; do
+      case "$(basename "$(dirname "$metrics_file")")" in
+        *smoke*) continue ;;
+      esac
+      metrics_files+=("$metrics_file")
+    done < <(find "$root" -type f -name metrics.json | sort)
+  elif [ -f "$root" ]; then
+    metrics_files+=("$root")
+  else
+    echo "Metrics path not found: $root" >&2
+    exit 1
+  fi
+done
+
+if [ "${#metrics_files[@]}" -gt 0 ]; then
+  mapfile -t metrics_files < <(printf '%s\n' "${metrics_files[@]}" | sort -u)
 fi
 
 if [ "${#metrics_files[@]}" -eq 0 ]; then
