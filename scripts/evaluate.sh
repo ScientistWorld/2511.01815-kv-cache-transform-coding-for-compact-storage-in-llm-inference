@@ -27,6 +27,11 @@ cd /home/user
 mkdir -p scoring
 
 if [ "$#" -eq 0 ]; then
-  set -- checkpoints/kvtc_smoke/metrics.json
+  mapfile -t metrics_files < <(find checkpoints -type f -name metrics.json | sort)
+  if [ "${#metrics_files[@]}" -eq 0 ]; then
+    echo "No metrics.json files found under checkpoints/. Provide one or more metrics files." >&2
+    exit 1
+  fi
+  set -- "${metrics_files[@]}"
 fi
-python -m eval.evaluate_kvtc --metrics "$@" --scores scoring/scores.json
+python -m eval.evaluate_cache_metrics --metrics "$@" --scores scoring/scores.json

@@ -5,12 +5,12 @@ set -e
 
 cd /home/user
 
-python data/build_long_prompts.py --output data/kvtc_long_prompts.json
+python data/build_long_prompts.py --output data/cache_long_prompts.json
 
 for TARGET in 8 16 32; do
   python -m method.run_kvtc_experiment \
     --model data/downloads/Qwen2.5-1.5B-Instruct \
-    --prompts data/kvtc_long_prompts.json \
+    --prompts data/cache_long_prompts.json \
     --output-dir "checkpoints/kvtc_${TARGET}x" \
     --method-name "kvtc${TARGET}x" \
     --target-compression "$TARGET" \

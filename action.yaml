@@ -1,5 +1,5 @@
-action: done
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: core_claim_plus
-notes: "Completed core_claim_plus. Main, train, and test evaluators pass validation; scores now include compression, quality-retention, KL, reconstruction, and worst-prompt constraint metrics."
+notes: "Rerun the compact kvtc sweep after removing method-specific leakage from tracked prompt data and evaluator naming; validate main/train/test scores."

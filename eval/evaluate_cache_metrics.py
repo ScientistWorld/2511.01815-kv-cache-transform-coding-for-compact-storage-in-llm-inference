@@ -50,7 +50,7 @@ def _score_rows(rows: list[dict[str, float]]) -> dict[str, float]:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--metrics", type=Path, nargs="+", default=[Path("checkpoints/kvtc_smoke/metrics.json")])
+    parser.add_argument("--metrics", type=Path, nargs="+", default=[Path("checkpoints/metrics.json")])
     parser.add_argument("--scores", type=Path, default=Path("scoring/scores.json"))
     args = parser.parse_args()
 

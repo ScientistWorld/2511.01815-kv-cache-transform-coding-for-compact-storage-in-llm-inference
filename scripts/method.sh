@@ -10,11 +10,11 @@ set -e
 
 cd /home/user
 
-python data/build_long_prompts.py --output data/kvtc_long_prompts.json
+python data/build_long_prompts.py --output data/cache_long_prompts.json
 
 python -m method.run_kvtc_experiment \
   --model data/downloads/Qwen2.5-1.5B-Instruct \
-  --prompts data/kvtc_long_prompts.json \
+  --prompts data/cache_long_prompts.json \
   --output-dir checkpoints/kvtc_smoke \
   --target-compression 16 \
   --rank 1024 \
