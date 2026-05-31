@@ -5,12 +5,61 @@
       "weight": 1.0,
       "primary_metric": "quality_retention_percent",
       "metrics": {
-        "compression_ratio": {"higher_is_better": true, "coefficient": 0.5},
-        "quality_retention_percent": {"higher_is_better": true, "coefficient": 1.0},
-        "next_token_kl": {"higher_is_better": false, "coefficient": -0.4},
-        "top1_agreement_percent": {"higher_is_better": true, "coefficient": 0.4},
-        "key_relative_mse": {"higher_is_better": false, "coefficient": -0.2},
-        "value_relative_mse": {"higher_is_better": false, "coefficient": -0.2}
+        "compression_ratio": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Byte-derived storage reduction relative to 16-bit KV tensors."
+        },
+        "quality_retention_percent": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Headline retained next-token quality proxy after restoring the compressed cache."
+        },
+        "next_token_kl": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "Mean KL divergence between original-cache and restored-cache next-token distributions."
+        },
+        "top1_agreement_percent": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Mean agreement of the top predicted next token after cache restoration."
+        },
+        "key_relative_mse": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean relative reconstruction error for compressed key-cache entries."
+        },
+        "value_relative_mse": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Mean relative reconstruction error for compressed value-cache entries."
+        },
+        "max_next_token_kl": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Worst prompt-level next-token distribution shift in the slice."
+        },
+        "min_top1_agreement_percent": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Worst prompt-level top-token agreement in the slice."
+        },
+        "max_key_relative_mse": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Worst prompt-level key-cache reconstruction error in the slice."
+        },
+        "max_value_relative_mse": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "Worst prompt-level value-cache reconstruction error in the slice."
+        },
+        "compression_accounting_error": {
+          "higher_is_better": false,
+          "coefficient": -0.3,
+          "description": "Mean relative mismatch between reported per-prompt compression ratios and byte-derived ratios."
+        }
       },
       "results": {
         "vanilla": {

@@ -15,7 +15,10 @@ METRIC_KEYS = (
     "top1_agreement_percent",
     "key_relative_mse",
     "value_relative_mse",
+    "compressed_bytes",
+    "original_bytes_16bit",
 )
+REQUIRED_ROW_KEYS = set(METRIC_KEYS)
 
 
 def _load_json(path: Path) -> dict[str, Any]:
@@ -40,6 +43,10 @@ def _slice_rows(raw: dict[str, Any], metrics_path: Path) -> list[dict[str, float
     sliced = [row for index, row in enumerate(rows) if index % 2 == SPLIT_PARITY]
     if not sliced:
         raise ValueError(f"{metrics_path} has no rows assigned to the {SLICE} slice")
+    for row_index, row in enumerate(sliced):
+        missing = sorted(REQUIRED_ROW_KEYS.difference(row))
+        if missing:
+            raise ValueError(f"{metrics_path} {SLICE} row {row_index} is missing required metrics: {missing}")
     return sliced
 
 
@@ -47,15 +54,35 @@ def _mean(rows: list[dict[str, float]], key: str) -> float:
     return float(sum(float(row[key]) for row in rows) / len(rows))
 
 
+def _compression_ratio_from_bytes(rows: list[dict[str, float]]) -> float:
+    original = sum(float(row["original_bytes_16bit"]) for row in rows)
+    compressed = sum(float(row["compressed_bytes"]) for row in rows)
+    return float(original / max(1.0, compressed))
+
+
+def _compression_accounting_error(rows: list[dict[str, float]]) -> float:
+    errors = []
+    for row in rows:
+        expected = float(row["original_bytes_16bit"]) / max(1.0, float(row["compressed_bytes"]))
+        reported = float(row["compression_ratio"])
+        errors.append(abs(reported - expected) / max(1.0, expected))
+    return float(sum(errors) / len(errors))
+
+
 def _score_rows(rows: list[dict[str, float]]) -> dict[str, float]:
     top1_agreement = _mean(rows, "top1_agreement_percent")
     return {
-        "compression_ratio": _mean(rows, "compression_ratio"),
+        "compression_ratio": _compression_ratio_from_bytes(rows),
         "quality_retention_percent": min(100.0, top1_agreement),
         "next_token_kl": _mean(rows, "next_token_kl"),
         "top1_agreement_percent": top1_agreement,
         "key_relative_mse": _mean(rows, "key_relative_mse"),
         "value_relative_mse": _mean(rows, "value_relative_mse"),
+        "max_next_token_kl": float(max(float(row["next_token_kl"]) for row in rows)),
+        "min_top1_agreement_percent": float(min(float(row["top1_agreement_percent"]) for row in rows)),
+        "max_key_relative_mse": float(max(float(row["key_relative_mse"]) for row in rows)),
+        "max_value_relative_mse": float(max(float(row["value_relative_mse"]) for row in rows)),
+        "compression_accounting_error": _compression_accounting_error(rows),
     }
 
 
