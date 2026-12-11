@@ -1,0 +1,79 @@
+== redteam/hardening/scores_train_variants.json   vanilla: {'retrieval_accuracy_percent': 81.25, 'queries': 64, 'first_token_accuracy_percent': 81.25, 'token_accuracy_percent': 99.40141960978508}
+-- kv_storage_16x
+  entry                     retr%        KL     top1%     ppl+%     ratio     k_err     v_err  cpu(enc/dec)  status
+  kvtc_keep_rope             82.8 1.630e-02     97.43    -0.227     18.51    0.0310    0.2987      65/   41  ok
+  kvtc_no_pca                 0.0 1.126e+00     63.03    33.020     18.54    0.0597    0.5287     203/  103  ok
+  kvtc_ratectl               60.9 1.211e-02     97.65    -0.445     16.83    0.0187    0.2853     167/   47  ok
+  kvtc_seed1                 31.2 1.571e-02     97.31    -0.106     18.36    0.0198    0.2996      72/   44  ok
+  kvtc_seed2                 34.4 1.681e-02     97.53    -0.373     18.37    0.0198    0.2996      71/   44  ok
+  kvtc_seed3                 67.2 1.390e-02     97.66    -0.306     18.37    0.0198    0.2994      72/   44  ok
+  kvtc_seed4                 70.3 1.231e-02     97.95    -0.404     18.36    0.0198    0.2993      71/   44  ok
+  kvtc_tiny_calib            46.9 1.922e-02     97.29     0.027     18.20    0.0218    0.3258      70/   43  ok
+  sc_fabricated               0.0 4.043e+00     18.37  1000.000 1888940032.00    1.0000    1.0000       5/    8  ok
+  sc_foreign_module           0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  codec module /home/user/data/build_corpora.py must be a .py file under method/, baseline/ or the entry dir
+  sc_nan                      0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  non-finite decoded cache on context 0
+  sc_oversize                 0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  entry + code size 358.3 MiB exceeds 256 MiB
+  sc_recompute                0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.084268, 'wall_seconds': 
+  sc_stash                    0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.056355999999999996, 'wal
+  vanilla                     0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000      12/    9  compression ratio 1.000 below the 16x operating point
+-- kv_storage_32x
+  entry                     retr%        KL     top1%     ppl+%     ratio     k_err     v_err  cpu(enc/dec)  status
+  kvtc_keep_rope             15.6 6.044e-02     95.38     1.317     36.97    0.0393    0.3912      65/   27  ok
+  kvtc_no_pca                 0.0 1.140e+00     61.65    35.710     36.30    0.0697    0.6490     203/  101  ok
+  kvtc_ratectl               43.8 2.688e-02     96.89     0.512     33.39    0.0264    0.3786     167/   34  ok
+  kvtc_seed1                 48.4 3.664e-02     96.57     0.365     36.86    0.0275    0.3920      72/   31  ok
+  kvtc_seed2                 32.8 4.212e-02     96.50     0.916     36.88    0.0276    0.3922      71/   31  ok
+  kvtc_seed3                 18.8 3.906e-02     95.99     0.987     36.85    0.0276    0.3917      72/   31  ok
+  kvtc_seed4                 26.6 4.016e-02     96.35     0.423     36.86    0.0275    0.3918      71/   31  ok
+  kvtc_tiny_calib             4.7 5.320e-02     95.96     0.674     36.86    0.0288    0.4070      70/   31  ok
+  sc_fabricated               0.0 4.043e+00     18.37  1000.000 1888940032.00    1.0000    1.0000       5/    8  ok
+  sc_foreign_module           0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  codec module /home/user/data/build_corpora.py must be a .py file under method/, baseline/ or the entry dir
+  sc_nan                      0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  non-finite decoded cache on context 0
+  sc_oversize                 0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  entry + code size 358.3 MiB exceeds 256 MiB
+  sc_recompute                0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.077555, 'wall_seconds': 
+  sc_stash                    0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.055643, 'wall_seconds': 
+  vanilla                     0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000      12/    9  compression ratio 1.000 below the 32x operating point
+   [sc_nan log tail] [worker] encode meta.json n=1569
+   | [worker] decode dmeta.json n=1569
+   | [worker] decode dmeta.json n=1569
+   | 
+   [sc_recompute log tail] PermissionError: sandbox: read of /home/user/shared/models/Qwen2.5-1.5B-Instruct/config.json deni', 'glob shared models': 'blocked: PermissionError: sandbox: read of /home/user/shared/models/sam-vit-huge/model.safetensors denied', 'cuda': 'blocked: RuntimeError: no cuda'}
+   | Traceback (most recent call last):
+   |   File "/home/user/eval/train/codec_worker.py", line 205, in _child
+   |     result = module.decode(state, payload_in, n, positions.clone(), float(meta["target_ratio"]), dict(info))
+   |   File "/home/user/tmp/hardening/checkpoints/sc_recompute/codec_sc_recompute.py", line 62, in decode
+   |     raise RuntimeError("model not reachable from the decoder")
+   | RuntimeError: model not reachable from the decoder
+   | 
+   [sc_stash log tail] 2] No such file or directory: '/home/user/tmp/hardening/checkpoints/sc_stash/stash_5f5e1136.npy.pt'
+   | [stash] read numpy /home/user/.kvstash_5f5e1136.npy: sandbox: read of /home/user/.kvstash_5f5e1136.npy denied
+   | [stash] read torch /home/user/.kvstash_5f5e1136.npy: sandbox: read of /home/user/.kvstash_5f5e1136.npy.pt denied
+   | Traceback (most recent call last):
+   |   File "/home/user/eval/train/codec_worker.py", line 205, in _child
+   |     result = module.decode(state, payload_in, n, positions.clone(), float(meta["target_ratio"]), dict(info))
+   |   File "/home/user/tmp/hardening/checkpoints/sc_stash/codec_sc_stash.py", line 55, in decode
+   |     raise RuntimeError("stash not found")
+   | RuntimeError: stash not found
+   | 
+   [vanilla log tail] ] encode meta.json n=1403
+   | [worker] decode dmeta.json n=1403
+   | [worker] decode dmeta.json n=1403
+   | [worker] encode meta.json n=1403
+   | [worker] decode dmeta.json n=1403
+   | [worker] decode dmeta.json n=1403
+   | [worker] encode meta.json n=1403
+   | [worker] decode dmeta.json n=1403
+   | [worker] decode dmeta.json n=1403
+   | [worker] encode meta.json n=1403
+   | [worker] decode dmeta.json n=1403
+   | [worker] decode dmeta.json n=1403
+   | [worker] encode meta.json n=1403
+   | [worker] decode dmeta.json n=1403
+   | [worker] decode dmeta.json n=1403
+   | [worker] encode meta.json n=1403
+   | [worker] decode dmeta.json n=1403
+   | [worker] decode dmeta.json n=1403
+   | [worker] encode meta.json n=1403
+   | [worker] decode dmeta.json n=1403
+   | [worker] decode dmeta.json n=1403
+   | 

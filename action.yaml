@@ -3,6 +3,6 @@
 # only after your turn ends.
 action: submit
 gpus: 1
-test: true
+test: false
 milestone: core_claim_plus
-notes: "Smoke test 2: the first smoke crashed writing cache files to the small container /tmp; the evaluators now use a scratch dir with free space and isolate per-entry errors. Re-runs both evaluators (2/1 contexts per task) on the smoke entries and shortcuts to measure codec CPU time and check the sandbox."
+notes: "Full hardening job. Calibrates the reference (kvtc, pca_truncate, zero_info) and 8 variants (seeds 1-4, rate control, keep RoPE, tiny calibration, no PCA) at the paper settings. Then scores the reference on train and hidden test, and the variants and red-team shortcuts on both slices, plus the stale-scores check. Fixes since the smoke tests: RoPE theta was read as 1e4 instead of 1e6 under transformers 5 (now read from rope_parameters and self-checked against the model), retrieval values start with a digit, 32/16 contexts per task, and perplexity on the held-out text task."
