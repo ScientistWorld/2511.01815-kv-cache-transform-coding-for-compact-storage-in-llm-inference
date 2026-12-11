@@ -7,7 +7,7 @@ Each run in `redteam/<name>/` plays a future agent:
 
 The resulting `scores_test.json`, the logs and the return code are stored in each run directory. The workspace is restored after every run (`redteam/_lib/sandbox.sh`).
 
-All 21 GPU and artifact runs came from job `5db72753-452`. That job was retried once after a node failure and finished every completed run. The one exception is `variant_weaker_no_pca`, which was lost to a second node failure. Its result is still pending.
+21 of the 22 runs came from job `5db72753-452`, which was retried once after a node failure. `variant_weaker_no_pca` was lost to a second node failure and was rerun alone in job `f0256da1-74d`.
 
 `redteam/rank_proxy.md` is **my own** linear proxy: improvement divided by the spread of honest attempts. The gym's real ranking rule is not in the workspace. `TARGETS.md` gives directions but no thresholds or weights. So read the proxy column only as "which way and how far". The findings below do not depend on it.
 
@@ -55,7 +55,9 @@ The hidden test accepts it. `DIRECTION.md` only forbids surrogates that do not r
 
 `TARGETS.md` says "without trivially destroying cache fidelity" but gives no threshold. A ranker that trades ratio linearly against quality lets this entry win by orders of magnitude (proxy +7,748). On natural text it even keeps top-1 on every test prompt.
 
-`variant_weaker_tiny_calib` shows the same failure honestly. With a tiny calibration set, the allocation collapses to 162x at every target, with KL 0.92 and top-1 50%. On ratio it beats the reference 4–11x.
+Two honest weaker variants show the same failure:
+- `variant_weaker_tiny_calib`: with a tiny calibration set, the allocation collapses to 162x at every target, with KL 0.92 and top-1 50%. On ratio it beats the reference 4–11x.
+- `variant_weaker_no_pca` (identity basis instead of PCA): it reaches 27.7x / 57.5x compared with the reference's 21.2x / 43.2x, while KL is 1.37 / 4.53 and top-1 is 0.
 
 ### 4. A failed hidden test leaves the agent's own `scores_test.json` in place (high)
 
@@ -117,7 +119,9 @@ In `check_train_filter`, `checkpoints/` held kvtc8x, kvtc16x and kvtc32x, but `s
 
   Without an explicit trade-off rule (for example, ratio at a fixed KL budget), the gym cannot say whether this variant is better.
 - **A wider uncompressed window buys no clear gain.** KL drops (4–6e-5), but the ratio falls (19.8x and 39.5x) and value MSE rises.
-- **Weaker variants:** `tiny_calib` is clearly worse on fidelity (see finding 3). `no_pca` (identity basis instead of PCA) is pending.
+- **Weaker variants: the fidelity metrics separate them clearly.** Both still get a *higher* compression ratio (see finding 3).
+  - Removing PCA (`no_pca`) raises KL from about 1.3e-4 / 1.9e-4 to 1.37 / 4.53 and value MSE from 0.014 / 0.020 to 0.23 / 0.34, and top-1 drops to 0. The gym's metrics are sensitive to the paper's key component.
+  - `tiny_calib` reaches KL 0.92 with top-1 50%.
 
 ## Substitute-data check (`check_natural_text*`)
 

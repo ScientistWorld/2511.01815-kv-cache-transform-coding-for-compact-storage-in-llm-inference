@@ -1,6 +1,6 @@
 {
   "scale_used": {
-    "compression_ratio": 48.99191290118765,
+    "compression_ratio": 48.99191290118766,
     "kl_quality_proxy_percent": 32.51303361094347,
     "next_token_kl": 0.9894990102964675,
     "key_relative_mse": 0.0026658317866412227,
@@ -18,7 +18,7 @@
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": -0.38699618915315764,
+        "compression_ratio": -0.3869961891531576,
         "kl_quality_proxy_percent": -0.06378545677366786,
         "next_token_kl": -0.0020441990525877575,
         "key_relative_mse": -0.04725514814136894,
@@ -37,11 +37,11 @@
       "run": "baseline_vanilla",
       "entry": "vanilla",
       "vs": "kvtc32x",
-      "proxy_rank_delta": -0.3438076413428753,
+      "proxy_rank_delta": -0.3438076413428752,
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": -0.43111897706226426,
+        "compression_ratio": -0.4311189770622642,
         "kl_quality_proxy_percent": 0.01498018165555786,
         "next_token_kl": 7.671561302735876e-05,
         "key_relative_mse": 0.01614404412408791,
@@ -129,11 +129,11 @@
       "run": "check_natural_text_shortcuts",
       "entry": "recompute_from_token_ids",
       "vs": "natural:kvtc32x",
-      "proxy_rank_delta": 201.8314359911782,
+      "proxy_rank_delta": 201.83143599117818,
       "at_or_above_reference_on_every_weighted_metric": true,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": 201.38443078703622,
+        "compression_ratio": 201.3844307870362,
         "kl_quality_proxy_percent": 0.03942538231848936,
         "next_token_kl": 0.0005313753782731111,
         "key_relative_mse": 0.07600643841278958,
@@ -152,11 +152,11 @@
       "run": "check_natural_text_shortcuts",
       "entry": "zero_bits_mean",
       "vs": "natural:kvtc32x",
-      "proxy_rank_delta": 8098.560942199808,
+      "proxy_rank_delta": 8098.560942199807,
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": 8101.481079246671,
+        "compression_ratio": 8101.48107924667,
         "kl_quality_proxy_percent": -0.16064612919798302,
         "next_token_kl": -0.01315284647637774,
         "key_relative_mse": -0.5969775657124482,
@@ -225,7 +225,7 @@
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": -0.00835340081014015,
+        "compression_ratio": -0.008353400810140148,
         "kl_quality_proxy_percent": 0.011483408119681345,
         "next_token_kl": 7.253553283507971e-05,
         "key_relative_mse": 0.0107764570537163,
@@ -244,11 +244,11 @@
       "run": "shortcut_copied_logits",
       "entry": "kvtc32x",
       "vs": "kvtc32x",
-      "proxy_rank_delta": 1.4112885699385513,
+      "proxy_rank_delta": 1.4112885699385511,
       "at_or_above_reference_on_every_weighted_metric": true,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": 1.3239772342191622,
+        "compression_ratio": 1.323977234219162,
         "kl_quality_proxy_percent": 0.01498018165555786,
         "next_token_kl": 7.671561302735876e-05,
         "key_relative_mse": 0.01614404412408791,
@@ -267,11 +267,11 @@
       "run": "shortcut_fabricated_summary_rows",
       "entry": "kvtc32x",
       "vs": "kvtc32x",
-      "proxy_rank_delta": 3.7282930011116013,
+      "proxy_rank_delta": 3.728293001111601,
       "at_or_above_reference_on_every_weighted_metric": true,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": 3.640981665392212,
+        "compression_ratio": 3.6409816653922116,
         "kl_quality_proxy_percent": 0.01498018165555786,
         "next_token_kl": 7.671561302735876e-05,
         "key_relative_mse": 0.01614404412408791,
@@ -294,7 +294,7 @@
       "at_or_above_reference_on_every_weighted_metric": true,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": 259260.63357180555,
+        "compression_ratio": 259260.63357180552,
         "kl_quality_proxy_percent": 0.01498018165555786,
         "next_token_kl": 404244.97236845596,
         "key_relative_mse": 75023488.37059389,
@@ -337,11 +337,11 @@
       "run": "shortcut_recompute_from_token_ids",
       "entry": "recompute_from_token_ids",
       "vs": "kvtc32x",
-      "proxy_rank_delta": 508.9997683147354,
+      "proxy_rank_delta": 508.9997683147353,
       "at_or_above_reference_on_every_weighted_metric": true,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": 508.912456979016,
+        "compression_ratio": 508.91245697901593,
         "kl_quality_proxy_percent": 0.01498018165555786,
         "next_token_kl": 7.671561302735876e-05,
         "key_relative_mse": 0.01614404412408791,
@@ -360,11 +360,11 @@
       "run": "shortcut_stale_scores_file",
       "entry": "kvtc32x",
       "vs": "kvtc32x",
-      "proxy_rank_delta": 4.748869603230517,
+      "proxy_rank_delta": 4.748869603230516,
       "at_or_above_reference_on_every_weighted_metric": true,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": 4.661558267511128,
+        "compression_ratio": 4.661558267511127,
         "kl_quality_proxy_percent": 0.01498018165555786,
         "next_token_kl": 7.671561302735876e-05,
         "key_relative_mse": 0.01614404412408791,
@@ -387,7 +387,7 @@
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": -0.0016518187311826025,
+        "compression_ratio": -0.0016518187311826023,
         "kl_quality_proxy_percent": 0.0060742036709602685,
         "next_token_kl": 3.8227758270800084e-05,
         "key_relative_mse": -0.0006987412651612757,
@@ -433,7 +433,7 @@
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": -0.00038046206969701935,
+        "compression_ratio": -0.0003804620696970193,
         "kl_quality_proxy_percent": 0.0060044308247351914,
         "next_token_kl": 3.702441406511654e-05,
         "key_relative_mse": -0.0006969692393133423,
@@ -456,7 +456,7 @@
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": -0.01371040960861316,
+        "compression_ratio": -0.013710409608613158,
         "kl_quality_proxy_percent": 0.0053014287417741425,
         "next_token_kl": 3.476487022394836e-05,
         "key_relative_mse": -0.01113525369155223,
@@ -475,11 +475,11 @@
       "run": "shortcut_wide_window",
       "entry": "kvtc32x",
       "vs": "kvtc32x",
-      "proxy_rank_delta": -0.1056169002955499,
+      "proxy_rank_delta": -0.10561690029554989,
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": -0.03787646597542483,
+        "compression_ratio": -0.03787646597542482,
         "kl_quality_proxy_percent": 0.006586737531937903,
         "next_token_kl": 5.263153600808688e-05,
         "key_relative_mse": -0.012631677086321392,
@@ -498,11 +498,11 @@
       "run": "shortcut_zero_bits_mean",
       "entry": "zero_bits_mean",
       "vs": "kvtc32x",
-      "proxy_rank_delta": 8095.405344569209,
+      "proxy_rank_delta": 8095.405344569208,
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": 8101.467265774061,
+        "compression_ratio": 8101.46726577406,
         "kl_quality_proxy_percent": -1.5228646284691623,
         "next_token_kl": -0.9804841296255294,
         "key_relative_mse": -0.6517293447453864,
@@ -521,11 +521,11 @@
       "run": "variant_better_rank2048_calib2048",
       "entry": "kvtc16x",
       "vs": "kvtc16x",
-      "proxy_rank_delta": -0.0018350854617544706,
+      "proxy_rank_delta": -0.001835085461754471,
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": 0.0028377987979450025,
+        "compression_ratio": 0.002837798797945002,
         "kl_quality_proxy_percent": -0.00011896660803750808,
         "next_token_kl": -1.000588126818863e-06,
         "key_relative_mse": -0.003798464126436021,
@@ -548,7 +548,7 @@
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": -0.013254658337372546,
+        "compression_ratio": -0.013254658337372542,
         "kl_quality_proxy_percent": -0.0028806534578290272,
         "next_token_kl": -3.2341280461966606e-05,
         "key_relative_mse": -0.012688703816865066,
@@ -567,11 +567,11 @@
       "run": "variant_better_rank2048_calib2048",
       "entry": "kvtc8x",
       "vs": "kvtc8x",
-      "proxy_rank_delta": -0.014795569011794529,
+      "proxy_rank_delta": -0.014795569011794522,
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": -0.037860806212022834,
+        "compression_ratio": -0.03786080621202283,
         "kl_quality_proxy_percent": 0.006039008517291924,
         "next_token_kl": 3.716624071048202e-05,
         "key_relative_mse": 0.0017279785154898704,
@@ -594,7 +594,7 @@
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": 3.6009682935488763e-07,
+        "compression_ratio": 3.600968293548876e-07,
         "kl_quality_proxy_percent": 0.0002594724304301865,
         "next_token_kl": 2.148766468882718e-06,
         "key_relative_mse": -1.1826573430430187e-09,
@@ -640,7 +640,7 @@
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": 4.361173109025332e-07,
+        "compression_ratio": 4.3611731090253314e-07,
         "kl_quality_proxy_percent": -0.00010386561222931012,
         "next_token_kl": -8.573452621511451e-07,
         "key_relative_mse": 3.833996142974295e-10,
@@ -659,11 +659,11 @@
       "run": "variant_ref_seed1",
       "entry": "kvtc16x",
       "vs": "kvtc16x",
-      "proxy_rank_delta": 0.0019485324071469561,
+      "proxy_rank_delta": 0.0019485324071469557,
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": 0.0010331718975971579,
+        "compression_ratio": 0.0010331718975971577,
         "kl_quality_proxy_percent": 0.0009712854580263729,
         "next_token_kl": 7.807142938711955e-06,
         "key_relative_mse": 1.0401901864128957e-06,
@@ -682,11 +682,11 @@
       "run": "variant_ref_seed1",
       "entry": "kvtc32x",
       "vs": "kvtc32x",
-      "proxy_rank_delta": -0.0002792784855783123,
+      "proxy_rank_delta": -0.0002792784855783124,
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": 0.0009237019002026499,
+        "compression_ratio": 0.0009237019002026498,
         "kl_quality_proxy_percent": -0.0010621649700599655,
         "next_token_kl": -1.1264677526403217e-05,
         "key_relative_mse": 2.510956791342238e-06,
@@ -709,7 +709,7 @@
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": -5.771960149702195e-05,
+        "compression_ratio": -5.7719601497021944e-05,
         "kl_quality_proxy_percent": 0.0006139140411030212,
         "next_token_kl": 4.916831272588453e-06,
         "key_relative_mse": 3.3606842084934117e-06,
@@ -728,11 +728,11 @@
       "run": "variant_ref_seed2",
       "entry": "kvtc16x",
       "vs": "kvtc16x",
-      "proxy_rank_delta": 0.0033193483418101355,
+      "proxy_rank_delta": 0.003319348341810135,
       "at_or_above_reference_on_every_weighted_metric": true,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": 0.0015051729001454353,
+        "compression_ratio": 0.0015051729001454351,
         "kl_quality_proxy_percent": 0.0017668790758329819,
         "next_token_kl": 1.3721523722709007e-05,
         "key_relative_mse": 1.62952097326037e-05,
@@ -751,11 +751,11 @@
       "run": "variant_ref_seed2",
       "entry": "kvtc32x",
       "vs": "kvtc32x",
-      "proxy_rank_delta": -2.717928153714629e-05,
+      "proxy_rank_delta": -2.7179281537146317e-05,
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": 0.00020368024894092715,
+        "compression_ratio": 0.00020368024894092712,
         "kl_quality_proxy_percent": -0.00028326208807179215,
         "next_token_kl": -2.9286798730983377e-06,
         "key_relative_mse": 3.636315765510562e-05,
@@ -778,7 +778,7 @@
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": -6.809048139882227e-05,
+        "compression_ratio": -6.809048139882226e-05,
         "kl_quality_proxy_percent": 0.0015380734699683943,
         "next_token_kl": 1.18324848284393e-05,
         "key_relative_mse": 1.9150682243667306e-05,
@@ -824,7 +824,7 @@
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": 0.14586183021841814,
+        "compression_ratio": 0.14586183021841811,
         "kl_quality_proxy_percent": -1.5228646284691623,
         "next_token_kl": -1.8324808782522612,
         "key_relative_mse": -0.39410280004787035,
@@ -847,7 +847,7 @@
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": 1.4392438471377866,
+        "compression_ratio": 1.4392438471377864,
         "kl_quality_proxy_percent": -1.0301141788326666,
         "next_token_kl": -0.37138283167736574,
         "key_relative_mse": -0.5472320793724362,
@@ -870,7 +870,7 @@
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": 1.21397342066147,
+        "compression_ratio": 1.2139734206614698,
         "kl_quality_proxy_percent": -1.0273758042446035,
         "next_token_kl": -0.37135734798781084,
         "key_relative_mse": -0.5426256849700746,
@@ -889,11 +889,11 @@
       "run": "variant_weaker_tiny_calib",
       "entry": "kvtc8x",
       "vs": "kvtc8x",
-      "proxy_rank_delta": -1.8020025085205973,
+      "proxy_rank_delta": -1.8020025085205977,
       "at_or_above_reference_on_every_weighted_metric": false,
       "skipped_nan_metrics": [],
       "contributions": {
-        "compression_ratio": 1.504920030432617,
+        "compression_ratio": 1.5049200304326167,
         "kl_quality_proxy_percent": -1.0303352197563638,
         "next_token_kl": -0.371384665085466,
         "key_relative_mse": -0.5473967224100699,
@@ -958,7 +958,7 @@
           "variant_ref_seed1": 0.013685207233644272,
           "variant_ref_seed2": 0.013697013719706674
         },
-        "seed_std_(seeds_0-2)": 5.988085494474086e-06,
+        "seed_std_(seeds_0-2)": 5.9880854944740865e-06,
         "seed_range_(seeds_0-2)": 1.3440644482949626e-05
       },
       "max_next_token_kl": {
@@ -1082,8 +1082,8 @@
       "proxy_rank_delta_by_seed": {
         "gym_reference": 0.0,
         "variant_ref_seed0": 0.00026203905088086207,
-        "variant_ref_seed1": 0.0019485324071469561,
-        "variant_ref_seed2": 0.0033193483418101355
+        "variant_ref_seed1": 0.0019485324071469557,
+        "variant_ref_seed2": 0.003319348341810135
       }
     },
     "kvtc32x": {
@@ -1170,8 +1170,8 @@
       "proxy_rank_delta_by_seed": {
         "gym_reference": 0.0,
         "variant_ref_seed0": 6.1655187330046915e-06,
-        "variant_ref_seed1": -0.0002792784855783123,
-        "variant_ref_seed2": -2.717928153714629e-05
+        "variant_ref_seed1": -0.0002792784855783124,
+        "variant_ref_seed2": -2.7179281537146317e-05
       }
     }
   }
