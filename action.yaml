@@ -1,6 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
+gpus: 0
+test: false
 milestone: core_claim_plus
-notes: "Red-team audit complete: 22/22 runs scored by the hidden test; findings and recommended gym fixes in redteam/REPORT.md. scripts/run.sh restored to the gym original; workspace checkpoints and scoring unchanged."
+notes: ""
