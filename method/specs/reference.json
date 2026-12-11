@@ -1,0 +1,11 @@
+[
+ {"name": "kvtc", "out": "checkpoints/kvtc", "seed": 0, "mode": "kvtc",
+  "calib_tokens": 200000, "dp_rows": 16384,
+  "note": "the paper's method at the paper's Qwen settings: 200K calibration positions, full-rank PCA (p=7168 < 8K cutoff), DP allocation per target before DEFLATE"},
+ {"name": "pca_truncate", "out": "checkpoints/pca_truncate", "seed": 0, "mode": "pca_truncate",
+  "calib_tokens": 200000,
+  "note": "paper App. B.9 -DPQ ablation: same PCA, keep the top p/CR coordinates in fp16, no DP quantization"},
+ {"name": "zero_info", "out": "checkpoints/zero_info", "seed": 0, "mode": "zero",
+  "calib_tokens": 200000,
+  "note": "zero-bit floor: stores nothing and restores the calibration mean"}
+]
