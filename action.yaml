@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening smoke test: small kvtc/baseline/variant calibration into tmp/smoke, then the new sandboxed train/test evaluators on 1 context per task with the red-team shortcut entries, plus the stale-scores check."
