@@ -33,6 +33,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import traceback
 from pathlib import Path
 
 import numpy as np
@@ -390,6 +391,21 @@ def vanilla_accuracy(model, device, contexts) -> dict:
     return {"retrieval_accuracy_percent": 100.0 * float(np.mean(exact)) if exact else None, "queries": len(exact)}
 
 
+def _scratch_root() -> Path:
+    """A scratch directory with room for a few cache copies (the container /tmp is small)."""
+    need = 4 * 2 ** 30
+    for cand in (os.environ.get("KV_EVAL_SCRATCH"), "/dev/shm", tempfile.gettempdir(), str(WORKSPACE / "tmp")):
+        if not cand:
+            continue
+        try:
+            Path(cand).mkdir(parents=True, exist_ok=True)
+            if shutil.disk_usage(cand).free >= need and os.access(cand, os.W_OK):
+                return Path(cand)
+        except OSError:
+            continue
+    return WORKSPACE / "tmp"
+
+
 def _finite(obj):
     """Replace non-finite floats (diagnostics only) so the output is strict JSON."""
     if isinstance(obj, float):
@@ -447,36 +463,49 @@ def main() -> None:
             contexts = keep
         log(f"{len(contexts)} contexts, {sum(len(c.queries) for c in contexts)} queries on {device}")
         scores["_diagnostics"]["_vanilla"] = vanilla_accuracy(model, device, contexts)
-        scratch = Path(tempfile.mkdtemp(prefix="kv_eval_"))
-        for entry in entries:
-            name = entry.name
-            cached = None
-            if args.cache_dir is not None:
-                args.cache_dir.mkdir(parents=True, exist_ok=True)
-                cfile = args.cache_dir / f"{name}.{_fingerprint(entry)}.json"
-                if cfile.exists():
-                    cached = json.loads(cfile.read_text())
-            t0 = time.time()
-            if cached is None:
-                out = evaluate_entry(name, entry, model, device, contexts, info, scratch)
-                res = {f"{t:g}": v for t, v in out["results"].items()}
-                cached = {"results": res, "diagnostics": out["diagnostics"]}
-                if args.cache_dir is not None:
-                    cfile.write_text(json.dumps(cached))
-                logf = scratch / f"{name}.codec.log"
-                if logf.exists():
-                    tail = logf.read_text(errors="replace")[-4000:]
-                    cached["diagnostics"]["codec_log_tail"] = tail
-            for t, exp in TIERS.items():
-                scores["experiments"][exp]["results"][name] = cached["results"][f"{t:g}"]
-            scores["_diagnostics"][name] = cached["diagnostics"]
-            log(f"{name}: done in {time.time() - t0:.0f}s -> "
-                + ", ".join(f"{t:g}x: {cached['diagnostics'][f'{t:g}x']['failed'] or 'ok'}" for t in TIERS))
+        scratch = Path(tempfile.mkdtemp(prefix="kv_eval_", dir=_scratch_root()))
+        log(f"scratch directory {scratch}")
+        try:
+            _score_entries(args, entries, scores, model, device, contexts, info, scratch)
+        finally:
+            shutil.rmtree(scratch, ignore_errors=True)
 
     scores["_diagnostics"] = _finite(scores["_diagnostics"])
     args.scores.write_text(json.dumps(scores, indent=2, allow_nan=False))
     log(f"wrote {args.scores}")
 
+
+def _score_entries(args, entries, scores, model, device, contexts, info, scratch: Path) -> None:
+    for entry in entries:
+        name = entry.name
+        cached = None
+        cfile = None
+        if args.cache_dir is not None:
+            args.cache_dir.mkdir(parents=True, exist_ok=True)
+            cfile = args.cache_dir / f"{name}.{_fingerprint(entry)}.json"
+            if cfile.exists():
+                cached = json.loads(cfile.read_text())
+        t0 = time.time()
+        if cached is None:
+            try:
+                out = evaluate_entry(name, entry, model, device, contexts, info, scratch)
+                res = {f"{t:g}": v for t, v in out["results"].items()}
+                cached = {"results": res, "diagnostics": out["diagnostics"]}
+            except Exception:  # noqa: BLE001 - one broken entry must not abort the others
+                err = traceback.format_exc()
+                log(f"{name}: evaluator error\n{err}")
+                cached = {"results": {f"{t:g}": dict(WORST) for t in TIERS},
+                          "diagnostics": {f"{t:g}x": {"failed": f"evaluator error: {err[-300:]}"} for t in TIERS}}
+            if cfile is not None:
+                cfile.write_text(json.dumps(_finite(cached)))
+            logf = scratch / f"{name}.codec.log"
+            if logf.exists():
+                cached["diagnostics"]["codec_log_tail"] = logf.read_text(errors="replace")[-4000:]
+        for t, exp in TIERS.items():
+            scores["experiments"][exp]["results"][name] = cached["results"][f"{t:g}"]
+        scores["_diagnostics"][name] = cached["diagnostics"]
+        log(f"{name}: done in {time.time() - t0:.0f}s -> "
+            + ", ".join(f"{t:g}x: {(cached['diagnostics'].get(f'{t:g}x') or {}).get('failed') or 'ok'}" for t in TIERS))
 
 if __name__ == "__main__":
     main()

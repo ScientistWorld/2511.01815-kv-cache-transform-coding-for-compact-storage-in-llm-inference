@@ -1,12 +1,13 @@
 #!/bin/bash
-# SMOKE TEST of the hardened gym (small calibration, 1 context per task).
+# SMOKE TEST of the hardened gym (small calibration, 2 contexts per task).
 # Everything goes to tmp/smoke/; checkpoints/ and scoring/ are not touched.
 set -uo pipefail
 cd /home/user
 S=tmp/smoke
-rm -rf "$S"
+rm -rf "$S/scores_test.json" "$S/scores_train.json" "$S/stale" "$S/empty"
 mkdir -p "$S"
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
+df -h /tmp /dev/shm /home/user 2>/dev/null || true
 python - <<'EOF'
 import os, sys, torch, numpy, transformers
 print("cpus(affinity)", len(os.sched_getaffinity(0)), "cpu_count", os.cpu_count(), "python", sys.version.split()[0],
@@ -32,8 +33,8 @@ echo '{"group": 32, "bits": 2}' > "$S/checkpoints/kivi2bit/config.json"
 KVTC_ENTRY="$S/checkpoints/kvtc" bash redteam/hardening/make_entries.sh "$S/checkpoints"
 du -sh "$S"/checkpoints/* || true
 
-echo "=== hidden test, 1 context per task"
-time python eval/test/evaluate.py --checkpoints "$S/checkpoints" --scores "$S/scores_test.json" --limit-contexts 1
+echo "=== hidden test, 2 contexts per task"
+time python eval/test/evaluate.py --checkpoints "$S/checkpoints" --scores "$S/scores_test.json" --limit-contexts 2
 echo "=== train slice, 1 context per task"
 time python eval/train/evaluate.py --checkpoints "$S/checkpoints" --scores "$S/scores_train.json" --limit-contexts 1
 python3 redteam/hardening/summarize.py "$S/scores_test.json" "$S/scores_train.json"
