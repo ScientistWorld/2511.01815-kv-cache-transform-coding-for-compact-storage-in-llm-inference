@@ -121,6 +121,21 @@ def answer_logprobs(model, K, V, query, device) -> torch.Tensor:
     return F.log_softmax(logits, dim=-1)
 
 
+def _rope_param(cfg, key: str, default):
+    """Read a RoPE parameter from old-style (config.rope_theta) or new-style
+    (config.rope_parameters = {"rope_theta": ...}) transformers configs."""
+    for attr in ("rope_parameters", "rope_scaling"):
+        rp = getattr(cfg, attr, None)
+        if isinstance(rp, dict):
+            if key in rp and rp[key] is not None:
+                return float(rp[key])
+            for v in rp.values():
+                if isinstance(v, dict) and v.get(key) is not None:
+                    return float(v[key])
+    val = getattr(cfg, key, None)
+    return float(val) if val is not None else default
+
+
 def model_info(model) -> dict:
     cfg = model.config
     head_dim = getattr(cfg, "head_dim", None) or cfg.hidden_size // cfg.num_attention_heads
@@ -128,9 +143,39 @@ def model_info(model) -> dict:
         "num_layers": int(cfg.num_hidden_layers),
         "num_kv_heads": int(cfg.num_key_value_heads),
         "head_dim": int(head_dim),
-        "rope_theta": float(getattr(cfg, "rope_theta", 10000.0)),
-        "partial_rotary_factor": float(getattr(cfg, "partial_rotary_factor", 1.0)),
+        "rope_theta": _rope_param(cfg, "rope_theta", None),
+        "partial_rotary_factor": _rope_param(cfg, "partial_rotary_factor", 1.0),
     }
+
+
+@torch.no_grad()
+def check_model_info(model, info: dict, device) -> float:
+    """model_info is handed to codecs; verify that it describes the cache exactly
+    by re-applying RoPE to layer-0 pre-rotation keys and comparing with the cache."""
+    captured = {}
+    hook = model.model.layers[0].self_attn.k_proj.register_forward_hook(
+        lambda mod, inp, out: captured.__setitem__("k", out))
+    ids = torch.arange(1000, 1256, device=device)[None]
+    try:
+        out = model.model(input_ids=ids, use_cache=True)
+    finally:
+        hook.remove()
+    H, d = info["num_kv_heads"], info["head_dim"]
+    k_cache = _layers(out.past_key_values)[0][0][0].float()            # [H, T, d]
+    k_pre = captured["k"][0].float().view(-1, H, d).transpose(0, 1)     # [H, T, d]
+    rot = int(d * info["partial_rotary_factor"])
+    rot -= rot % 2
+    inv = 1.0 / (info["rope_theta"] ** (torch.arange(0, rot, 2, dtype=torch.float64, device=device) / rot))
+    ang = torch.arange(ids.shape[1], dtype=torch.float64, device=device)[:, None] * inv[None]
+    emb = torch.cat([ang, ang], -1)
+    cos, sin = emb.cos().float(), emb.sin().float()
+    x = k_pre[..., :rot]
+    rh = torch.cat([-x[..., rot // 2:], x[..., :rot // 2]], -1)
+    k_rot = torch.cat([x * cos + rh * sin, k_pre[..., rot:]], -1)
+    err = float((k_rot - k_cache).norm() / k_cache.norm())
+    if not err < 0.02:
+        raise RuntimeError(f"model_info {info} does not reproduce the cache's RoPE (rel. error {err:.3f})")
+    return err
 
 
 # ----------------------------------------------------------------------------
@@ -256,11 +301,14 @@ class TierStats:
             ppls.append(ppl)
             per_task[name] = {"kl": kls[-1], "top1": top1s[-1], "ppl_increase": ppl, "tokens": int(kl.numel())}
         self.per_task = per_task
+        # perplexity is measured on held-out text continuation (paper: held-out
+        # FineWeb / OpenR1-Math perplexity); other tasks only if text is absent
+        text_ppl = per_task["text"]["ppl_increase"] if "text" in per_task else float(np.mean(ppls))
         out = {
             "retrieval_accuracy_percent": 100.0 * float(np.mean(self.exact)) if self.exact else 0.0,
             "kl_divergence": min(KL_CAP, float(np.mean(kls))),
             "top1_agreement_percent": float(np.mean(top1s)),
-            "perplexity_increase_percent": float(min(PPL_CAP, max(-100.0, np.mean(ppls)))),
+            "perplexity_increase_percent": float(min(PPL_CAP, max(-100.0, text_ppl))),
             "compression_ratio": self.orig_bytes / max(1, self.payload_bytes),
             "key_relative_error": min(10.0, math.sqrt(self.k_err / max(self.k_ref, 1e-30))),
             "value_relative_error": min(10.0, math.sqrt(self.v_err / max(self.v_ref, 1e-30))),
@@ -382,15 +430,22 @@ def evaluate_entry(name: str, entry: Path, model, device, contexts, info: dict, 
 
 @torch.no_grad()
 def vanilla_accuracy(model, device, contexts) -> dict:
-    exact = []
+    exact, first, tok_acc = [], [], []
     for ctx in contexts:
         if ctx.task != "retrieval":
             continue
         K, V = prefill(model, ctx.cached_ids, device)
         for q in ctx.queries:
             lp = answer_logprobs(model, K, V, q, device)
-            exact.append(float(bool((lp.argmax(-1) == torch.tensor(q.answer_ids, device=device)).all())))
-    return {"retrieval_accuracy_percent": 100.0 * float(np.mean(exact)) if exact else None, "queries": len(exact)}
+            hit = lp.argmax(-1) == torch.tensor(q.answer_ids, device=device)
+            exact.append(float(bool(hit.all())))
+            first.append(float(bool(hit[0])))
+            tok_acc.append(float(hit.float().mean()))
+    if not exact:
+        return {"retrieval_accuracy_percent": None, "queries": 0}
+    return {"retrieval_accuracy_percent": 100.0 * float(np.mean(exact)), "queries": len(exact),
+            "first_token_accuracy_percent": 100.0 * float(np.mean(first)),
+            "token_accuracy_percent": 100.0 * float(np.mean(tok_acc))}
 
 
 def _scratch_root() -> Path:
@@ -455,6 +510,7 @@ def main() -> None:
         torch.manual_seed(0)
         tok, model, device = load_model()
         info = model_info(model)
+        log(f"model_info {info} (RoPE check rel. error {check_model_info(model, info, device):.2e})")
         contexts = task_lib.build_contexts(tok)
         if args.limit_contexts:
             keep, seen = [], {}

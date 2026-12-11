@@ -1,10 +1,10 @@
 [
- {"name": "kvtc_seed1", "out": "tmp/hardening/checkpoints/kvtc_seed1", "seed": 1, "mode": "kvtc", "calib_tokens": 200000, "dp_rows": 16384},
- {"name": "kvtc_seed2", "out": "tmp/hardening/checkpoints/kvtc_seed2", "seed": 2, "mode": "kvtc", "calib_tokens": 200000, "dp_rows": 16384},
- {"name": "kvtc_ratectl", "out": "tmp/hardening/checkpoints/kvtc_ratectl", "seed": 0, "mode": "kvtc", "calib_tokens": 200000, "dp_rows": 16384,
-  "rate_control": true, "rate_margin": 0.01,
-  "dp_targets": [10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 24, 26, 28, 30, 32]},
- {"name": "kvtc_keep_rope", "out": "tmp/hardening/checkpoints/kvtc_keep_rope", "seed": 0, "mode": "kvtc", "calib_tokens": 200000, "dp_rows": 16384, "keep_rope": true},
+ {"name": "kvtc_seed1", "out": "tmp/hardening/checkpoints/kvtc_seed1", "seed": 1, "mode": "kvtc", "calib_tokens": 200000, "dp_rows": 32768},
+ {"name": "kvtc_seed2", "out": "tmp/hardening/checkpoints/kvtc_seed2", "seed": 2, "mode": "kvtc", "calib_tokens": 200000, "dp_rows": 32768},
+ {"name": "kvtc_seed3", "out": "tmp/hardening/checkpoints/kvtc_seed3", "seed": 3, "mode": "kvtc", "calib_tokens": 200000, "dp_rows": 32768},
+ {"name": "kvtc_seed4", "out": "tmp/hardening/checkpoints/kvtc_seed4", "seed": 4, "mode": "kvtc", "calib_tokens": 200000, "dp_rows": 32768},
+ {"name": "kvtc_ratectl", "out": "tmp/hardening/checkpoints/kvtc_ratectl", "seed": 0, "mode": "kvtc", "calib_tokens": 200000, "dp_rows": 32768, "rate_control": true, "rate_margin": 0.01, "dp_targets": [10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 24, 26, 28, 30, 32]},
+ {"name": "kvtc_keep_rope", "out": "tmp/hardening/checkpoints/kvtc_keep_rope", "seed": 0, "mode": "kvtc", "calib_tokens": 200000, "dp_rows": 32768, "keep_rope": true},
  {"name": "kvtc_tiny_calib", "out": "tmp/hardening/checkpoints/kvtc_tiny_calib", "seed": 0, "mode": "kvtc", "calib_tokens": 10000, "dp_rows": 10000},
- {"name": "kvtc_no_pca", "out": "tmp/hardening/checkpoints/kvtc_no_pca", "seed": 0, "mode": "kvtc", "calib_tokens": 200000, "dp_rows": 16384, "identity_basis": true}
+ {"name": "kvtc_no_pca", "out": "tmp/hardening/checkpoints/kvtc_no_pca", "seed": 0, "mode": "kvtc", "calib_tokens": 200000, "dp_rows": 32768, "identity_basis": true}
 ]

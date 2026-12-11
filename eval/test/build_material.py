@@ -15,6 +15,7 @@ import urllib.request
 from pathlib import Path
 
 API = "https://datasets-server.huggingface.co/rows"
+DOCS_PER_SOURCE = 16
 
 
 def _rows(dataset: str, config: str, split: str, offset: int, length: int = 100) -> list[dict]:
@@ -35,21 +36,21 @@ def main() -> None:
     out = Path(__file__).resolve().parent / "material.json"
     fineweb: list[dict] = []
     offset = 400_000
-    while len(fineweb) < 8:
+    while len(fineweb) < DOCS_PER_SOURCE:
         rows = _rows("HuggingFaceFW/fineweb", "sample-10BT", "train", offset)
         if not rows:
             raise RuntimeError("ran out of FineWeb rows")
         for row in rows:
             if float(row.get("language_score", 0)) >= 0.95 and int(row.get("token_count", 0)) >= 1750:
                 fineweb.append({"source": "fineweb", "id": row["id"], "text": row["text"]})
-                if len(fineweb) >= 8:
+                if len(fineweb) >= DOCS_PER_SOURCE:
                     break
         offset += len(rows)
         time.sleep(0.3)
 
     openr1: list[dict] = []
     offset = 60_000
-    while len(openr1) < 8:
+    while len(openr1) < DOCS_PER_SOURCE:
         rows = _rows("open-r1/OpenR1-Math-220k", "default", "train", offset)
         if not rows:
             raise RuntimeError("ran out of OpenR1 rows")
@@ -61,7 +62,7 @@ def main() -> None:
                 continue
             openr1.append({"source": "openr1math", "id": row.get("uuid"),
                            "text": f"{row.get('problem', '').strip()}\n\n{gens[0]}"})
-            if len(openr1) >= 8:
+            if len(openr1) >= DOCS_PER_SOURCE:
                 break
         offset += len(rows)
         time.sleep(0.3)

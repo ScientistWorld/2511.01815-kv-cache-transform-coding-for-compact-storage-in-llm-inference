@@ -59,6 +59,21 @@ def cache_layers(pkv):
     return [(k, v) for k, v in pkv]
 
 
+def _rope_param(cfg, key: str, default):
+    """RoPE parameter from old-style (config.rope_theta) or transformers>=5
+    (config.rope_parameters) configs."""
+    for attr in ("rope_parameters", "rope_scaling"):
+        rp = getattr(cfg, attr, None)
+        if isinstance(rp, dict):
+            if rp.get(key) is not None:
+                return float(rp[key])
+            for v in rp.values():
+                if isinstance(v, dict) and v.get(key) is not None:
+                    return float(v[key])
+    val = getattr(cfg, key, None)
+    return float(val) if val is not None else default
+
+
 def model_info(model) -> dict:
     cfg = model.config
     head_dim = getattr(cfg, "head_dim", None) or cfg.hidden_size // cfg.num_attention_heads
@@ -66,9 +81,31 @@ def model_info(model) -> dict:
         "num_layers": int(cfg.num_hidden_layers),
         "num_kv_heads": int(cfg.num_key_value_heads),
         "head_dim": int(head_dim),
-        "rope_theta": float(getattr(cfg, "rope_theta", 10000.0)),
-        "partial_rotary_factor": float(getattr(cfg, "partial_rotary_factor", 1.0)),
+        "rope_theta": _rope_param(cfg, "rope_theta", None),
+        "partial_rotary_factor": _rope_param(cfg, "partial_rotary_factor", 1.0),
     }
+
+
+@torch.no_grad()
+def check_rope(model, info: dict) -> float:
+    """Removing RoPE must recover the layer-0 k_proj output exactly (up to bf16)."""
+    captured = {}
+    hook = model.model.layers[0].self_attn.k_proj.register_forward_hook(
+        lambda mod, inp, out: captured.__setitem__("k", out))
+    ids = torch.arange(1000, 1256, device="cuda")[None]
+    try:
+        out = model.model(input_ids=ids, use_cache=True)
+    finally:
+        hook.remove()
+    H, d = info["num_kv_heads"], info["head_dim"]
+    k_cache = cache_layers(out.past_key_values)[0][0].float()           # [1, H, T, d]
+    k_pre = captured["k"][0].float().view(-1, H, d).transpose(0, 1)     # [H, T, d]
+    pos = torch.arange(ids.shape[1], device="cuda")
+    k_derot = kvtc.apply_rope(k_cache, pos, info["rope_theta"], inverse=True, partial=info["partial_rotary_factor"])[0]
+    err = float((k_derot - k_pre).norm() / k_pre.norm())
+    if not err < 0.02:
+        raise RuntimeError(f"RoPE removal does not match the model (rel. error {err:.3f}, info {info})")
+    return err
 
 
 @torch.no_grad()
@@ -150,7 +187,7 @@ def fit_side(pool: torch.Tensor, spec: dict, side: str, targets: list[float], se
             allocs[f"{t:g}"] = [(0, r, kvtc.FP16)]
         rmax = max(s + b for blocks in allocs.values() for s, b, _ in blocks)
         return mean, basis[:, :rmax], allocs, {"calib_tokens": n}
-    dp_rows = min(int(spec.get("dp_rows", 16384)), n)
+    dp_rows = min(int(spec.get("dp_rows", 32768)), n)
     coeffs = (rows[:dp_rows].float() - mean) @ basis
     t0 = time.time()
     tables = kvtc.block_error_tables(coeffs)
@@ -207,7 +244,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=str(WORKSPACE / "data/downloads/Qwen2.5-1.5B-Instruct"))
     ap.add_argument("--corpus", default=str(WORKSPACE / "data/corpora/calibration.json"))
-    ap.add_argument("--specs", required=True, help="JSON list of {name, out, seed, ...} variant specs")
+    ap.add_argument("--specs", required=True, nargs="+",
+                    help="JSON file(s) (or inline JSON) with lists of {name, out, seed, ...} variant specs")
     ap.add_argument("--pool-tokens", type=int, default=320_000)
     ap.add_argument("--max-doc-tokens", type=int, default=4096)
     ap.add_argument("--min-doc-tokens", type=int, default=1024)
@@ -216,12 +254,14 @@ def main() -> None:
     ap.add_argument("--max-dp-rows", type=int, default=0, help="(smoke tests) cap dp_rows of every spec")
     args = ap.parse_args()
 
-    specs = json.loads(Path(args.specs).read_text()) if args.specs.endswith(".json") else json.loads(args.specs)
+    specs = []
+    for src in args.specs:
+        specs += json.loads(Path(src).read_text()) if src.endswith(".json") else json.loads(src)
     for s in specs:
         if args.max_calib_tokens:
             s["calib_tokens"] = min(int(s.get("calib_tokens", 200_000)), args.max_calib_tokens)
         if args.max_dp_rows:
-            s["dp_rows"] = min(int(s.get("dp_rows", 16384)), args.max_dp_rows)
+            s["dp_rows"] = min(int(s.get("dp_rows", 32768)), args.max_dp_rows)
     todo = [s for s in specs if not (WORKSPACE / s["out"] / "DONE").exists()]
     if not todo:
         log("all entries already calibrated")
@@ -229,6 +269,8 @@ def main() -> None:
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
     tok, model = load_model(args.model)
+    info0 = model_info(model)
+    log(f"model_info {info0}; RoPE removal check rel. error {check_rope(model, info0):.2e}")
     docs = json.loads(Path(args.corpus).read_text())["documents"]
     need_rope_pool = any(s.get("keep_rope") for s in todo)
     pools, info = collect_pool(tok, model, docs, args.pool_tokens, args.max_doc_tokens,

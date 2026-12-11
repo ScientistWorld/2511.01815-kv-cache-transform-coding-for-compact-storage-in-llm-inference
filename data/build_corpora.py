@@ -136,8 +136,8 @@ def main() -> None:
     train_path = args.out_dir / "eval_train.json"
     if args.force or not train_path.exists():
         print("[corpora] fetching visible evaluation material", flush=True)
-        fw = fineweb_docs(start=200_000, min_tokens=1750, max_docs=4)
-        r1 = openr1_docs(start=40_000, min_chars=7600, max_docs=4)
+        fw = fineweb_docs(start=200_000, min_tokens=1750, max_docs=8)
+        r1 = openr1_docs(start=40_000, min_chars=7600, max_docs=8)
         gsm = gsm8k_items("train", start=0, count=120)
         train_path.write_text(
             json.dumps({"text_documents": fw + r1, "gsm8k": gsm}, indent=1), encoding="utf-8"

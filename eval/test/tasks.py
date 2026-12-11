@@ -22,7 +22,7 @@ from pathlib import Path
 SINK_TOKENS = 4
 WINDOW_TOKENS = 128
 SEED = 0x5EED7E57
-COUNTS = {"retrieval": 16, "gsm8k": 16, "text": 16}
+COUNTS = {"retrieval": 32, "gsm8k": 32, "text": 32}
 MATERIAL = Path(__file__).resolve().parent / "material.json"
 
 RETRIEVAL_TARGET_TOKENS = 1700
@@ -58,7 +58,10 @@ def _split(ctx_ids: list[int], query_ids: list[int], answer_ids: list[int]) -> t
 
 
 def _uuid(rng: random.Random) -> str:
-    h = f"{rng.getrandbits(128):032x}"
+    # UUID-shaped random hex string whose first character is a decimal digit, so
+    # the value tokenizes the same inside the JSON (after a quote) and alone in
+    # the answer (a leading letter would merge with the quote in the context).
+    h = f"{rng.randrange(10)}{rng.getrandbits(124):031x}"
     return f"{h[:8]}-{h[8:12]}-{h[12:16]}-{h[16:20]}-{h[20:]}"
 
 
