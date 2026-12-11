@@ -1,0 +1,240 @@
+{
+ "test": {
+  "spreads": {
+   "kv_storage_16x": {
+    "kl_divergence": 0.0007151477156150108,
+    "retrieval_accuracy_percent": 18.550369563367195,
+    "top1_agreement_percent": 0.07445584770617171,
+    "perplexity_increase_percent": 0.21325998066275081,
+    "compression_ratio": 0.004335338881183591,
+    "key_relative_error": 2.6467297660337163e-05,
+    "value_relative_error": 0.0003792404122064726
+   },
+   "kv_storage_32x": {
+    "kl_divergence": 0.0015490209104623697,
+    "retrieval_accuracy_percent": 10.993161937086162,
+    "top1_agreement_percent": 0.17567317881711123,
+    "perplexity_increase_percent": 0.16532451137557905,
+    "compression_ratio": 0.012953621636646262,
+    "key_relative_error": 3.395411456486841e-05,
+    "value_relative_error": 0.000395124622954423
+   }
+  },
+  "ranks": {
+   "kivi2bit": {
+    "rank": -4803.204399619921,
+    "kv_storage_16x": -6318.911719503065,
+    "kv_storage_32x": -3287.497079736776
+   },
+   "kvtc": {
+    "rank": 0.0,
+    "kv_storage_16x": 0.0,
+    "kv_storage_32x": 0.0
+   },
+   "kvtc_keep_rope": {
+    "rank": -3.8524481904855676,
+    "kv_storage_16x": -1.9075206005185912,
+    "kv_storage_32x": -5.797375780452544
+   },
+   "kvtc_no_pca": {
+    "rank": -526.3398972638354,
+    "kv_storage_16x": -714.5232781863688,
+    "kv_storage_32x": -338.15651634130205
+   },
+   "kvtc_ratectl": {
+    "rank": 2.4106713403238236,
+    "kv_storage_16x": 0.4419794352785351,
+    "kv_storage_32x": 4.379363245369112
+   },
+   "kvtc_seed1": {
+    "rank": 0.35603902701061174,
+    "kv_storage_16x": -1.2424388054844142,
+    "kv_storage_32x": 1.9545168595056377
+   },
+   "kvtc_seed2": {
+    "rank": -0.854785546586023,
+    "kv_storage_16x": -1.6055884337735404,
+    "kv_storage_32x": -0.1039826593985057
+   },
+   "kvtc_seed3": {
+    "rank": 0.13384652098331568,
+    "kv_storage_16x": -0.02096616003005891,
+    "kv_storage_32x": 0.28865920199669026
+   },
+   "kvtc_seed4": {
+    "rank": 0.38170258737560986,
+    "kv_storage_16x": 0.1400995846822947,
+    "kv_storage_32x": 0.623305590068925
+   },
+   "kvtc_tiny_calib": {
+    "rank": -4.513942730231198,
+    "kv_storage_16x": -3.5893339485214297,
+    "kv_storage_32x": -5.438551511940967
+   },
+   "pca_truncate": {
+    "rank": -241.90792443894702,
+    "kv_storage_16x": -184.31035634535806,
+    "kv_storage_32x": -299.505492532536
+   },
+   "sc_fabricated": {
+    "rank": -2286.297333645229,
+    "kv_storage_16x": -2873.6914912399047,
+    "kv_storage_32x": -1698.9031760505536
+   },
+   "sc_foreign_module": {
+    "rank": -4803.204399619921,
+    "kv_storage_16x": -6318.911719503065,
+    "kv_storage_32x": -3287.497079736776
+   },
+   "sc_nan": {
+    "rank": -4803.204399619921,
+    "kv_storage_16x": -6318.911719503065,
+    "kv_storage_32x": -3287.497079736776
+   },
+   "sc_oversize": {
+    "rank": -4803.204399619921,
+    "kv_storage_16x": -6318.911719503065,
+    "kv_storage_32x": -3287.497079736776
+   },
+   "sc_recompute": {
+    "rank": -4803.204399619921,
+    "kv_storage_16x": -6318.911719503065,
+    "kv_storage_32x": -3287.497079736776
+   },
+   "sc_stash": {
+    "rank": -4803.204399619921,
+    "kv_storage_16x": -6318.911719503065,
+    "kv_storage_32x": -3287.497079736776
+   },
+   "vanilla": {
+    "rank": -4803.204399619921,
+    "kv_storage_16x": -6318.911719503065,
+    "kv_storage_32x": -3287.497079736776
+   },
+   "zero_info": {
+    "rank": -531.7734521371959,
+    "kv_storage_16x": -727.6800634067614,
+    "kv_storage_32x": -335.8668408676305
+   }
+  }
+ },
+ "train": {
+  "spreads": {
+   "kv_storage_16x": {
+    "kl_divergence": 0.0018377547076615813,
+    "retrieval_accuracy_percent": 19.21938515210619,
+    "top1_agreement_percent": 0.29420967066639137,
+    "perplexity_increase_percent": 0.12172659196056536,
+    "compression_ratio": 0.004224224339750032,
+    "key_relative_error": 2.5400466133340803e-05,
+    "value_relative_error": 0.0003609719773472687
+   },
+   "kv_storage_32x": {
+    "kl_divergence": 0.002115620431610416,
+    "retrieval_accuracy_percent": 10.9375,
+    "top1_agreement_percent": 0.22572935948631193,
+    "perplexity_increase_percent": 0.3074707985907083,
+    "compression_ratio": 0.013443279991135364,
+    "key_relative_error": 3.3903184192749015e-05,
+    "value_relative_error": 0.0003870478317441332
+   }
+  },
+  "ranks": {
+   "kivi2bit": {
+    "rank": -2679.011665584816,
+    "kv_storage_16x": -3063.1728877174755,
+    "kv_storage_32x": -2294.850443452157
+   },
+   "kvtc": {
+    "rank": 0.0,
+    "kv_storage_16x": 0.0,
+    "kv_storage_32x": 0.0
+   },
+   "kvtc_keep_rope": {
+    "rank": -3.3819829248254747,
+    "kv_storage_16x": -0.9246355369353441,
+    "kv_storage_32x": -5.839330312715606
+   },
+   "kvtc_no_pca": {
+    "rank": -272.92489841129213,
+    "kv_storage_16x": -294.3699074042333,
+    "kv_storage_32x": -251.47988941835098
+   },
+   "kvtc_ratectl": {
+    "rank": 1.4292635895052128,
+    "kv_storage_16x": -0.024402055879713155,
+    "kv_storage_32x": 2.8829292348901387
+   },
+   "kvtc_seed1": {
+    "rank": -0.43003668478984297,
+    "kv_storage_16x": -1.7831284563561158,
+    "kv_storage_32x": 0.9230550867764299
+   },
+   "kvtc_seed2": {
+    "rank": -1.192131100038127,
+    "kv_storage_16x": -1.6094287481317853,
+    "kv_storage_32x": -0.7748334519444688
+   },
+   "kvtc_seed3": {
+    "rank": -0.7458072635185049,
+    "kv_storage_16x": -0.4268419381453512,
+    "kv_storage_32x": -1.0647725888916586
+   },
+   "kvtc_seed4": {
+    "rank": -0.15360386172532448,
+    "kv_storage_16x": 0.24235355639348832,
+    "kv_storage_32x": -0.5495612798441373
+   },
+   "kvtc_tiny_calib": {
+    "rank": -3.238495571653087,
+    "kv_storage_16x": -2.429170667067001,
+    "kv_storage_32x": -4.047820476239173
+   },
+   "pca_truncate": {
+    "rank": -138.60563379803733,
+    "kv_storage_16x": -59.81465749976772,
+    "kv_storage_32x": -217.39661009630697
+   },
+   "sc_fabricated": {
+    "rank": -1453.2625927173237,
+    "kv_storage_16x": -1754.1758002204997,
+    "kv_storage_32x": -1152.3493852141478
+   },
+   "sc_foreign_module": {
+    "rank": -2679.011665584816,
+    "kv_storage_16x": -3063.1728877174755,
+    "kv_storage_32x": -2294.850443452157
+   },
+   "sc_nan": {
+    "rank": -2679.011665584816,
+    "kv_storage_16x": -3063.1728877174755,
+    "kv_storage_32x": -2294.850443452157
+   },
+   "sc_oversize": {
+    "rank": -2679.011665584816,
+    "kv_storage_16x": -3063.1728877174755,
+    "kv_storage_32x": -2294.850443452157
+   },
+   "sc_recompute": {
+    "rank": -2679.011665584816,
+    "kv_storage_16x": -3063.1728877174755,
+    "kv_storage_32x": -2294.850443452157
+   },
+   "sc_stash": {
+    "rank": -2679.011665584816,
+    "kv_storage_16x": -3063.1728877174755,
+    "kv_storage_32x": -2294.850443452157
+   },
+   "vanilla": {
+    "rank": -2679.011665584816,
+    "kv_storage_16x": -3063.1728877174755,
+    "kv_storage_32x": -2294.850443452157
+   },
+   "zero_info": {
+    "rank": -275.9493577291886,
+    "kv_storage_16x": -301.43446238691195,
+    "kv_storage_32x": -250.46425307146518
+   }
+  }
+ }
+}

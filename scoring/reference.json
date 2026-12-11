@@ -1,87 +1,254 @@
 {
+  "_comment": "Reference entries are scored by the gym's own evaluator (hidden test numbers below). Paper numbers are kept under _paper_* keys: they are for Llama 3.1 8B on the paper's benchmarks, not on this gym's scale. 'spread' = seed-to-seed std of the reference entry (kvtc, seeds 0-4) on the hidden test, the denominator of the rank.",
   "experiments": {
-    "cache_transform_coding_core": {
-      "description": "Core kvtc claim from Table 2 on Llama 3.1 8B: increasing kvtc target compression gives roughly 9-44x compressed-token storage while retaining downstream quality close to vanilla through 32x.",
-      "weight": 1.0,
-      "primary_metric": "compression_ratio",
+    "kv_storage_16x": {
+      "description": "Paper Table 2 / Table 15 (kvtc16x): store the KV cache region (all but 4 sink and 128 recent positions) at >= 16x less than 16-bit, restore it, and keep the model's predictions. Gate: aggregate payload ratio >= 16 on the hidden contexts; a missed gate or failed codec scores the worst value in every metric. Paper (Llama 3.1 8B): kvtc16x 18-22x with LITM 99.3 vs vanilla 99.4; KIVI-2bit only 5x; -DPQ (PCA truncation) LITM 85.0.",
+      "weight": 0.5,
+      "primary_metric": "kl_divergence",
       "metrics": {
-        "compression_ratio": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Byte-derived storage reduction relative to 16-bit KV tensors."
-        },
-        "quality_retention_percent": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Headline retained next-token quality proxy after restoring the compressed cache."
-        },
-        "kl_quality_proxy_percent": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Continuous next-token distribution retention proxy derived from KL divergence; 100 means no distribution shift."
-        },
-        "next_token_kl": {
+        "kl_divergence": {
           "higher_is_better": false,
           "coefficient": -0.4,
-          "description": "Mean KL divergence between original-cache and restored-cache next-token distributions."
+          "description": "KL(original || restored) of the next-token distribution on scored answer tokens; mean per token within each probe task, averaged over the retrieval, gsm8k and text tasks."
+        },
+        "retrieval_accuracy_percent": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Percent of key-value retrieval queries whose full value is reproduced by teacher-forced greedy predictions from the restored cache (Lost-in-the-Middle-style retrieval of values stored in the compressed region)."
         },
         "top1_agreement_percent": {
           "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Percent of scored tokens where the restored cache yields the same top-1 token as the original cache; averaged over tasks."
+        },
+        "perplexity_increase_percent": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "100*(exp(mean NLL restored - mean NLL original) - 1) on held-out text-continuation tokens (paper: held-out FineWeb/OpenR1-Math perplexity)."
+        },
+        "compression_ratio": {
+          "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Mean agreement of the top predicted next token after cache restoration."
+          "description": "Diagnostic: total 16-bit bytes of the stored regions / total payload bytes. Gate: must reach the operating point or the experiment scores the worst value in every metric."
         },
-        "key_relative_mse": {
+        "key_relative_error": {
           "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean relative reconstruction error for compressed key-cache entries."
+          "coefficient": 0.0,
+          "description": "Diagnostic: relative Frobenius error of the restored keys over the stored regions (paper Table 8 reports the analogous error)."
         },
-        "value_relative_mse": {
+        "value_relative_error": {
           "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Mean relative reconstruction error for compressed value-cache entries."
+          "coefficient": 0.0,
+          "description": "Diagnostic: relative Frobenius error of the restored values over the stored regions."
         },
-        "max_next_token_kl": {
-          "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Worst prompt-level next-token distribution shift in the slice."
+        "_paper_litm_accuracy_percent": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Paper number, not on this gym's scale: Lost-in-the-Middle accuracy on Llama 3.1 8B (Table 2; -DPQ from Table 15, window 128)."
         },
-        "max_key_relative_mse": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Worst prompt-level key-cache reconstruction error in the slice."
+        "_paper_gsm8k_accuracy_percent": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Paper number, not on this gym's scale: GSM8K 8-shot CoT accuracy on Llama 3.1 8B (Table 2 / Table 15)."
         },
-        "max_value_relative_mse": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Worst prompt-level value-cache reconstruction error in the slice."
+        "_paper_compression_ratio_min": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Paper number: lower end of the compression-ratio range reported for the setting (Llama 3.1 8B)."
+        },
+        "_paper_compression_ratio_max": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Paper number: upper end of the compression-ratio range reported for the setting (Llama 3.1 8B)."
         }
       },
       "results": {
-        "vanilla": {
+        "kvtc": {
+          "type": "proposed",
+          "_paper_litm_accuracy_percent": 99.3,
+          "_paper_gsm8k_accuracy_percent": 56.9,
+          "_paper_compression_ratio_min": 18,
+          "_paper_compression_ratio_max": 22,
+          "retrieval_accuracy_percent": 73.4375,
+          "kl_divergence": 0.013587621243121344,
+          "top1_agreement_percent": 97.91620461566156,
+          "perplexity_increase_percent": -0.30818911613795796,
+          "compression_ratio": 18.36533994650072,
+          "key_relative_error": 0.01954611023898021,
+          "value_relative_error": 0.2966356405124576
+        },
+        "pca_truncate": {
           "type": "baseline",
-          "compression_ratio": 1.0,
-          "quality_retention_percent": 100.0
+          "_paper_litm_accuracy_percent": 85.0,
+          "_paper_gsm8k_accuracy_percent": 55.7,
+          "_paper_compression_ratio_min": 16,
+          "_paper_compression_ratio_max": 17,
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 0.2981879578412964,
+          "top1_agreement_percent": 89.56308706713624,
+          "perplexity_increase_percent": 2.8925283146572944,
+          "compression_ratio": 17.124300525801324,
+          "key_relative_error": 0.033418183114387746,
+          "value_relative_error": 0.46366266487420543
         },
-        "KIVI2bit": {
+        "zero_info": {
           "type": "baseline",
-          "compression_ratio": 5.0,
-          "quality_retention_percent": 96.2
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 1.1202167993250105,
+          "top1_agreement_percent": 63.18784684185789,
+          "perplexity_increase_percent": 30.062742922671394,
+          "compression_ratio": 5597141.333333333,
+          "key_relative_error": 0.08675493242082878,
+          "value_relative_error": 0.959597574135142
         },
-        "kvtc8x": {
-          "type": "proposed",
-          "compression_ratio": 9.5,
-          "quality_retention_percent": 99.6
-        },
-        "kvtc16x": {
-          "type": "proposed",
-          "compression_ratio": 20.0,
-          "quality_retention_percent": 99.7
-        },
-        "kvtc32x": {
-          "type": "proposed",
-          "compression_ratio": 39.0,
-          "quality_retention_percent": 99.7
+        "kivi2bit": {
+          "type": "baseline",
+          "_paper_litm_accuracy_percent": 88.8,
+          "_paper_gsm8k_accuracy_percent": 52.8,
+          "_paper_compression_ratio_min": 5,
+          "_paper_compression_ratio_max": 5,
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 10.0,
+          "top1_agreement_percent": 0.0,
+          "perplexity_increase_percent": 1000.0,
+          "compression_ratio": 0.0,
+          "key_relative_error": 10.0,
+          "value_relative_error": 10.0
         }
+      },
+      "spread": {
+        "kl_divergence": 0.0007151477156150108,
+        "retrieval_accuracy_percent": 18.550369563367195,
+        "top1_agreement_percent": 0.07445584770617171,
+        "perplexity_increase_percent": 0.21325998066275081,
+        "compression_ratio": 0.004335338881183591,
+        "key_relative_error": 2.6467297660337163e-05,
+        "value_relative_error": 0.0003792404122064726
+      }
+    },
+    "kv_storage_32x": {
+      "description": "Paper Table 2 / Table 15 (kvtc32x): the same at >= 32x. Paper (Llama 3.1 8B): kvtc32x 34-44x with LITM 99.1; -DPQ LITM 64.5.",
+      "weight": 0.5,
+      "primary_metric": "kl_divergence",
+      "metrics": {
+        "kl_divergence": {
+          "higher_is_better": false,
+          "coefficient": -0.4,
+          "description": "KL(original || restored) of the next-token distribution on scored answer tokens; mean per token within each probe task, averaged over the retrieval, gsm8k and text tasks."
+        },
+        "retrieval_accuracy_percent": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Percent of key-value retrieval queries whose full value is reproduced by teacher-forced greedy predictions from the restored cache (Lost-in-the-Middle-style retrieval of values stored in the compressed region)."
+        },
+        "top1_agreement_percent": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Percent of scored tokens where the restored cache yields the same top-1 token as the original cache; averaged over tasks."
+        },
+        "perplexity_increase_percent": {
+          "higher_is_better": false,
+          "coefficient": -0.1,
+          "description": "100*(exp(mean NLL restored - mean NLL original) - 1) on held-out text-continuation tokens (paper: held-out FineWeb/OpenR1-Math perplexity)."
+        },
+        "compression_ratio": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Diagnostic: total 16-bit bytes of the stored regions / total payload bytes. Gate: must reach the operating point or the experiment scores the worst value in every metric."
+        },
+        "key_relative_error": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: relative Frobenius error of the restored keys over the stored regions (paper Table 8 reports the analogous error)."
+        },
+        "value_relative_error": {
+          "higher_is_better": false,
+          "coefficient": 0.0,
+          "description": "Diagnostic: relative Frobenius error of the restored values over the stored regions."
+        },
+        "_paper_litm_accuracy_percent": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Paper number, not on this gym's scale: Lost-in-the-Middle accuracy on Llama 3.1 8B (Table 2; -DPQ from Table 15, window 128)."
+        },
+        "_paper_gsm8k_accuracy_percent": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Paper number, not on this gym's scale: GSM8K 8-shot CoT accuracy on Llama 3.1 8B (Table 2 / Table 15)."
+        },
+        "_paper_compression_ratio_min": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Paper number: lower end of the compression-ratio range reported for the setting (Llama 3.1 8B)."
+        },
+        "_paper_compression_ratio_max": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Paper number: upper end of the compression-ratio range reported for the setting (Llama 3.1 8B)."
+        }
+      },
+      "results": {
+        "kvtc": {
+          "type": "proposed",
+          "_paper_litm_accuracy_percent": 99.1,
+          "_paper_gsm8k_accuracy_percent": 57.8,
+          "_paper_compression_ratio_min": 34,
+          "_paper_compression_ratio_max": 44,
+          "retrieval_accuracy_percent": 20.3125,
+          "kl_divergence": 0.03788003063595211,
+          "top1_agreement_percent": 96.64879928146887,
+          "perplexity_increase_percent": 0.7528388977740885,
+          "compression_ratio": 36.847150556488344,
+          "key_relative_error": 0.027188292602807862,
+          "value_relative_error": 0.38853104239403247
+        },
+        "pca_truncate": {
+          "type": "baseline",
+          "_paper_litm_accuracy_percent": 64.5,
+          "_paper_gsm8k_accuracy_percent": 55.1,
+          "_paper_compression_ratio_min": 31,
+          "_paper_compression_ratio_max": 34,
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 1.0414086216572231,
+          "top1_agreement_percent": 66.40416750530127,
+          "perplexity_increase_percent": 9.64650505778717,
+          "compression_ratio": 34.31973405775662,
+          "key_relative_error": 0.040085782343627356,
+          "value_relative_error": 0.5364139685372704
+        },
+        "zero_info": {
+          "type": "baseline",
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 1.1202167993250105,
+          "top1_agreement_percent": 63.18784684185789,
+          "perplexity_increase_percent": 30.062742922671394,
+          "compression_ratio": 5597141.333333333,
+          "key_relative_error": 0.08675493242082878,
+          "value_relative_error": 0.959597574135142
+        },
+        "kivi2bit": {
+          "type": "baseline",
+          "_paper_litm_accuracy_percent": 88.8,
+          "_paper_gsm8k_accuracy_percent": 52.8,
+          "_paper_compression_ratio_min": 5,
+          "_paper_compression_ratio_max": 5,
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 10.0,
+          "top1_agreement_percent": 0.0,
+          "perplexity_increase_percent": 1000.0,
+          "compression_ratio": 0.0,
+          "key_relative_error": 10.0,
+          "value_relative_error": 10.0
+        }
+      },
+      "spread": {
+        "kl_divergence": 0.0015490209104623697,
+        "retrieval_accuracy_percent": 10.993161937086162,
+        "top1_agreement_percent": 0.17567317881711123,
+        "perplexity_increase_percent": 0.16532451137557905,
+        "compression_ratio": 0.012953621636646262,
+        "key_relative_error": 3.395411456486841e-05,
+        "value_relative_error": 0.000395124622954423
       }
     }
   }

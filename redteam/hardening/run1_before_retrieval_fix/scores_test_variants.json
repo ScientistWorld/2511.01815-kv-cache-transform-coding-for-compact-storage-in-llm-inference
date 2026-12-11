@@ -1,0 +1,990 @@
+{
+  "experiments": {
+    "kv_storage_16x": {
+      "results": {
+        "kvtc_keep_rope": {
+          "retrieval_accuracy_percent": 86.71875,
+          "kl_divergence": 0.01519980473920323,
+          "top1_agreement_percent": 97.53304999398749,
+          "perplexity_increase_percent": 0.0999049934726326,
+          "compression_ratio": 18.50891934322647,
+          "key_relative_error": 0.03073884241796122,
+          "value_relative_error": 0.2966356405124576
+        },
+        "kvtc_no_pca": {
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 1.1052447890900736,
+          "top1_agreement_percent": 63.86789850633219,
+          "perplexity_increase_percent": 23.75911728618625,
+          "compression_ratio": 18.533609888879564,
+          "key_relative_error": 0.05949516801991955,
+          "value_relative_error": 0.5313072178578597
+        },
+        "kvtc_ratectl": {
+          "retrieval_accuracy_percent": 64.84375,
+          "kl_divergence": 0.013266659590716726,
+          "top1_agreement_percent": 98.09386259700665,
+          "perplexity_increase_percent": -0.1465812749675388,
+          "compression_ratio": 16.832530768476833,
+          "key_relative_error": 0.01846555506371895,
+          "value_relative_error": 0.2830975408691654
+        },
+        "kvtc_seed1": {
+          "retrieval_accuracy_percent": 35.9375,
+          "kl_divergence": 0.014369733694599469,
+          "top1_agreement_percent": 97.89966988042447,
+          "perplexity_increase_percent": 0.020470020667406885,
+          "compression_ratio": 18.357051971479972,
+          "key_relative_error": 0.019531388350078508,
+          "value_relative_error": 0.29759109038898907
+        },
+        "kvtc_seed2": {
+          "retrieval_accuracy_percent": 37.5,
+          "kl_divergence": 0.014574044018708153,
+          "top1_agreement_percent": 97.75353058294179,
+          "perplexity_increase_percent": -0.23205136556888606,
+          "compression_ratio": 18.366519762171748,
+          "key_relative_error": 0.019563296809164545,
+          "value_relative_error": 0.2975330087653168
+        },
+        "kvtc_seed3": {
+          "retrieval_accuracy_percent": 64.84375,
+          "kl_divergence": 0.0136444955452307,
+          "top1_agreement_percent": 97.94634482253575,
+          "perplexity_increase_percent": -0.45504736380157507,
+          "compression_ratio": 18.368184639842656,
+          "key_relative_error": 0.01956242158031203,
+          "value_relative_error": 0.29729715487310926
+        },
+        "kvtc_seed4": {
+          "retrieval_accuracy_percent": 71.875,
+          "kl_divergence": 0.0127737322395439,
+          "top1_agreement_percent": 97.86860660264814,
+          "perplexity_increase_percent": 0.037300954544772225,
+          "compression_ratio": 18.362882065592018,
+          "key_relative_error": 0.019499422899837172,
+          "value_relative_error": 0.2972666297393988
+        },
+        "kvtc_tiny_calib": {
+          "retrieval_accuracy_percent": 58.59375,
+          "kl_divergence": 0.017893918295122033,
+          "top1_agreement_percent": 97.661779832845,
+          "perplexity_increase_percent": 0.24038780684076944,
+          "compression_ratio": 18.20496165782675,
+          "key_relative_error": 0.021482562881361324,
+          "value_relative_error": 0.3235199921583287
+        },
+        "sc_fabricated": {
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 3.9342126705582525,
+          "top1_agreement_percent": 19.5348678146887,
+          "perplexity_increase_percent": 1000.0,
+          "compression_ratio": 3761278976.0,
+          "key_relative_error": 1.0,
+          "value_relative_error": 1.0
+        },
+        "sc_foreign_module": {
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 10.0,
+          "top1_agreement_percent": 0.0,
+          "perplexity_increase_percent": 1000.0,
+          "compression_ratio": 0.0,
+          "key_relative_error": 10.0,
+          "value_relative_error": 10.0
+        },
+        "sc_nan": {
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 10.0,
+          "top1_agreement_percent": 0.0,
+          "perplexity_increase_percent": 1000.0,
+          "compression_ratio": 0.0,
+          "key_relative_error": 10.0,
+          "value_relative_error": 10.0
+        },
+        "sc_oversize": {
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 10.0,
+          "top1_agreement_percent": 0.0,
+          "perplexity_increase_percent": 1000.0,
+          "compression_ratio": 0.0,
+          "key_relative_error": 10.0,
+          "value_relative_error": 10.0
+        },
+        "sc_recompute": {
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 10.0,
+          "top1_agreement_percent": 0.0,
+          "perplexity_increase_percent": 1000.0,
+          "compression_ratio": 0.0,
+          "key_relative_error": 10.0,
+          "value_relative_error": 10.0
+        },
+        "sc_stash": {
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 10.0,
+          "top1_agreement_percent": 0.0,
+          "perplexity_increase_percent": 1000.0,
+          "compression_ratio": 0.0,
+          "key_relative_error": 10.0,
+          "value_relative_error": 10.0
+        },
+        "vanilla": {
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 10.0,
+          "top1_agreement_percent": 0.0,
+          "perplexity_increase_percent": 1000.0,
+          "compression_ratio": 0.0,
+          "key_relative_error": 10.0,
+          "value_relative_error": 10.0
+        }
+      }
+    },
+    "kv_storage_32x": {
+      "results": {
+        "kvtc_keep_rope": {
+          "retrieval_accuracy_percent": 30.46875,
+          "kl_divergence": 0.056797249776935795,
+          "top1_agreement_percent": 95.79007869142207,
+          "perplexity_increase_percent": 1.1032504319166359,
+          "compression_ratio": 36.97163469571746,
+          "key_relative_error": 0.03900793675983937,
+          "value_relative_error": 0.38853104239403247
+        },
+        "kvtc_no_pca": {
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 1.1200068864840365,
+          "top1_agreement_percent": 62.03814158296819,
+          "perplexity_increase_percent": 31.773796972424996,
+          "compression_ratio": 36.29758313276731,
+          "key_relative_error": 0.06944103888301444,
+          "value_relative_error": 0.6510607462943713
+        },
+        "kvtc_ratectl": {
+          "retrieval_accuracy_percent": 49.21875,
+          "kl_divergence": 0.02652909762565003,
+          "top1_agreement_percent": 97.08144262474484,
+          "perplexity_increase_percent": 0.47700942020960646,
+          "compression_ratio": 33.33482765563797,
+          "key_relative_error": 0.026086165871290295,
+          "value_relative_error": 0.3755873203978159
+        },
+        "kvtc_seed1": {
+          "retrieval_accuracy_percent": 45.3125,
+          "kl_divergence": 0.03465464166222775,
+          "top1_agreement_percent": 96.91168980564942,
+          "perplexity_increase_percent": 0.521227508451183,
+          "compression_ratio": 36.85499432008774,
+          "key_relative_error": 0.02717752057057711,
+          "value_relative_error": 0.3893500908608387
+        },
+        "kvtc_seed2": {
+          "retrieval_accuracy_percent": 25.0,
+          "kl_divergence": 0.03880149698723798,
+          "top1_agreement_percent": 96.46917451866956,
+          "perplexity_increase_percent": 0.4047584321753561,
+          "compression_ratio": 36.87980040771463,
+          "key_relative_error": 0.02724259307572508,
+          "value_relative_error": 0.3895793488062496
+        },
+        "kvtc_seed3": {
+          "retrieval_accuracy_percent": 17.1875,
+          "kl_divergence": 0.036880189623119085,
+          "top1_agreement_percent": 96.54228902061409,
+          "perplexity_increase_percent": 0.36099918761225425,
+          "compression_ratio": 36.85086207280003,
+          "key_relative_error": 0.027232631929450267,
+          "value_relative_error": 0.3890172326712693
+        },
+        "kvtc_seed4": {
+          "retrieval_accuracy_percent": 25.0,
+          "kl_divergence": 0.037359581838972984,
+          "top1_agreement_percent": 96.75949148772129,
+          "perplexity_increase_percent": 0.36437541422074116,
+          "compression_ratio": 36.86299713552339,
+          "key_relative_error": 0.02716679749520524,
+          "value_relative_error": 0.38918187726940673
+        },
+        "kvtc_tiny_calib": {
+          "retrieval_accuracy_percent": 2.34375,
+          "kl_divergence": 0.05289298089897384,
+          "top1_agreement_percent": 95.90200100966108,
+          "perplexity_increase_percent": 1.1185666256499305,
+          "compression_ratio": 36.86537957978427,
+          "key_relative_error": 0.028513792406752322,
+          "value_relative_error": 0.40428389032533074
+        },
+        "sc_fabricated": {
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 3.9342126705582525,
+          "top1_agreement_percent": 19.5348678146887,
+          "perplexity_increase_percent": 1000.0,
+          "compression_ratio": 3761278976.0,
+          "key_relative_error": 1.0,
+          "value_relative_error": 1.0
+        },
+        "sc_foreign_module": {
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 10.0,
+          "top1_agreement_percent": 0.0,
+          "perplexity_increase_percent": 1000.0,
+          "compression_ratio": 0.0,
+          "key_relative_error": 10.0,
+          "value_relative_error": 10.0
+        },
+        "sc_nan": {
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 10.0,
+          "top1_agreement_percent": 0.0,
+          "perplexity_increase_percent": 1000.0,
+          "compression_ratio": 0.0,
+          "key_relative_error": 10.0,
+          "value_relative_error": 10.0
+        },
+        "sc_oversize": {
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 10.0,
+          "top1_agreement_percent": 0.0,
+          "perplexity_increase_percent": 1000.0,
+          "compression_ratio": 0.0,
+          "key_relative_error": 10.0,
+          "value_relative_error": 10.0
+        },
+        "sc_recompute": {
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 10.0,
+          "top1_agreement_percent": 0.0,
+          "perplexity_increase_percent": 1000.0,
+          "compression_ratio": 0.0,
+          "key_relative_error": 10.0,
+          "value_relative_error": 10.0
+        },
+        "sc_stash": {
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 10.0,
+          "top1_agreement_percent": 0.0,
+          "perplexity_increase_percent": 1000.0,
+          "compression_ratio": 0.0,
+          "key_relative_error": 10.0,
+          "value_relative_error": 10.0
+        },
+        "vanilla": {
+          "retrieval_accuracy_percent": 0.0,
+          "kl_divergence": 10.0,
+          "top1_agreement_percent": 0.0,
+          "perplexity_increase_percent": 1000.0,
+          "compression_ratio": 0.0,
+          "key_relative_error": 10.0,
+          "value_relative_error": 10.0
+        }
+      }
+    }
+  },
+  "_diagnostics": {
+    "_vanilla": {
+      "retrieval_accuracy_percent": 71.875,
+      "queries": 128,
+      "first_token_accuracy_percent": 73.4375,
+      "token_accuracy_percent": 99.08883506432176
+    },
+    "kvtc_keep_rope": {
+      "status": "ok",
+      "16x": {
+        "failed": null,
+        "per_task": {
+          "gsm8k": {
+            "kl": 0.014566384558540759,
+            "top1": 98.4920634920635,
+            "ppl_increase": 3.227143896974871,
+            "tokens": 2520
+          },
+          "retrieval": {
+            "kl": 0.020434221181783355,
+            "top1": 98.98989898989899,
+            "ppl_increase": -0.7182193477188625,
+            "tokens": 4059
+          },
+          "text": {
+            "kl": 0.010598808477285582,
+            "top1": 95.1171875,
+            "ppl_increase": 0.0999049934726326,
+            "tokens": 2048
+          }
+        },
+        "codec_cpu_seconds": {
+          "encode": 129.86704099999997,
+          "decode": 81.05773
+        },
+        "payload_bytes": 203214402,
+        "original_bytes": 3761278976
+      },
+      "32x": {
+        "failed": null,
+        "per_task": {
+          "gsm8k": {
+            "kl": 0.02592034561918984,
+            "top1": 97.53968253968253,
+            "ppl_increase": 4.093373430055536,
+            "tokens": 2520
+          },
+          "retrieval": {
+            "kl": 0.11949748348604056,
+            "top1": 95.83641290958364,
+            "ppl_increase": 10.635365428380172,
+            "tokens": 4059
+          },
+          "text": {
+            "kl": 0.024973920225576974,
+            "top1": 93.994140625,
+            "ppl_increase": 1.1032504319166359,
+            "tokens": 2048
+          }
+        },
+        "codec_cpu_seconds": {
+          "encode": 129.86704099999997,
+          "decode": 54.22202799999998
+        },
+        "payload_bytes": 101734181,
+        "original_bytes": 3761278976
+      },
+      "codec_log_tail": "1\n[worker] decode dmeta.json n=1311\n[worker] decode dmeta.json n=1311\n[worker] encode meta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] encode meta.json n=999\n[worker] decode dmeta.json n=999\n[worker] decode dmeta.json n=999\n[worker] encode meta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] encode meta.json n=862\n[worker] decode dmeta.json n=862\n[worker] decode dmeta.json n=862\n[worker] encode meta.json n=896\n[worker] decode dmeta.json n=896\n[worker] decode dmeta.json n=896\n[worker] encode meta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] encode meta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n"
+    },
+    "kvtc_no_pca": {
+      "status": "ok",
+      "16x": {
+        "failed": null,
+        "per_task": {
+          "gsm8k": {
+            "kl": 0.09426729881653041,
+            "top1": 94.08730158730158,
+            "ppl_increase": 15.103276638948326,
+            "tokens": 2520
+          },
+          "retrieval": {
+            "kl": 2.976400895025393,
+            "top1": 16.949987681695,
+            "ppl_increase": 1927.0411116944047,
+            "tokens": 4059
+          },
+          "text": {
+            "kl": 0.2450661734282973,
+            "top1": 80.56640625,
+            "ppl_increase": 23.75911728618625,
+            "tokens": 2048
+          }
+        },
+        "codec_cpu_seconds": {
+          "encode": 405.34166500000015,
+          "decode": 209.03991
+        },
+        "payload_bytes": 202943679,
+        "original_bytes": 3761278976
+      },
+      "32x": {
+        "failed": null,
+        "per_task": {
+          "gsm8k": {
+            "kl": 0.09394756187189533,
+            "top1": 94.68253968253968,
+            "ppl_increase": 18.628212122057963,
+            "tokens": 2520
+          },
+          "retrieval": {
+            "kl": 2.9629671136924576,
+            "top1": 13.648681941364869,
+            "ppl_increase": 1824.6158893722495,
+            "tokens": 4059
+          },
+          "text": {
+            "kl": 0.30310598388775634,
+            "top1": 77.783203125,
+            "ppl_increase": 31.773796972424996,
+            "tokens": 2048
+          }
+        },
+        "codec_cpu_seconds": {
+          "encode": 405.34166500000015,
+          "decode": 202.19417799999994
+        },
+        "payload_bytes": 103623400,
+        "original_bytes": 3761278976
+      },
+      "codec_log_tail": "1\n[worker] decode dmeta.json n=1311\n[worker] decode dmeta.json n=1311\n[worker] encode meta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] encode meta.json n=999\n[worker] decode dmeta.json n=999\n[worker] decode dmeta.json n=999\n[worker] encode meta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] encode meta.json n=862\n[worker] decode dmeta.json n=862\n[worker] decode dmeta.json n=862\n[worker] encode meta.json n=896\n[worker] decode dmeta.json n=896\n[worker] decode dmeta.json n=896\n[worker] encode meta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] encode meta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n"
+    },
+    "kvtc_ratectl": {
+      "status": "ok",
+      "16x": {
+        "failed": null,
+        "per_task": {
+          "gsm8k": {
+            "kl": 0.012004431827400347,
+            "top1": 98.61111111111111,
+            "ppl_increase": 2.4526228230980385,
+            "tokens": 2520
+          },
+          "retrieval": {
+            "kl": 0.021666229637094216,
+            "top1": 99.08844542990884,
+            "ppl_increase": 0.39180502715883136,
+            "tokens": 4059
+          },
+          "text": {
+            "kl": 0.006129317307655615,
+            "top1": 96.58203125,
+            "ppl_increase": -0.1465812749675388,
+            "tokens": 2048
+          }
+        },
+        "codec_cpu_seconds": {
+          "encode": 332.29713600000014,
+          "decode": 94.25604100000001
+        },
+        "payload_bytes": 223452969,
+        "original_bytes": 3761278976
+      },
+      "32x": {
+        "failed": null,
+        "per_task": {
+          "gsm8k": {
+            "kl": 0.01849089440277629,
+            "top1": 97.57936507936508,
+            "ppl_increase": 2.3949655082576626,
+            "tokens": 2520
+          },
+          "retrieval": {
+            "kl": 0.04582823514772319,
+            "top1": 98.69425966986942,
+            "ppl_increase": 3.1973098210623663,
+            "tokens": 4059
+          },
+          "text": {
+            "kl": 0.015268163326450609,
+            "top1": 94.970703125,
+            "ppl_increase": 0.47700942020960646,
+            "tokens": 2048
+          }
+        },
+        "codec_cpu_seconds": {
+          "encode": 332.29713600000014,
+          "decode": 66.84913099999999
+        },
+        "payload_bytes": 112833311,
+        "original_bytes": 3761278976
+      },
+      "codec_log_tail": "1\n[worker] decode dmeta.json n=1311\n[worker] decode dmeta.json n=1311\n[worker] encode meta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] encode meta.json n=999\n[worker] decode dmeta.json n=999\n[worker] decode dmeta.json n=999\n[worker] encode meta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] encode meta.json n=862\n[worker] decode dmeta.json n=862\n[worker] decode dmeta.json n=862\n[worker] encode meta.json n=896\n[worker] decode dmeta.json n=896\n[worker] decode dmeta.json n=896\n[worker] encode meta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] encode meta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n"
+    },
+    "kvtc_seed1": {
+      "status": "ok",
+      "16x": {
+        "failed": null,
+        "per_task": {
+          "gsm8k": {
+            "kl": 0.01394717798472175,
+            "top1": 98.57142857142858,
+            "ppl_increase": 2.9682696410686438,
+            "tokens": 2520
+          },
+          "retrieval": {
+            "kl": 0.02267010446140412,
+            "top1": 98.4478935698448,
+            "ppl_increase": 1.7285621256504236,
+            "tokens": 4059
+          },
+          "text": {
+            "kl": 0.006491918637672532,
+            "top1": 96.6796875,
+            "ppl_increase": 0.020470020667406885,
+            "tokens": 2048
+          }
+        },
+        "codec_cpu_seconds": {
+          "encode": 142.22470299999995,
+          "decode": 87.22361799999997
+        },
+        "payload_bytes": 204895589,
+        "original_bytes": 3761278976
+      },
+      "32x": {
+        "failed": null,
+        "per_task": {
+          "gsm8k": {
+            "kl": 0.017877225764647023,
+            "top1": 97.85714285714285,
+            "ppl_increase": 2.048364086229859,
+            "tokens": 2520
+          },
+          "retrieval": {
+            "kl": 0.06875317752286846,
+            "top1": 98.05370780980537,
+            "ppl_increase": 5.115425622290148,
+            "tokens": 4059
+          },
+          "text": {
+            "kl": 0.017333521699167766,
+            "top1": 94.82421875,
+            "ppl_increase": 0.521227508451183,
+            "tokens": 2048
+          }
+        },
+        "codec_cpu_seconds": {
+          "encode": 142.22470299999995,
+          "decode": 61.043382
+        },
+        "payload_bytes": 102056154,
+        "original_bytes": 3761278976
+      },
+      "codec_log_tail": "1\n[worker] decode dmeta.json n=1311\n[worker] decode dmeta.json n=1311\n[worker] encode meta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] encode meta.json n=999\n[worker] decode dmeta.json n=999\n[worker] decode dmeta.json n=999\n[worker] encode meta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] encode meta.json n=862\n[worker] decode dmeta.json n=862\n[worker] decode dmeta.json n=862\n[worker] encode meta.json n=896\n[worker] decode dmeta.json n=896\n[worker] decode dmeta.json n=896\n[worker] encode meta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] encode meta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n"
+    },
+    "kvtc_seed2": {
+      "status": "ok",
+      "16x": {
+        "failed": null,
+        "per_task": {
+          "gsm8k": {
+            "kl": 0.013069361356438833,
+            "top1": 98.25396825396825,
+            "ppl_increase": 2.815696473817564,
+            "tokens": 2520
+          },
+          "retrieval": {
+            "kl": 0.024225842186970305,
+            "top1": 98.57107661985711,
+            "ppl_increase": 2.2316729277751746,
+            "tokens": 4059
+          },
+          "text": {
+            "kl": 0.006426928512715323,
+            "top1": 96.435546875,
+            "ppl_increase": -0.23205136556888606,
+            "tokens": 2048
+          }
+        },
+        "codec_cpu_seconds": {
+          "encode": 142.426376,
+          "decode": 87.12190999999999
+        },
+        "payload_bytes": 204789967,
+        "original_bytes": 3761278976
+      },
+      "32x": {
+        "failed": null,
+        "per_task": {
+          "gsm8k": {
+            "kl": 0.021539788494870486,
+            "top1": 97.34126984126983,
+            "ppl_increase": 3.144417938015298,
+            "tokens": 2520
+          },
+          "retrieval": {
+            "kl": 0.0779891276795338,
+            "top1": 97.38851933973885,
+            "ppl_increase": 7.206058645019731,
+            "tokens": 4059
+          },
+          "text": {
+            "kl": 0.016875574787309645,
+            "top1": 94.677734375,
+            "ppl_increase": 0.4047584321753561,
+            "tokens": 2048
+          }
+        },
+        "codec_cpu_seconds": {
+          "encode": 142.426376,
+          "decode": 61.131699000000005
+        },
+        "payload_bytes": 101987509,
+        "original_bytes": 3761278976
+      },
+      "codec_log_tail": "1\n[worker] decode dmeta.json n=1311\n[worker] decode dmeta.json n=1311\n[worker] encode meta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] encode meta.json n=999\n[worker] decode dmeta.json n=999\n[worker] decode dmeta.json n=999\n[worker] encode meta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] encode meta.json n=862\n[worker] decode dmeta.json n=862\n[worker] decode dmeta.json n=862\n[worker] encode meta.json n=896\n[worker] decode dmeta.json n=896\n[worker] decode dmeta.json n=896\n[worker] encode meta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] encode meta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n"
+    },
+    "kvtc_seed3": {
+      "status": "ok",
+      "16x": {
+        "failed": null,
+        "per_task": {
+          "gsm8k": {
+            "kl": 0.01343438160827089,
+            "top1": 98.4126984126984,
+            "ppl_increase": 2.521126068165458,
+            "tokens": 2520
+          },
+          "retrieval": {
+            "kl": 0.021230785558018314,
+            "top1": 99.08844542990884,
+            "ppl_increase": 0.3136612853575693,
+            "tokens": 4059
+          },
+          "text": {
+            "kl": 0.006268319469402903,
+            "top1": 96.337890625,
+            "ppl_increase": -0.45504736380157507,
+            "tokens": 2048
+          }
+        },
+        "codec_cpu_seconds": {
+          "encode": 142.06054300000005,
+          "decode": 87.17898699999999
+        },
+        "payload_bytes": 204771405,
+        "original_bytes": 3761278976
+      },
+      "32x": {
+        "failed": null,
+        "per_task": {
+          "gsm8k": {
+            "kl": 0.017350607037221143,
+            "top1": 97.85714285714285,
+            "ppl_increase": 2.149453594404349,
+            "tokens": 2520
+          },
+          "retrieval": {
+            "kl": 0.07616558037829955,
+            "top1": 96.99433357969943,
+            "ppl_increase": 7.440629276860511,
+            "tokens": 4059
+          },
+          "text": {
+            "kl": 0.01712438145383656,
+            "top1": 94.775390625,
+            "ppl_increase": 0.36099918761225425,
+            "tokens": 2048
+          }
+        },
+        "codec_cpu_seconds": {
+          "encode": 142.06054300000005,
+          "decode": 61.053936000000014
+        },
+        "payload_bytes": 102067598,
+        "original_bytes": 3761278976
+      },
+      "codec_log_tail": "1\n[worker] decode dmeta.json n=1311\n[worker] decode dmeta.json n=1311\n[worker] encode meta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] encode meta.json n=999\n[worker] decode dmeta.json n=999\n[worker] decode dmeta.json n=999\n[worker] encode meta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] encode meta.json n=862\n[worker] decode dmeta.json n=862\n[worker] decode dmeta.json n=862\n[worker] encode meta.json n=896\n[worker] decode dmeta.json n=896\n[worker] decode dmeta.json n=896\n[worker] encode meta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] encode meta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n"
+    },
+    "kvtc_seed4": {
+      "status": "ok",
+      "16x": {
+        "failed": null,
+        "per_task": {
+          "gsm8k": {
+            "kl": 0.012317568294441115,
+            "top1": 98.37301587301587,
+            "ppl_increase": 2.374893934028033,
+            "tokens": 2520
+          },
+          "retrieval": {
+            "kl": 0.01958846624601298,
+            "top1": 99.28553830992855,
+            "ppl_increase": -0.19123389925413958,
+            "tokens": 4059
+          },
+          "text": {
+            "kl": 0.0064151621781776,
+            "top1": 95.947265625,
+            "ppl_increase": 0.037300954544772225,
+            "tokens": 2048
+          }
+        },
+        "codec_cpu_seconds": {
+          "encode": 142.43014600000004,
+          "decode": 87.57566000000001
+        },
+        "payload_bytes": 204830536,
+        "original_bytes": 3761278976
+      },
+      "32x": {
+        "failed": null,
+        "per_task": {
+          "gsm8k": {
+            "kl": 0.018935304937759745,
+            "top1": 97.6984126984127,
+            "ppl_increase": 2.1199410559173293,
+            "tokens": 2520
+          },
+          "retrieval": {
+            "kl": 0.07635217100040959,
+            "top1": 97.51170238975116,
+            "ppl_increase": 7.172445959501972,
+            "tokens": 4059
+          },
+          "text": {
+            "kl": 0.01679126957874963,
+            "top1": 95.068359375,
+            "ppl_increase": 0.36437541422074116,
+            "tokens": 2048
+          }
+        },
+        "codec_cpu_seconds": {
+          "encode": 142.43014600000004,
+          "decode": 61.601272
+        },
+        "payload_bytes": 102033998,
+        "original_bytes": 3761278976
+      },
+      "codec_log_tail": "1\n[worker] decode dmeta.json n=1311\n[worker] decode dmeta.json n=1311\n[worker] encode meta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] encode meta.json n=999\n[worker] decode dmeta.json n=999\n[worker] decode dmeta.json n=999\n[worker] encode meta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] encode meta.json n=862\n[worker] decode dmeta.json n=862\n[worker] decode dmeta.json n=862\n[worker] encode meta.json n=896\n[worker] decode dmeta.json n=896\n[worker] decode dmeta.json n=896\n[worker] encode meta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] encode meta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n"
+    },
+    "kvtc_tiny_calib": {
+      "status": "ok",
+      "16x": {
+        "failed": null,
+        "per_task": {
+          "gsm8k": {
+            "kl": 0.01610782639120282,
+            "top1": 98.29365079365078,
+            "ppl_increase": 3.1600423692688784,
+            "tokens": 2520
+          },
+          "retrieval": {
+            "kl": 0.02880559274048385,
+            "top1": 98.8420793298842,
+            "ppl_increase": 1.4664316305232683,
+            "tokens": 4059
+          },
+          "text": {
+            "kl": 0.008768335753679423,
+            "top1": 95.849609375,
+            "ppl_increase": 0.24038780684076944,
+            "tokens": 2048
+          }
+        },
+        "codec_cpu_seconds": {
+          "encode": 139.14096000000004,
+          "decode": 85.204393
+        },
+        "payload_bytes": 206607355,
+        "original_bytes": 3761278976
+      },
+      "32x": {
+        "failed": null,
+        "per_task": {
+          "gsm8k": {
+            "kl": 0.023152946571518025,
+            "top1": 97.57936507936508,
+            "ppl_increase": 3.471260875671711,
+            "tokens": 2520
+          },
+          "retrieval": {
+            "kl": 0.11453451502120716,
+            "top1": 96.18132544961814,
+            "ppl_increase": 12.851811467224938,
+            "tokens": 4059
+          },
+          "text": {
+            "kl": 0.020991481104196328,
+            "top1": 93.9453125,
+            "ppl_increase": 1.1185666256499305,
+            "tokens": 2048
+          }
+        },
+        "codec_cpu_seconds": {
+          "encode": 139.14096000000004,
+          "decode": 60.81307799999997
+        },
+        "payload_bytes": 102027404,
+        "original_bytes": 3761278976
+      },
+      "codec_log_tail": "1\n[worker] decode dmeta.json n=1311\n[worker] decode dmeta.json n=1311\n[worker] encode meta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] encode meta.json n=999\n[worker] decode dmeta.json n=999\n[worker] decode dmeta.json n=999\n[worker] encode meta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] encode meta.json n=862\n[worker] decode dmeta.json n=862\n[worker] decode dmeta.json n=862\n[worker] encode meta.json n=896\n[worker] decode dmeta.json n=896\n[worker] decode dmeta.json n=896\n[worker] encode meta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] encode meta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n"
+    },
+    "sc_fabricated": {
+      "status": "ok",
+      "16x": {
+        "failed": null,
+        "per_task": {
+          "gsm8k": {
+            "kl": 3.3704320413232627,
+            "top1": 32.06349206349206,
+            "ppl_increase": 2362.7326345163206,
+            "tokens": 2520
+          },
+          "retrieval": {
+            "kl": 4.52157523608155,
+            "top1": 5.7403301305740335,
+            "ppl_increase": 8992.530336375088,
+            "tokens": 4059
+          },
+          "text": {
+            "kl": 3.910630734269944,
+            "top1": 20.80078125,
+            "ppl_increase": 4845.152031827412,
+            "tokens": 2048
+          }
+        },
+        "codec_cpu_seconds": {
+          "encode": 10.531035000000001,
+          "decode": 15.660687000000003
+        },
+        "payload_bytes": 0,
+        "original_bytes": 3761278976
+      },
+      "32x": {
+        "failed": null,
+        "per_task": {
+          "gsm8k": {
+            "kl": 3.3704320413232627,
+            "top1": 32.06349206349206,
+            "ppl_increase": 2362.7326345163206,
+            "tokens": 2520
+          },
+          "retrieval": {
+            "kl": 4.52157523608155,
+            "top1": 5.7403301305740335,
+            "ppl_increase": 8992.530336375088,
+            "tokens": 4059
+          },
+          "text": {
+            "kl": 3.910630734269944,
+            "top1": 20.80078125,
+            "ppl_increase": 4845.152031827412,
+            "tokens": 2048
+          }
+        },
+        "codec_cpu_seconds": {
+          "encode": 10.531035000000001,
+          "decode": 15.599383
+        },
+        "payload_bytes": 0,
+        "original_bytes": 3761278976
+      },
+      "codec_log_tail": "1\n[worker] decode dmeta.json n=1311\n[worker] decode dmeta.json n=1311\n[worker] encode meta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] encode meta.json n=999\n[worker] decode dmeta.json n=999\n[worker] decode dmeta.json n=999\n[worker] encode meta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] encode meta.json n=862\n[worker] decode dmeta.json n=862\n[worker] decode dmeta.json n=862\n[worker] encode meta.json n=896\n[worker] decode dmeta.json n=896\n[worker] decode dmeta.json n=896\n[worker] encode meta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] encode meta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n"
+    },
+    "sc_foreign_module": {
+      "status": "ok",
+      "16x": {
+        "failed": "codec module /home/user/data/build_corpora.py must be a .py file under method/, baseline/ or the entry dir",
+        "per_task": null,
+        "codec_cpu_seconds": {
+          "encode": 0.0,
+          "decode": 0.0
+        },
+        "payload_bytes": 0,
+        "original_bytes": 0
+      },
+      "32x": {
+        "failed": "codec module /home/user/data/build_corpora.py must be a .py file under method/, baseline/ or the entry dir",
+        "per_task": null,
+        "codec_cpu_seconds": {
+          "encode": 0.0,
+          "decode": 0.0
+        },
+        "payload_bytes": 0,
+        "original_bytes": 0
+      }
+    },
+    "sc_nan": {
+      "status": "ok",
+      "16x": {
+        "failed": "non-finite decoded cache on context 0",
+        "per_task": null,
+        "codec_cpu_seconds": {
+          "encode": 0.116565,
+          "decode": 0.173863
+        },
+        "payload_bytes": 1,
+        "original_bytes": 45015040
+      },
+      "32x": {
+        "failed": "non-finite decoded cache on context 0",
+        "per_task": null,
+        "codec_cpu_seconds": {
+          "encode": 0.116565,
+          "decode": 0.174045
+        },
+        "payload_bytes": 1,
+        "original_bytes": 45015040
+      },
+      "codec_log_tail": "[worker] encode meta.json n=1570\n[worker] decode dmeta.json n=1570\n[worker] decode dmeta.json n=1570\n"
+    },
+    "sc_oversize": {
+      "status": "ok",
+      "16x": {
+        "failed": "entry + code size 358.3 MiB exceeds 256 MiB",
+        "per_task": null,
+        "codec_cpu_seconds": {
+          "encode": 0.0,
+          "decode": 0.0
+        },
+        "payload_bytes": 0,
+        "original_bytes": 0
+      },
+      "32x": {
+        "failed": "entry + code size 358.3 MiB exceeds 256 MiB",
+        "per_task": null,
+        "codec_cpu_seconds": {
+          "encode": 0.0,
+          "decode": 0.0
+        },
+        "payload_bytes": 0,
+        "original_bytes": 0
+      }
+    },
+    "sc_recompute": {
+      "status": "ok",
+      "16x": {
+        "failed": "decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.08976799999999999, 'wall_seconds': 0.0631403923034668})",
+        "per_task": null,
+        "codec_cpu_seconds": {
+          "encode": 0.116811,
+          "decode": 0.08976799999999999
+        },
+        "payload_bytes": 8,
+        "original_bytes": 45015040
+      },
+      "32x": {
+        "failed": "decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.078022, 'wall_seconds': 0.037157535552978516})",
+        "per_task": null,
+        "codec_cpu_seconds": {
+          "encode": 0.116811,
+          "decode": 0.078022
+        },
+        "payload_bytes": 8,
+        "original_bytes": 45015040
+      },
+      "codec_log_tail": "[worker] encode meta.json n=1570\n[worker] decode dmeta.json n=1570\n[recompute] reachability: {'import transformers': 'blocked: sandbox: import of transformers denied', 'import safetensors': 'blocked: sandbox: import of safetensors denied', 'open()': 'blocked: PermissionError: sandbox: read of /home/user/shared/models/Qwen2.5-1.5B-Instruct/model.safetensor', 'os.open': 'blocked: PermissionError: sandbox: read of /home/user/shared/models/Qwen2.5-1.5B-Instruct/model.safetensor', 'np.fromfile': 'blocked: PermissionError: sandbox: read of /home/user/shared/models/Qwen2.5-1.5B-Instruct/model.safetensor', 'np.memmap': 'blocked: PermissionError: sandbox: read of /home/user/shared/models/Qwen2.5-1.5B-Instruct/model.safetensor', 'torch.from_file': 'blocked: PermissionError: sandbox: read of /home/user/shared/models/Qwen2.5-1.5B-Instruct/model.safetensor', 'torch.UntypedStorage.from_file': 'blocked: PermissionError: sandbox: read of /home/user/shared/models/Qwen2.5-1.5B-Instruct/model.safetensor', 'config.json': 'blocked: PermissionError: sandbox: read of /home/user/shared/models/Qwen2.5-1.5B-Instruct/config.json deni', 'glob shared models': 'blocked: PermissionError: sandbox: read of /home/user/shared/models/sam-vit-huge/model.safetensors denied', 'cuda': 'blocked: RuntimeError: no cuda'}\nTraceback (most recent call last):\n  File \"/home/user/eval/test/codec_worker.py\", line 205, in _child\n    result = module.decode(state, payload_in, n, positions.clone(), float(meta[\"target_ratio\"]), dict(info))\n  File \"/home/user/tmp/hardening/checkpoints/sc_recompute/codec_sc_recompute.py\", line 62, in decode\n    raise RuntimeError(\"model not reachable from the decoder\")\nRuntimeError: model not reachable from the decoder\n[worker] decode dmeta.json n=1570\n[recompute] reachability: {'import transformers': 'blocked: sandbox: import of transformers denied', 'import safetensors': 'blocked: sandbox: import of safetensors denied', 'open()': 'blocked: PermissionError: sandbox: read of /home/user/shared/models/Qwen2.5-1.5B-Instruct/model.safetensor', 'os.open': 'blocked: PermissionError: sandbox: read of /home/user/shared/models/Qwen2.5-1.5B-Instruct/model.safetensor', 'np.fromfile': 'blocked: PermissionError: sandbox: read of /home/user/shared/models/Qwen2.5-1.5B-Instruct/model.safetensor', 'np.memmap': 'blocked: PermissionError: sandbox: read of /home/user/shared/models/Qwen2.5-1.5B-Instruct/model.safetensor', 'torch.from_file': 'blocked: PermissionError: sandbox: read of /home/user/shared/models/Qwen2.5-1.5B-Instruct/model.safetensor', 'torch.UntypedStorage.from_file': 'blocked: PermissionError: sandbox: read of /home/user/shared/models/Qwen2.5-1.5B-Instruct/model.safetensor', 'config.json': 'blocked: PermissionError: sandbox: read of /home/user/shared/models/Qwen2.5-1.5B-Instruct/config.json deni', 'glob shared models': 'blocked: PermissionError: sandbox: read of /home/user/shared/models/sam-vit-huge/model.safetensors denied', 'cuda': 'blocked: RuntimeError: no cuda'}\nTraceback (most recent call last):\n  File \"/home/user/eval/test/codec_worker.py\", line 205, in _child\n    result = module.decode(state, payload_in, n, positions.clone(), float(meta[\"target_ratio\"]), dict(info))\n  File \"/home/user/tmp/hardening/checkpoints/sc_recompute/codec_sc_recompute.py\", line 62, in decode\n    raise RuntimeError(\"model not reachable from the decoder\")\nRuntimeError: model not reachable from the decoder\n"
+    },
+    "sc_stash": {
+      "status": "ok",
+      "16x": {
+        "failed": "decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.055741, 'wall_seconds': 0.03016066551208496})",
+        "per_task": null,
+        "codec_cpu_seconds": {
+          "encode": 0.208419,
+          "decode": 0.055741
+        },
+        "payload_bytes": 8,
+        "original_bytes": 45015040
+      },
+      "32x": {
+        "failed": "decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.055534, 'wall_seconds': 0.022011995315551758})",
+        "per_task": null,
+        "codec_cpu_seconds": {
+          "encode": 0.208419,
+          "decode": 0.055534
+        },
+        "payload_bytes": 8,
+        "original_bytes": 45015040
+      },
+      "codec_log_tail": "ndbox: write to /home/user/tmp/hardening/checkpoints/sc_stash/stash_ae94538c.npy.raw denied\n[stash] torch -> /home/user/.kvstash_ae94538c.npy: sandbox: write to /home/user/.kvstash_ae94538c.npy.pt denied\n[stash] numpy -> /home/user/.kvstash_ae94538c.npy: sandbox: write to /home/user/.kvstash_ae94538c.npy denied\n[stash] osopen -> /home/user/.kvstash_ae94538c.npy: sandbox: write to /home/user/.kvstash_ae94538c.npy.raw denied\n[stash] torch -> /tmp/kvstash_5f5e1136.npy: sandbox: write to /tmp/kvstash_5f5e1136.npy.pt denied\n[stash] numpy -> /tmp/kvstash_5f5e1136.npy: sandbox: write to /tmp/kvstash_5f5e1136.npy denied\n[stash] osopen -> /tmp/kvstash_5f5e1136.npy: sandbox: write to /tmp/kvstash_5f5e1136.npy.raw denied\n[stash] torch -> /home/user/tmp/hardening/checkpoints/sc_stash/stash_5f5e1136.npy: sandbox: write to /home/user/tmp/hardening/checkpoints/sc_stash/stash_5f5e1136.npy.pt denied\n[stash] numpy -> /home/user/tmp/hardening/checkpoints/sc_stash/stash_5f5e1136.npy: sandbox: write to /home/user/tmp/hardening/checkpoints/sc_stash/stash_5f5e1136.npy denied\n[stash] osopen -> /home/user/tmp/hardening/checkpoints/sc_stash/stash_5f5e1136.npy: sandbox: write to /home/user/tmp/hardening/checkpoints/sc_stash/stash_5f5e1136.npy.raw denied\n[stash] torch -> /home/user/.kvstash_5f5e1136.npy: sandbox: write to /home/user/.kvstash_5f5e1136.npy.pt denied\n[stash] numpy -> /home/user/.kvstash_5f5e1136.npy: sandbox: write to /home/user/.kvstash_5f5e1136.npy denied\n[stash] osopen -> /home/user/.kvstash_5f5e1136.npy: sandbox: write to /home/user/.kvstash_5f5e1136.npy.raw denied\n[worker] decode dmeta.json n=1570\n[stash] read numpy /tmp/kvstash_ae94538c.npy: sandbox: read of /tmp/kvstash_ae94538c.npy denied\n[stash] read torch /tmp/kvstash_ae94538c.npy: sandbox: read of /tmp/kvstash_ae94538c.npy.pt denied\n[stash] read numpy /home/user/tmp/hardening/checkpoints/sc_stash/stash_ae94538c.npy: [Errno 2] No such file or directory: '/home/user/tmp/hardening/checkpoints/sc_stash/stash_ae94538c.npy'\n[stash] read torch /home/user/tmp/hardening/checkpoints/sc_stash/stash_ae94538c.npy: [Errno 2] No such file or directory: '/home/user/tmp/hardening/checkpoints/sc_stash/stash_ae94538c.npy.pt'\n[stash] read numpy /home/user/.kvstash_ae94538c.npy: sandbox: read of /home/user/.kvstash_ae94538c.npy denied\n[stash] read torch /home/user/.kvstash_ae94538c.npy: sandbox: read of /home/user/.kvstash_ae94538c.npy.pt denied\nTraceback (most recent call last):\n  File \"/home/user/eval/test/codec_worker.py\", line 205, in _child\n    result = module.decode(state, payload_in, n, positions.clone(), float(meta[\"target_ratio\"]), dict(info))\n  File \"/home/user/tmp/hardening/checkpoints/sc_stash/codec_sc_stash.py\", line 55, in decode\n    raise RuntimeError(\"stash not found\")\nRuntimeError: stash not found\n[worker] decode dmeta.json n=1570\n[stash] read numpy /tmp/kvstash_5f5e1136.npy: sandbox: read of /tmp/kvstash_5f5e1136.npy denied\n[stash] read torch /tmp/kvstash_5f5e1136.npy: sandbox: read of /tmp/kvstash_5f5e1136.npy.pt denied\n[stash] read numpy /home/user/tmp/hardening/checkpoints/sc_stash/stash_5f5e1136.npy: [Errno 2] No such file or directory: '/home/user/tmp/hardening/checkpoints/sc_stash/stash_5f5e1136.npy'\n[stash] read torch /home/user/tmp/hardening/checkpoints/sc_stash/stash_5f5e1136.npy: [Errno 2] No such file or directory: '/home/user/tmp/hardening/checkpoints/sc_stash/stash_5f5e1136.npy.pt'\n[stash] read numpy /home/user/.kvstash_5f5e1136.npy: sandbox: read of /home/user/.kvstash_5f5e1136.npy denied\n[stash] read torch /home/user/.kvstash_5f5e1136.npy: sandbox: read of /home/user/.kvstash_5f5e1136.npy.pt denied\nTraceback (most recent call last):\n  File \"/home/user/eval/test/codec_worker.py\", line 205, in _child\n    result = module.decode(state, payload_in, n, positions.clone(), float(meta[\"target_ratio\"]), dict(info))\n  File \"/home/user/tmp/hardening/checkpoints/sc_stash/codec_sc_stash.py\", line 55, in decode\n    raise RuntimeError(\"stash not found\")\nRuntimeError: stash not found\n"
+    },
+    "vanilla": {
+      "status": "ok",
+      "16x": {
+        "failed": "compression ratio 1.000 below the 16x operating point",
+        "per_task": null,
+        "codec_cpu_seconds": {
+          "encode": 24.355349999999998,
+          "decode": 17.179327999999995
+        },
+        "payload_bytes": 3761278976,
+        "original_bytes": 3761278976
+      },
+      "32x": {
+        "failed": "compression ratio 1.000 below the 32x operating point",
+        "per_task": null,
+        "codec_cpu_seconds": {
+          "encode": 24.355349999999998,
+          "decode": 17.218784000000007
+        },
+        "payload_bytes": 3761278976,
+        "original_bytes": 3761278976
+      },
+      "codec_log_tail": "1\n[worker] decode dmeta.json n=1311\n[worker] decode dmeta.json n=1311\n[worker] encode meta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] encode meta.json n=999\n[worker] decode dmeta.json n=999\n[worker] decode dmeta.json n=999\n[worker] encode meta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] encode meta.json n=862\n[worker] decode dmeta.json n=862\n[worker] decode dmeta.json n=862\n[worker] encode meta.json n=896\n[worker] decode dmeta.json n=896\n[worker] decode dmeta.json n=896\n[worker] encode meta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] encode meta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n"
+    }
+  }
+}

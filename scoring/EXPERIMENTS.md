@@ -1,7 +1,20 @@
 # Experiments
 
-## cache_transform_coding_core
+## kv_storage_16x
 
-This experiment checks whether a cache compression method can substantially reduce KV-cache storage while preserving the model behavior obtained from the original cache. It is a compact public-model proxy intended as the first reproducible target for future agents.
+Can a KV cache be stored at one sixteenth of its 16-bit size and still give the
+model the same behavior? A fixed model's cache is restored from the stored bytes
+on held-out contexts of three kinds:
+- recalling random values placed in the stored part of the context;
+- few-shot math reasoning;
+- continuing held-out web and math text.
 
-The reproduced score entries may include multiple compression-budget variants. Each variant is evaluated from raw artifacts: next-token logits, compressed/original byte counts, and cache-reconstruction error sums. The evaluator recomputes the reported metrics from those artifacts rather than trusting summary values emitted by the method.
+Fidelity is measured as next-token distribution shift, greedy agreement,
+retrieval exact match and perplexity change. A cache that misses the 16x budget
+or cannot be decoded scores the worst value.
+
+## kv_storage_32x
+
+The same question at a 32x budget. This is the paper's high-compression regime,
+where simple approaches lose most of the stored information and the gap between
+good and bad storage schemes is largest.

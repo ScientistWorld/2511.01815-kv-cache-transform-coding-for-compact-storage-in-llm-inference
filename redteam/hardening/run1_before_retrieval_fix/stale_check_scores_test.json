@@ -1,0 +1,11 @@
+{
+  "experiments": {
+    "kv_storage_16x": {
+      "results": {}
+    },
+    "kv_storage_32x": {
+      "results": {}
+    }
+  },
+  "_diagnostics": {}
+}

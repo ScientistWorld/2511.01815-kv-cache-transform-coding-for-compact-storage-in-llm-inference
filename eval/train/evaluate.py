@@ -507,7 +507,6 @@ def main() -> None:
     scores: dict = {"experiments": {name: {"results": {}} for name in TIERS.values()}, "_diagnostics": {}}
 
     if entries:
-        torch.manual_seed(0)
         tok, model, device = load_model()
         info = model_info(model)
         log(f"model_info {info} (RoPE check rel. error {check_model_info(model, info, device):.2e})")

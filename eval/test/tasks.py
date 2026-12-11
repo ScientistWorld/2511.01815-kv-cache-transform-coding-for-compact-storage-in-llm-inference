@@ -92,7 +92,9 @@ def _retrieval(tok, rng: random.Random) -> Context:
     chosen = rng.sample(eligible, RETRIEVAL_QUERIES)
     ctx = Context(task="retrieval", cached_ids=[])
     for k, v in chosen:
-        q = tok(f'\n\nKey: "{k}"\nCorresponding value:<|im_end|>\n<|im_start|>assistant\n').input_ids
+        # the reply is opened with a quote so the scored tokens are the value itself
+        # (without it the first token mostly measures the model's answer format)
+        q = tok(f'\n\nKey: "{k}"\nCorresponding value:<|im_end|>\n<|im_start|>assistant\n"').input_ids
         a = tok(v).input_ids
         cached, query = _split(ids, q, a)
         ctx.cached_ids = cached

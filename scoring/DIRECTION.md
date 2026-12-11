@@ -1,5 +1,16 @@
 # Direction
 
-Work within KV-cache compression for autoregressive transformer inference. Valid research directions include transform coding, quantization, low-rank cache representations, entropy coding, cache-token retention policies, and combinations of those ideas.
+Work on lossy storage of KV caches for a fixed model. Directions in scope:
+- transforms and learned bases;
+- quantization, vector quantization and bit allocation;
+- entropy coding and rate control;
+- exploiting structure across tokens, heads or layers;
+- treating keys and values differently;
+- adapting precision per position.
 
-Do not replace the task with model fine-tuning, answer distillation, prompt rewriting, or a surrogate that predicts outputs without restoring or using compressed KV-cache state.
+Out of scope:
+- changing the model or fine-tuning it;
+- changing the evaluation contexts or the uncompressed sink/window positions;
+- recomputing the cache from text or token ids;
+- hiding information outside the counted payload;
+- codecs whose state is fitted to evaluation material.

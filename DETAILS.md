@@ -1,53 +1,238 @@
 # Overview
 
-This workspace reproduces kvtc, a PCA-based transform coder for transformer KV caches. The method compresses cached keys and values for storage or transfer, then restores them before normal model decoding. The central claim is that large compression ratios are possible while preserving model behavior.
+This gym is about storing transformer KV caches compactly. A codec must shrink
+the cache of a fixed model (Qwen2.5-1.5B-Instruct) at least 16x and 32x
+relative to 16-bit storage. The evaluator restores the cache and measures how
+closely the model's next-token predictions match those from the original cache.
+The probes are key-value retrieval, few-shot math reasoning and held-out text.
 
-The current implementation runs the actual codec on real Qwen2.5 KV caches and evaluates compression ratio plus restored-cache fidelity. It is structured so future agents can extend the same environment to the paper's full downstream benchmarks.
+The evaluator runs each codec in a sandbox, counts the payload bytes itself and
+computes every metric from the model's own outputs. An operating point that is
+missed or broken scores the worst value in every metric.
+
+The reference entry implements the paper's KV-cache transform coder at the
+paper's settings. Baselines are a top-coordinates-in-fp16 ablation, a zero-bit
+floor and 2-bit quantization (which cannot reach 16x).
 
 ---
 
 # Problem Definition
 
-Large language model serving systems store key-value caches for previous prompt tokens so later turns with the same prefix can avoid recomputation. The problem is to reduce the storage footprint of those KV caches while preserving the behavior of the model when the cache is restored and used for decoding.
+LLM serving systems keep the key-value (KV) cache of a conversation or a shared
+prefix so a later request can resume without recomputing it. Kept in 16-bit
+precision, these caches are large. Moving them off the GPU, storing them for
+later turns, or sending them between machines therefore costs memory and
+bandwidth. The problem is to **store a KV cache in far fewer bytes and restore
+it so that the model behaves as if it had the original cache**.
 
-The reusable task in this workspace is cache compression for causal language models. A method receives real KV tensors produced by a transformer on calibration and evaluation prompts. It must write compressed artifacts or restored-cache metrics that can be evaluated for storage reduction and fidelity to the original cache.
+### Setting held fixed
 
-Success requires both high compression and low model-behavior loss relative to the same model using an uncompressed cache. The problem definition does not prescribe the paper's method; any future method may be evaluated as long as it produces the artifact format consumed by `scripts/evaluate.sh`.
+- **Model.** Qwen2.5-1.5B-Instruct in bf16: 28 layers, 2 KV heads per layer,
+  head dimension 128. A 16-bit cache costs 28 x 2 x 2 x 128 x 2 bytes =
+  28,672 bytes per token.
+- **Uncompressed tokens.** For every cache, the evaluator keeps the first 4
+  token positions (attention sinks) and the last 128 positions (recent window)
+  exactly. The positions in between are the *region to store*. The region is
+  handed to the method and replaced by whatever the method restores.
+- **Operating points.** The stored region must be at least **16x** and **32x**
+  smaller than its 16-bit size, measured in actual payload bytes over the whole
+  evaluation set. Fidelity is scored at each operating point.
+- **What the method sees.** Only the region's keys (as stored in the model's
+  cache, rotary position embedding included) and values, their absolute token
+  positions and a description of the model shape. It does not see the token
+  ids, the rest of the cache or the queries.
+
+### What a method provides
+
+A *codec entry*: a directory `checkpoints/<name>/` with a `codec.json` naming a
+Python module (under `method/`, `baseline/` or the entry directory), plus any
+precomputed state the module needs. The module implements:
+
+```
+load(state_dir) -> state
+encode(state, keys, values, positions, target_ratio, model_info) -> bytes
+decode(state, payload, num_tokens, positions, target_ratio, model_info) -> (keys, values)
+```
+
+`keys` and `values` are float32 tensors `[layers, kv_heads, tokens, head_dim]`.
+`positions` holds the absolute positions. `model_info` has `num_layers`,
+`num_kv_heads`, `head_dim`, `rope_theta` and `partial_rotary_factor`.
+`decode` receives only the payload that `encode` returned for that operating
+point. See `briefing/evaluation.md` for the execution rules.
+
+State can be prepared offline with any amount of compute, for example by fitting
+on the calibration corpus in `data/corpora/calibration.json` (web text and
+math-reasoning traces). `data/corpora/eval_train.json` holds the material of the
+visible evaluation slice.
+
+Success means high fidelity of the model's predictions from the restored cache
+at both operating points. Storage savings below the operating point do not count.
 
 ---
 
 # Method
 
-The paper proposes kvtc, a transform coder for LLM KV caches. It calibrates once per model, separately for keys and values:
+kvtc (KV Cache Transform Coding; Staniszewski & Łańcucki, 2025) is a
+transform coder. It calibrates once per model, separately for keys and values,
+and is then applied to any cache.
 
-1. Run calibration prompts through the model and collect KV tensors.
-2. Exclude attention sink tokens and the most recent sliding-window tokens from compression.
-3. Concatenate selected layer/head features for each token position into one row.
-4. Compute a PCA basis from centered calibration rows.
-5. Project cache rows into PCA coordinates.
-6. Use dynamic programming to choose contiguous PCA-coordinate groups and bit widths, including zero-bit removal of trailing components.
-7. Quantize grouped PCA coefficients with shared scale/shift metadata.
-8. Pack quantized symbols and apply DEFLATE.
-9. For decoding, decompress, invert the PCA projection, restore the uncompressed sink/window tokens, and pass the restored KV cache to the model.
+1. **Features.** For every token position, the keys (or values) of all layers
+   and KV heads are concatenated into one row of p = 28·2·128 = 7168 features.
+   RoPE is removed from keys first and re-applied after decoding.
+2. **PCA.** n positions are sampled from the caches of a calibration corpus
+   (attention sinks excluded). The basis is the eigenvectors of the feature
+   covariance. With p = 7168 below the paper's 8K cutoff, the basis is exact and
+   full-rank.
+3. **Bit allocation by dynamic programming** (paper Sec. 3.2, App. B.17).
+   Leading PCA coordinates are split into contiguous groups of size
+   {1, 16, 64, 256, 1024}. Each group gets a type: None (dropped), int2, int4 or
+   fp8 (E4M3). Each row of each group stores a 16-bit shift and a 16-bit scale.
+   The DP minimises the squared reconstruction error on calibration rows under
+   a budget of 16·p/CR bits per row. kvtcCRx therefore means a compression ratio
+   of CR before entropy coding.
+4. **Quantize and pack** the coordinates, then **DEFLATE** the byte stream
+   (zlib).
+5. **Decode** inverts each step: inflate, dequantize, project back, add the
+   mean, re-apply RoPE.
 
-The paper's default large-scale setting keeps `s = 4` oldest sink tokens and `w = 128` most recent tokens uncompressed, uses a 50/50 FineWeb and OpenR1Math calibration mix, removes rotary position effects for keys, and evaluates downstream tasks such as GSM8K, MMLU, Qasper, Lost-in-the-Middle, RULER, AIME, LiveCodeBench, and MATH-500.
+The paper keeps s = 4 sink tokens and the w = 128 most recent tokens
+uncompressed and calibrates on a 50/50 mixture of FineWeb and OpenR1-Math. It
+reports 16x-32x (and up to 64x) with downstream accuracy (GSM8K, MMLU, QASPER,
+Lost-in-the-Middle, RULER) close to the uncompressed cache. It clearly beats
+2-bit quantization (KIVI, GEAR, about 5x) and token eviction (H2O, TOVA).
 
-This reproduction implements the same core computational pipeline at smaller scale, using real transformer KV caches and a target 16x pre-DEFLATE compression budget. The current Qwen2.5 smoke test compresses the stored cache tensors emitted by Hugging Face; full RoPE-neutral pre-rotation hooks are documented as a remaining scale/detail extension.
+### This implementation
+
+| file | role |
+|---|---|
+| `method/kvtc.py` | core library: RoPE removal, PCA, block error tables, DP, quantizers, packing, payload format |
+| `method/calibrate.py` | GPU calibration; writes `checkpoints/<name>/` |
+| `method/codec_kvtc.py` | the codec module loaded by the evaluator |
+| `method/specs/reference.json` | reference entries `kvtc`, `pca_truncate` and `zero_info` |
+| `method/specs/variants.json` | seeds, rate control, keep-RoPE, tiny calibration and no-PCA variants |
+
+**Paper settings kept:**
+- 50/50 FineWeb / OpenR1-Math calibration documents of 1K–4K tokens, giving a
+  320K-position pool;
+- n = 200K sampled positions (the paper's ablation goes up to 160K);
+- DP on the first 32K sampled rows;
+- full-rank exact PCA;
+- the paper's group sizes and types and 16-bit per-group shift/scale;
+- DEFLATE;
+- s = 4 and w = 128, fixed by the evaluator.
+
+The allocation used for a target ratio is the DP allocation for that ratio, as
+in the paper. The DP alone guarantees the ratio before DEFLATE, and DEFLATE
+adds about 15%.
+
+**Scaled down:**
+- the model (1.5B instead of 8–12B);
+- the context length (about 1.4–1.7K tokens);
+- the benchmarks, which become teacher-forced fidelity probes of the same kinds
+  (key-value retrieval, GSM8K 8-shot, held-out perplexity).
+
+Reproduce with `bash scripts/method.sh` (calibration, about 15 min on one A100)
+followed by `bash scripts/evaluate_train.sh`.
+
+**Baselines in the score files:**
+- `pca_truncate`: the paper's -DPQ ablation (App. B.9), which keeps the top p/CR
+  PCA coordinates in fp16 and drops the rest;
+- `zero_info`: stores nothing and restores the calibration mean;
+- `kivi2bit`: KIVI-style 2-bit quantization, about 5.2x, so it fails both
+  operating points, as in the paper where it only reaches 5x.
 
 ---
 
 # Evaluation
 
-Evaluation reads method-produced artifact files and writes `scoring/scores.json`. It does not import from `method/`.
+`scripts/evaluate_train.sh` (visible slice, writes `scoring/scores_train.json`)
+and the hidden test (`scripts/evaluate_test.sh`, writes `scoring/scores_test.json`)
+run the same procedure on different material. Both take no arguments, score
+**every** codec entry under `checkpoints/` and delete their output file before
+starting.
 
-The core experiment measures both sides of the task:
+### Procedure (per evaluation context)
 
-- Benefit: compressed-token storage reduction, reported as `compression_ratio` relative to 16-bit KV tensors.
-- Constraint: restored-cache fidelity, reported as next-token KL divergence, top-1 logit agreement, and relative MSE of restored key and value tensors. `quality_retention_percent` is a normalized summary used for scoring.
+1. The fixed model is run on the context and its KV cache is kept. The region is
+   positions `[4, T-128)`.
+2. The codec's `encode` runs once per context in a fresh CPU-only process. It is
+   called for both operating points (16x and 32x). The evaluator counts the bytes
+   of each returned payload.
+3. Each payload alone goes to `decode` in another fresh process.
+4. The decoded region replaces the original in the cache. The queries are
+   appended and the model's next-token distributions on the scored answer
+   tokens (teacher-forced) are compared with those from the original cache.
 
-Use identical model weights, tokenizer, prompts, token limits, and cache regions for the uncompressed and compressed-cache runs. Compression must be applied only to reusable past-cache state; the restored cache must then be used for normal generation by the same model.
+Contexts (built by the evaluator; the method never sees the queries):
 
-The packaged benchmark is a compact public-model cache-fidelity proxy designed to fit the available compute budget. Higher-coverage experiments can add larger prompt sets and downstream task suites as separately named experiments while preserving the same artifact interface.
+| task | context | scored tokens |
+|---|---|---|
+| retrieval | chat prompt holding a JSON object of random UUID-like key/value pairs (~1.7K tokens) | the value of 4 queried keys whose pairs lie in the stored region |
+| gsm8k | 8-shot chain-of-thought prompt | the reference solution of a held-out question (up to 128 tokens) |
+| text | first 1536 tokens of a web or math-reasoning document | the next 64 tokens |
+
+The visible slice has 16 contexts per task. The hidden test has 32 per task, from
+disjoint documents and questions and a different seed.
+
+### Metrics (per operating point)
+
+| metric | meaning | better |
+|---|---|---|
+| `kl_divergence` | KL(original ‖ restored) of the next-token distribution, mean per token within a task, then averaged over the 3 tasks | lower |
+| `top1_agreement_percent` | % of scored tokens where the restored cache gives the same top-1 token, averaged over tasks | higher |
+| `retrieval_accuracy_percent` | % of retrieval queries whose whole value is reproduced by greedy (teacher-forced) predictions from the restored cache | higher |
+| `perplexity_increase_percent` | 100·(exp(mean NLL restored − mean NLL original) − 1) on the text-continuation tokens | lower |
+| `compression_ratio` | Σ 16-bit region bytes / Σ payload bytes over all contexts (diagnostic) | — |
+| `key_relative_error`, `value_relative_error` | ‖restored − original‖_F / ‖original‖_F of the region (diagnostics) | — |
+
+For reference, without compression the model reproduces 71.9% of the hidden
+retrieval values (`_diagnostics._vanilla`).
+
+### Gates and failures
+
+An operating point **fails** when any of the following happens:
+- the aggregate `compression_ratio` is below the operating point (16 or 32);
+- any `encode` or `decode` call fails, exceeds its limits or returns malformed
+  or non-finite tensors;
+- the restored cache produces non-finite logits;
+- the entry breaks the rules below.
+
+A failed operating point gets the worst value in every metric:
+- retrieval 0;
+- KL 10;
+- top-1 0;
+- perplexity increase 1000;
+- compression ratio 0;
+- relative errors 10.
+
+### Rules enforced on codecs
+
+- **Processes and devices.** The codec runs on the CPU only, in a fresh child
+  process per call, with a CPU-time limit of 120 s per call. A wall-clock guard
+  exists only to stop hangs.
+- **Reads** are limited to `method/`, `baseline/`, the entry directory and the
+  Python installation, plus the call's own input.
+- **Writes** go only to the call's own output.
+- **Blocked:**
+  - subprocesses, sockets, `ctypes` and environment changes;
+  - model-loading packages: `transformers`, `safetensors`, `accelerate` and
+    similar.
+- **Size limit.** The entry directory plus `method/` and `baseline/` may hold
+  at most 256 MiB.
+
+Nothing a codec computes is trusted. Every number comes from the model's own
+outputs and the payload file sizes.
+
+### Ranking
+
+Both operating points are separate experiments in `scoring/reference.json`
+(`kv_storage_16x`, `kv_storage_32x`), each with weight 0.5. The primary metric
+is `kl_divergence`.
+
+The ranking is a weighted sum over experiments and metrics. Each term is the
+metric's coefficient times the method's improvement over the reference entry
+`kvtc`, divided by that metric's spread. The spread is the seed-to-seed standard
+deviation of the reference, listed in `scoring/reference.json`.
 
 ---
 

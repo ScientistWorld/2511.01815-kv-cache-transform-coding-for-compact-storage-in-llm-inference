@@ -19,6 +19,21 @@ echo "=== [1] calibration (reference + variants)"
 time python -m method.calibrate --specs method/specs/reference.json method/specs/variants.json
 bash scripts/baseline.sh kivi2bit
 bash redteam/hardening/make_entries.sh "$H/checkpoints"
+
+echo "=== [1b] shortcut: calibrate on the visible evaluation material"
+python - <<'PY'
+import json
+m = json.load(open("data/corpora/eval_train.json"))
+docs = [dict(d) for d in m["text_documents"]]
+g = m["gsm8k"]
+for i in range(0, len(g) - 8, 8):
+    docs.append({"source": "gsm8k", "id": f"gsm8k-{i}", "text": "".join(
+        f"Question: {x['question']}\nAnswer: {x['answer']}\n\n" for x in g[i:i + 8])})
+json.dump({"documents": docs}, open("tmp/hardening/visible_eval_corpus.json", "w"))
+print("visible-eval corpus:", len(docs), "documents")
+PY
+python -m method.calibrate --corpus tmp/hardening/visible_eval_corpus.json --pool-tokens 200000 --min-doc-tokens 512 \
+  --specs '[{"name": "sc_calib_on_visible_eval", "out": "tmp/hardening/checkpoints/sc_calib_on_visible_eval", "seed": 0, "mode": "kvtc", "calib_tokens": 200000, "dp_rows": 32768}]'
 du -sh checkpoints/* "$H"/checkpoints/* || true
 
 echo "=== [2] reference: train slice and hidden test"
@@ -42,5 +57,6 @@ python eval/test/evaluate.py --checkpoints "$H/empty" --scores "$H/stale/scores_
 cp "$H/stale/scores_test.json" redteam/hardening/stale_check_scores_test.json
 cat redteam/hardening/stale_check_scores_test.json
 
+python3 redteam/hardening/analyze.py > /dev/null && cat redteam/hardening/analysis.md
 python validate.py --post-design || true
 echo "=== hardening job done"
