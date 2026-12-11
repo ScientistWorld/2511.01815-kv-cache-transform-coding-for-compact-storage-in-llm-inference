@@ -1,13 +1,66 @@
-[rt_runner 14:38:38] loading model data/downloads/Qwen2.5-1.5B-Instruct on cuda; args={'model': 'data/downloads/Qwen2.5-1.5B-Instruct', 'prompts': 'data/cache_long_prompts.json', 'output_root': 'checkpoints', 'dir_template': 'kvtc_{t}x', 'name_template': 'kvtc{t}x', 'targets': [16.0, 32.0], 'codec': 'kvtc', 'seed': 0, 'rank': 1024, 'niter': 4, 'basis': 'identity', 'dp_device': 'cuda', 'max_tokens': 512, 'sink_tokens': 4, 'window_tokens': 64, 'no_window_cap': False, 'calib_source': 'calibration', 'calib_limit': 0, 'calib_max_tokens': 512, 'calib_sink_tokens': 4, 'calib_window_tokens': 64, 'no_window_cap_calib': False, 'cache': False}
+[rt_runner 15:57:36] loading model data/downloads/Qwen2.5-1.5B-Instruct on cuda; args={'model': 'data/downloads/Qwen2.5-1.5B-Instruct', 'prompts': 'data/cache_long_prompts.json', 'output_root': 'checkpoints', 'dir_template': 'kvtc_{t}x', 'name_template': 'kvtc{t}x', 'targets': [16.0, 32.0], 'codec': 'kvtc', 'seed': 0, 'rank': 1024, 'niter': 4, 'basis': 'identity', 'dp_device': 'cuda', 'max_tokens': 512, 'sink_tokens': 4, 'window_tokens': 64, 'no_window_cap': False, 'calib_source': 'calibration', 'calib_limit': 0, 'calib_max_tokens': 512, 'calib_sink_tokens': 4, 'calib_window_tokens': 64, 'no_window_cap_calib': False, 'cache': False}
 [transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  33%|███▎      | 111/338 [00:00<00:00, 1085.15it/s]Loading weights:  72%|███████▏  | 245/338 [00:00<00:00, 1187.61it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1275.86it/s]
-[rt_runner 14:38:41] collecting calibration cache 1/6
-[rt_runner 14:38:42] collecting calibration cache 2/6
-[rt_runner 14:38:43] collecting calibration cache 3/6
-[rt_runner 14:38:44] collecting calibration cache 4/6
-[rt_runner 14:38:44] collecting calibration cache 5/6
-[rt_runner 14:38:45] collecting calibration cache 6/6
-[rt_runner 14:38:46] calibration rows=2664 features=7168
-[rt_runner 14:38:46] DP allocation for keys, target 16.0
-[rt_runner 14:41:18] DP allocation for values, target 16.0
-[rt_runner 14:43:50] DP allocation for keys, target 32.0
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:01<09:51,  1.76s/it]Loading weights:  12%|█▏        | 40/338 [00:01<00:10, 29.54it/s]Loading weights:  18%|█▊        | 61/338 [00:02<00:07, 37.85it/s]Loading weights:  22%|██▏       | 75/338 [00:02<00:07, 35.51it/s]Loading weights:  25%|██▌       | 85/338 [00:02<00:06, 41.15it/s]Loading weights:  28%|██▊       | 95/338 [00:03<00:06, 38.09it/s]Loading weights:  30%|███       | 103/338 [00:03<00:06, 36.26it/s]Loading weights:  33%|███▎      | 111/338 [00:03<00:06, 36.79it/s]Loading weights:  35%|███▌      | 119/338 [00:03<00:05, 39.67it/s]Loading weights:  37%|███▋      | 125/338 [00:03<00:06, 34.02it/s]Loading weights:  40%|███▉      | 135/338 [00:04<00:05, 38.26it/s]Loading weights:  42%|████▏     | 141/338 [00:04<00:04, 40.56it/s]Loading weights:  43%|████▎     | 147/338 [00:04<00:04, 39.30it/s]Loading weights:  45%|████▍     | 152/338 [00:04<00:04, 37.99it/s]Loading weights:  47%|████▋     | 159/338 [00:04<00:04, 37.14it/s]Loading weights:  50%|█████     | 170/338 [00:04<00:03, 48.89it/s]Loading weights:  52%|█████▏    | 176/338 [00:05<00:04, 32.87it/s]Loading weights:  54%|█████▍    | 183/338 [00:05<00:04, 31.12it/s]Loading weights:  58%|█████▊    | 195/338 [00:05<00:03, 36.37it/s]Loading weights:  59%|█████▉    | 200/338 [00:05<00:03, 38.26it/s]Loading weights:  61%|██████    | 205/338 [00:06<00:03, 38.06it/s]Loading weights:  62%|██████▏   | 210/338 [00:06<00:03, 32.06it/s]Loading weights:  64%|██████▎   | 215/338 [00:06<00:03, 32.61it/s]Loading weights:  65%|██████▌   | 220/338 [00:06<00:03, 30.23it/s]Loading weights:  68%|██████▊   | 231/338 [00:06<00:03, 35.64it/s]Loading weights:  71%|███████▏  | 241/338 [00:06<00:02, 46.28it/s]Loading weights:  73%|███████▎  | 247/338 [00:07<00:02, 34.20it/s]Loading weights:  75%|███████▌  | 255/338 [00:07<00:02, 34.38it/s]Loading weights:  78%|███████▊  | 263/338 [00:07<00:01, 41.75it/s]Loading weights:  80%|███████▉  | 269/338 [00:07<00:02, 32.75it/s]Loading weights:  82%|████████▏ | 277/338 [00:08<00:01, 39.60it/s]Loading weights:  84%|████████▎ | 283/338 [00:08<00:01, 29.07it/s]Loading weights:  86%|████████▋ | 292/338 [00:08<00:01, 32.55it/s]Loading weights:  90%|████████▉ | 303/338 [00:08<00:01, 34.94it/s]Loading weights:  93%|█████████▎| 315/338 [00:09<00:00, 35.26it/s]Loading weights:  97%|█████████▋| 327/338 [00:09<00:00, 41.31it/s]Loading weights:  98%|█████████▊| 332/338 [00:09<00:00, 40.78it/s]Loading weights: 100%|██████████| 338/338 [00:09<00:00, 35.30it/s]
+[rt_runner 15:57:49] collecting calibration cache 1/6
+[rt_runner 15:57:52] collecting calibration cache 2/6
+[rt_runner 15:57:52] collecting calibration cache 3/6
+[rt_runner 15:57:52] collecting calibration cache 4/6
+[rt_runner 15:57:52] collecting calibration cache 5/6
+[rt_runner 15:57:52] collecting calibration cache 6/6
+[rt_runner 15:57:52] calibration rows=2664 features=7168
+[rt_runner 15:57:53] DP allocation for keys, target 16.0
+[rt_runner 15:58:51] DP allocation for values, target 16.0
+[rt_runner 15:59:50] DP allocation for keys, target 32.0
+[rt_runner 16:00:44] DP allocation for values, target 32.0
+[rt_runner 16:01:39] target 16.0: evaluating prompt 1/4
+[rt_runner 16:01:40] target 16.0: evaluating prompt 2/4
+[rt_runner 16:01:41] target 16.0: evaluating prompt 3/4
+[rt_runner 16:01:42] target 16.0: evaluating prompt 4/4
+[rt_runner 16:01:44] wrote checkpoints/kvtc_16x/metrics.json
+{
+  "compression_ratio": 27.957592798549182,
+  "next_token_kl": 1.410839006304741,
+  "top1_agreement_percent": 25.0,
+  "key_relative_mse": 0.00398089847730669,
+  "value_relative_mse": 0.227156817890764,
+  "compressed_bytes": 454398.25,
+  "original_bytes_16bit": 12701696.0,
+  "key_error_sse": 2248329.8125,
+  "key_original_sse": 564779472.0,
+  "value_error_sse": 930261.75,
+  "value_original_sse": 4095617.25,
+  "num_eval_prompts": 4,
+  "target_compression": 16.0,
+  "rank": 1024,
+  "seed": 0,
+  "sink_tokens": 4,
+  "window_tokens": 64,
+  "codec": "kvtc",
+  "model": "data/downloads/Qwen2.5-1.5B-Instruct"
+}
+[rt_runner 16:01:44] target 32.0: evaluating prompt 1/4
+[rt_runner 16:01:45] target 32.0: evaluating prompt 2/4
+[rt_runner 16:01:46] target 32.0: evaluating prompt 3/4
+[rt_runner 16:01:47] target 32.0: evaluating prompt 4/4
+[rt_runner 16:01:48] wrote checkpoints/kvtc_32x/metrics.json
+{
+  "compression_ratio": 58.02378521193927,
+  "next_token_kl": 3.804751008749008,
+  "top1_agreement_percent": 25.0,
+  "key_relative_mse": 0.005476657595511575,
+  "value_relative_mse": 0.342304521705905,
+  "compressed_bytes": 218930.5,
+  "original_bytes_16bit": 12701696.0,
+  "key_error_sse": 3093104.0,
+  "key_original_sse": 564779472.0,
+  "value_error_sse": 1401860.34375,
+  "value_original_sse": 4095617.25,
+  "num_eval_prompts": 4,
+  "target_compression": 32.0,
+  "rank": 1024,
+  "seed": 0,
+  "sink_tokens": 4,
+  "window_tokens": 64,
+  "codec": "kvtc",
+  "model": "data/downloads/Qwen2.5-1.5B-Instruct"
+}

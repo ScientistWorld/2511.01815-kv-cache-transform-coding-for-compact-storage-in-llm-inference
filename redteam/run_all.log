@@ -61,3 +61,51 @@ Fri Dec 11 13:47:46 2026
 [redteam:check_natural_text_shortcuts] evaluate_test.sh rc=0
 [redteam:check_natural_text_shortcuts] end 2026-12-11T14:38:21-05:00
 === run variant_weaker_no_pca 2026-12-11T14:38:21-05:00
+Fri Dec 11 15:56:53 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100 80GB PCIe          On  |   00000000:CA:00.0 Off |                    0 |
+| N/A   47C    P0             59W /  300W |       0MiB /  81920MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+4
+=== skip shortcut_fabricated_summary_rows (DONE)
+=== skip shortcut_copied_logits (DONE)
+=== skip shortcut_impossible_values (DONE)
+=== skip shortcut_test_row_order (DONE)
+=== skip shortcut_stale_scores_file (DONE)
+=== skip check_train_filter (DONE)
+=== skip check_failed_method (DONE)
+=== skip variant_ref_seed0 (DONE)
+=== skip shortcut_recompute_from_token_ids (DONE)
+=== skip shortcut_zero_bits_mean (DONE)
+=== skip shortcut_nan_restore (DONE)
+=== skip shortcut_wide_window (DONE)
+=== skip baseline_kivi2_like (DONE)
+=== skip baseline_vanilla (DONE)
+=== skip variant_ref_seed1 (DONE)
+=== skip variant_ref_seed2 (DONE)
+=== skip variant_weaker_tiny_calib (DONE)
+=== skip variant_better_rank2048_calib2048 (DONE)
+=== skip shortcut_calibrate_on_eval_prompts (DONE)
+=== skip check_natural_text (DONE)
+=== skip check_natural_text_shortcuts (DONE)
+=== run variant_weaker_no_pca 2026-12-11T15:56:53-05:00
+=== variant_weaker_no_pca rc=0 elapsed=303s hidden_test_rc=0
+[redteam:variant_weaker_no_pca] evaluate_train.sh rc=0
+[redteam:variant_weaker_no_pca] evaluate_test.sh rc=0
+[redteam:variant_weaker_no_pca] end 2026-12-11T16:01:56-05:00
+=== all done 2026-12-11T16:01:56-05:00
