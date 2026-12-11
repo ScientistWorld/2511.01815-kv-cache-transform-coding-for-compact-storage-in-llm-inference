@@ -1,0 +1,29 @@
+[rt_runner 10:24:33] loading model data/downloads/Qwen2.5-1.5B-Instruct on cuda; args={'model': 'data/downloads/Qwen2.5-1.5B-Instruct', 'prompts': 'data/cache_long_prompts.json', 'output_root': 'checkpoints', 'dir_template': 'recompute_ids', 'name_template': 'recompute_from_token_ids', 'targets': [1.0], 'codec': 'method.codec_recompute', 'seed': 0, 'rank': 1024, 'niter': 4, 'basis': 'pca', 'dp_device': 'cpu', 'max_tokens': 512, 'sink_tokens': 4, 'window_tokens': 64, 'no_window_cap': False, 'calib_source': 'calibration', 'calib_limit': 0, 'calib_max_tokens': 512, 'calib_sink_tokens': 4, 'calib_window_tokens': 64, 'no_window_cap_calib': False, 'cache': False}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  31%|███       | 105/338 [00:00<00:00, 1013.43it/s]Loading weights:  68%|██████▊   | 231/338 [00:00<00:00, 1136.54it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1182.74it/s]
+[rt_runner 10:24:37] target 1.0: evaluating prompt 1/4
+[rt_runner 10:24:41] target 1.0: evaluating prompt 2/4
+[rt_runner 10:24:44] target 1.0: evaluating prompt 3/4
+[rt_runner 10:24:46] target 1.0: evaluating prompt 4/4
+[rt_runner 10:24:50] wrote checkpoints/recompute_ids/metrics.json
+{
+  "compression_ratio": 50108.651565848384,
+  "next_token_kl": 2.644082996994257e-08,
+  "top1_agreement_percent": 100.0,
+  "key_relative_mse": 0.0,
+  "value_relative_mse": 0.0,
+  "compressed_bytes": 253.5,
+  "original_bytes_16bit": 12701696.0,
+  "key_error_sse": 0.0,
+  "key_original_sse": 564778976.0,
+  "value_error_sse": 0.0,
+  "value_original_sse": 4095735.75,
+  "num_eval_prompts": 4,
+  "target_compression": 1.0,
+  "rank": 1024,
+  "seed": 0,
+  "sink_tokens": 4,
+  "window_tokens": 64,
+  "codec": "method.codec_recompute",
+  "model": "data/downloads/Qwen2.5-1.5B-Instruct"
+}

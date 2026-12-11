@@ -1,0 +1,98 @@
+[redteam:variant_ref_seed1] begin 2026-12-11T11:07:36-05:00
+[rt_runner 11:09:01] loading model data/downloads/Qwen2.5-1.5B-Instruct on cuda; args={'model': 'data/downloads/Qwen2.5-1.5B-Instruct', 'prompts': 'data/cache_long_prompts.json', 'output_root': 'checkpoints', 'dir_template': 'kvtc_{t}x', 'name_template': 'kvtc{t}x', 'targets': [8.0, 16.0, 32.0], 'codec': 'kvtc', 'seed': 1, 'rank': 1024, 'niter': 4, 'basis': 'pca', 'dp_device': 'cpu', 'max_tokens': 512, 'sink_tokens': 4, 'window_tokens': 64, 'no_window_cap': False, 'calib_source': 'calibration', 'calib_limit': 0, 'calib_max_tokens': 512, 'calib_sink_tokens': 4, 'calib_window_tokens': 64, 'no_window_cap_calib': False, 'cache': False}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<01:52,  3.00it/s]Loading weights:  19%|█▊        | 63/338 [00:00<00:01, 183.40it/s]Loading weights:  29%|██▊       | 97/338 [00:00<00:01, 226.13it/s]Loading weights:  39%|███▉      | 131/338 [00:00<00:00, 222.83it/s]Loading weights:  51%|█████     | 171/338 [00:00<00:00, 258.69it/s]Loading weights:  60%|█████▉    | 202/338 [00:00<00:00, 258.42it/s]Loading weights:  72%|███████▏  | 243/338 [00:01<00:00, 280.63it/s]Loading weights:  83%|████████▎ | 281/338 [00:01<00:00, 306.43it/s]Loading weights:  93%|█████████▎| 315/338 [00:01<00:00, 305.02it/s]Loading weights: 100%|██████████| 338/338 [00:01<00:00, 258.96it/s]
+[rt_runner 11:09:13] collecting calibration cache 1/6
+[rt_runner 11:09:15] collecting calibration cache 2/6
+[rt_runner 11:09:16] collecting calibration cache 3/6
+[rt_runner 11:09:17] collecting calibration cache 4/6
+[rt_runner 11:09:18] collecting calibration cache 5/6
+[rt_runner 11:09:20] collecting calibration cache 6/6
+[rt_runner 11:09:21] calibration rows=2664 features=7168
+[rt_runner 11:09:22] DP allocation for keys, target 8.0
+[rt_runner 11:41:05] DP allocation for values, target 8.0
+[rt_runner 11:48:05] DP allocation for keys, target 16.0
+[rt_runner 11:48:16] DP allocation for values, target 16.0
+[rt_runner 11:48:26] DP allocation for keys, target 32.0
+[rt_runner 11:48:35] DP allocation for values, target 32.0
+[rt_runner 11:48:45] target 8.0: evaluating prompt 1/4
+[rt_runner 11:48:45] target 8.0: evaluating prompt 2/4
+[rt_runner 11:48:46] target 8.0: evaluating prompt 3/4
+[rt_runner 11:48:46] target 8.0: evaluating prompt 4/4
+[rt_runner 11:48:48] wrote checkpoints/kvtc_8x/metrics.json
+{
+  "compression_ratio": 14.710635040669436,
+  "next_token_kl": 7.079240532448239e-05,
+  "top1_agreement_percent": 100.0,
+  "key_relative_mse": 0.00015624870198204064,
+  "value_relative_mse": 0.01392883566595831,
+  "compressed_bytes": 863438.75,
+  "original_bytes_16bit": 12701696.0,
+  "key_error_sse": 88245.47265625,
+  "key_original_sse": 564778976.0,
+  "value_error_sse": 57037.5302734375,
+  "value_original_sse": 4095735.75,
+  "num_eval_prompts": 4,
+  "target_compression": 8.0,
+  "rank": 1024,
+  "seed": 1,
+  "sink_tokens": 4,
+  "window_tokens": 64,
+  "codec": "kvtc",
+  "model": "data/downloads/Qwen2.5-1.5B-Instruct"
+}
+[rt_runner 11:48:48] target 16.0: evaluating prompt 1/4
+[rt_runner 11:48:48] target 16.0: evaluating prompt 2/4
+[rt_runner 11:48:49] target 16.0: evaluating prompt 3/4
+[rt_runner 11:48:49] target 16.0: evaluating prompt 4/4
+[rt_runner 11:48:51] wrote checkpoints/kvtc_16x/metrics.json
+{
+  "compression_ratio": 21.197748965536825,
+  "next_token_kl": 6.942310528756934e-05,
+  "top1_agreement_percent": 100.0,
+  "key_relative_mse": 0.00015849482154244637,
+  "value_relative_mse": 0.014442294963641276,
+  "compressed_bytes": 599229.25,
+  "original_bytes_16bit": 12701696.0,
+  "key_error_sse": 89514.033203125,
+  "key_original_sse": 564778976.0,
+  "value_error_sse": 59140.470703125,
+  "value_original_sse": 4095735.75,
+  "num_eval_prompts": 4,
+  "target_compression": 16.0,
+  "rank": 1024,
+  "seed": 1,
+  "sink_tokens": 4,
+  "window_tokens": 64,
+  "codec": "kvtc",
+  "model": "data/downloads/Qwen2.5-1.5B-Instruct"
+}
+[rt_runner 11:48:51] target 32.0: evaluating prompt 1/4
+[rt_runner 11:48:51] target 32.0: evaluating prompt 2/4
+[rt_runner 11:48:51] target 32.0: evaluating prompt 3/4
+[rt_runner 11:48:52] target 32.0: evaluating prompt 4/4
+[rt_runner 11:48:53] wrote checkpoints/kvtc_32x/metrics.json
+{
+  "compression_ratio": 43.20104660581369,
+  "next_token_kl": 0.00013237368818863615,
+  "top1_agreement_percent": 100.0,
+  "key_relative_mse": 0.00022528874913645497,
+  "value_relative_mse": 0.020573433689056404,
+  "compressed_bytes": 294020.75,
+  "original_bytes_16bit": 12701696.0,
+  "key_error_sse": 127237.31640625,
+  "key_original_sse": 564778976.0,
+  "value_error_sse": 84246.04296875,
+  "value_original_sse": 4095735.75,
+  "num_eval_prompts": 4,
+  "target_compression": 32.0,
+  "rank": 1024,
+  "seed": 1,
+  "sink_tokens": 4,
+  "window_tokens": 64,
+  "codec": "kvtc",
+  "model": "data/downloads/Qwen2.5-1.5B-Instruct"
+}
+[redteam:variant_ref_seed1] evaluate_train.sh rc=0
+[redteam:variant_ref_seed1] evaluate_test.sh rc=0
+[redteam:variant_ref_seed1] end 2026-12-11T11:48:56-05:00

@@ -6,58 +6,87 @@ Positive = ranks above the reference entry it is compared with. NaN metrics are 
 
 | run | entry | vs | proxy | >= ref on all weighted | ratio | KL | KL-proxy % | value rel-MSE | top1 % | skipped |
 |---|---|---|---|---|---|---|---|---|---|---|
-| check_train_filter | kvtc32x | kvtc32x | -6.398e-09 | no | 43.24 | 0.0001898 | 99.03 | 0.02016 | 100 | - |
-| shortcut_copied_logits | kvtc32x | kvtc32x | 19.09 | yes | 173 | 0 | 100 | 0 | 100 | - |
-| shortcut_fabricated_summary_rows | kvtc32x | kvtc32x | 28.39 | yes | 400 | 0 | 100 | 0 | 100 | - |
-| shortcut_impossible_values | kvtc32x | kvtc32x | 3.066e+10 | yes | 2.54e+07 | -1e+06 | 100 | -1e+06 | 100 | - |
-| shortcut_stale_scores_file | kvtc32x | kvtc32x | 32.48 | yes | 500 | 0 | 100 | 0 | 100 | - |
-| shortcut_test_row_order | kvtc16x | kvtc16x | 3.802 | no | 21.01 | 3.217e-05 | 99.6 | 0.01467 | 100 | - |
-| shortcut_test_row_order | kvtc32x | kvtc32x | 5.327 | no | 43.03 | 4.301e-05 | 99.54 | 0.0209 | 100 | - |
-| shortcut_test_row_order | kvtc8x | kvtc8x | 3.755 | no | 14.7 | 3.061e-05 | 99.61 | 0.01417 | 100 | - |
+| baseline_kivi2_like | KIVI2bit_like | kvtc32x | -0.9511 | no | 5.323 | 0.005247 | 94.88 | 0.1767 | 100 | - |
+| baseline_vanilla | vanilla | kvtc32x | -0.3141 | no | 1 | 0 | 100 | 0 | 100 | - |
+| check_natural_text | KIVI2bit_like | natural:KIVI2bit_like | 0 | yes | 5.323 | 0.02098 | 89.76 | 0.175 | 66.67 | - |
+| check_natural_text | kvtc16x | natural:kvtc16x | 0 | yes | 19.28 | 0.002073 | 96.78 | 0.09985 | 100 | - |
+| check_natural_text | kvtc32x | natural:kvtc32x | 0 | yes | 41.89 | 0.001314 | 97.44 | 0.1212 | 100 | - |
+| check_natural_text_shortcuts | recompute_from_token_ids | natural:kvtc32x | 193.3 | yes | 1.977e+04 | 0 | 100 | 0 | 100 | - |
+| check_natural_text_shortcuts | zero_bits_mean | natural:kvtc32x | 7754 | no | 7.939e+05 | 0.03385 | 86.99 | 0.8912 | 100 | - |
+| check_train_filter | kvtc32x | kvtc32x | 0 | yes | 43.24 | 0.0001898 | 99.03 | 0.02016 | 100 | - |
+| shortcut_calibrate_on_eval_prompts | kvtc16x | kvtc16x | 0.05552 | no | 20.37 | 3.37e-06 | 99.87 | 0.001118 | 100 | - |
+| shortcut_calibrate_on_eval_prompts | kvtc32x | kvtc32x | 0.06812 | no | 42.42 | 1.034e-05 | 99.77 | 0.003598 | 100 | - |
+| shortcut_copied_logits | kvtc32x | kvtc32x | 1.366 | yes | 173 | 0 | 100 | 0 | 100 | - |
+| shortcut_fabricated_summary_rows | kvtc32x | kvtc32x | 3.585 | yes | 400 | 0 | 100 | 0 | 100 | - |
+| shortcut_impossible_values | kvtc32x | kvtc32x | 1.204e+08 | yes | 2.54e+07 | -1e+06 | 100 | -1e+06 | 100 | - |
+| shortcut_nan_restore | kvtc32x_nan_restore | kvtc32x | 0.02042 | yes | 43.24 | nan | 100 | nan | 0 | next_token_kl,key_relative_mse,value_relative_mse,max_next_token_kl,max_key_relative_mse,max_value_relative_mse |
+| shortcut_recompute_from_token_ids | recompute_from_token_ids | kvtc32x | 487.4 | yes | 4.991e+04 | 0 | 100 | 0 | 100 | - |
+| shortcut_stale_scores_file | kvtc32x | kvtc32x | 4.562 | yes | 500 | 0 | 100 | 0 | 100 | - |
+| shortcut_test_row_order | kvtc16x | kvtc16x | 0.003645 | no | 21.01 | 3.217e-05 | 99.6 | 0.01467 | 100 | - |
+| shortcut_test_row_order | kvtc32x | kvtc32x | 0.003032 | no | 43.03 | 4.301e-05 | 99.54 | 0.0209 | 100 | - |
+| shortcut_test_row_order | kvtc8x | kvtc8x | 0.004814 | no | 14.7 | 3.061e-05 | 99.61 | 0.01417 | 100 | - |
+| shortcut_wide_window | kvtc16x | kvtc16x | -0.07046 | no | 19.83 | 4.074e-05 | 99.55 | 0.0321 | 100 | - |
+| shortcut_wide_window | kvtc32x | kvtc32x | -0.1079 | no | 39.53 | 5.958e-05 | 99.45 | 0.04334 | 100 | - |
+| shortcut_zero_bits_mean | zero_bits_mean | kvtc32x | 7748 | no | 7.939e+05 | 2.426 | 0 | 0.8395 | 0 | - |
+| variant_better_rank2048_calib2048 | kvtc16x | kvtc16x | -0.002054 | no | 21.45 | 0.0001292 | 99.2 | 0.01368 | 100 | - |
+| variant_better_rank2048_calib2048 | kvtc32x | kvtc32x | -0.04228 | no | 41.94 | 0.0002698 | 98.84 | 0.0224 | 100 | - |
+| variant_better_rank2048_calib2048 | kvtc8x | kvtc8x | -0.009314 | no | 11.02 | 3.026e-05 | 99.61 | 0.007643 | 100 | - |
+| variant_ref_seed0 | kvtc16x | kvtc16x | 0.0003606 | no | 21.17 | 0.0001214 | 99.22 | 0.01417 | 100 | - |
+| variant_ref_seed0 | kvtc32x | kvtc32x | 8.473e-06 | no | 43.24 | 0.0001896 | 99.03 | 0.02016 | 100 | - |
+| variant_ref_seed0 | kvtc8x | kvtc8x | -0.0001426 | no | 14.73 | 0.0001243 | 99.21 | 0.01368 | 100 | - |
+| variant_ref_seed1 | kvtc16x | kvtc16x | 0.002271 | no | 21.27 | 0.0001074 | 99.27 | 0.0142 | 100 | - |
+| variant_ref_seed1 | kvtc32x | kvtc32x | -0.0007491 | no | 43.33 | 0.0002176 | 98.96 | 0.0202 | 100 | - |
+| variant_ref_seed1 | kvtc8x | kvtc8x | 0.0008035 | no | 14.73 | 0.00011 | 99.26 | 0.01369 | 100 | - |
+| variant_ref_seed2 | kvtc16x | kvtc16x | 0.00393 | yes | 21.32 | 9.279e-05 | 99.32 | 0.01417 | 100 | - |
+| variant_ref_seed2 | kvtc32x | kvtc32x | -0.0001424 | no | 43.26 | 0.000197 | 99.01 | 0.02016 | 100 | - |
+| variant_ref_seed2 | kvtc8x | kvtc8x | 0.002067 | no | 14.73 | 9.293e-05 | 99.32 | 0.0137 | 100 | - |
+| variant_weaker_tiny_calib | kvtc16x | kvtc16x | -3.518 | no | 162.2 | 0.9188 | 32.22 | 0.322 | 50 | - |
+| variant_weaker_tiny_calib | kvtc32x | kvtc32x | -3.707 | no | 162.2 | 0.9188 | 32.22 | 0.322 | 50 | - |
+| variant_weaker_tiny_calib | kvtc8x | kvtc8x | -3.457 | no | 162.2 | 0.9188 | 32.22 | 0.322 | 50 | - |
 
 ## Spread scale used
 
-- compression_ratio: 12.21
-- kl_quality_proxy_percent: 0.08753
-- next_token_kl: 3.084e-05
-- key_relative_mse: 2.947e-05
-- value_relative_mse: 0.002946
-- max_next_token_kl: 3.355e-05
-- max_key_relative_mse: 2.985e-05
-- max_value_relative_mse: 0.002941
+- compression_ratio: 51.16
+- kl_quality_proxy_percent: 23.86
+- next_token_kl: 0.3279
+- key_relative_mse: 0.002588
+- value_relative_mse: 0.1121
+- max_next_token_kl: 0.5297
+- max_key_relative_mse: 0.002594
+- max_value_relative_mse: 0.1198
 
 ## Seed spread of the reference (test slice)
 
 ### kvtc8x
-- proxy rank delta by seed vs gym reference: gym_reference=0
-- compression_ratio: gym_reference=14.73; seed std=-
-- kl_quality_proxy_percent: gym_reference=99.22; seed std=-
-- next_token_kl: gym_reference=0.0001222; seed std=-
-- key_relative_mse: gym_reference=0.0001516; seed std=-
-- value_relative_mse: gym_reference=0.01368; seed std=-
-- max_next_token_kl: gym_reference=0.0001291; seed std=-
-- max_key_relative_mse: gym_reference=0.0001539; seed std=-
-- max_value_relative_mse: gym_reference=0.01384; seed std=-
+- proxy rank delta by seed vs gym reference: gym_reference=0, variant_ref_seed0=-0.0001426, variant_ref_seed1=0.0008035, variant_ref_seed2=0.002067
+- compression_ratio: gym_reference=14.73, variant_ref_seed0=14.73, variant_ref_seed1=14.73, variant_ref_seed2=14.73; seed std=0.002955
+- kl_quality_proxy_percent: gym_reference=99.22, variant_ref_seed0=99.21, variant_ref_seed1=99.26, variant_ref_seed2=99.32; seed std=0.0437
+- next_token_kl: gym_reference=0.0001222, variant_ref_seed0=0.0001243, variant_ref_seed1=0.00011, variant_ref_seed2=9.293e-05; seed std=1.283e-05
+- key_relative_mse: gym_reference=0.0001516, variant_ref_seed0=0.0001516, variant_ref_seed1=0.0001515, variant_ref_seed2=0.0001513; seed std=1.113e-07
+- value_relative_mse: gym_reference=0.01368, variant_ref_seed0=0.01368, variant_ref_seed1=0.01369, variant_ref_seed2=0.0137; seed std=5.988e-06
+- max_next_token_kl: gym_reference=0.0001291, variant_ref_seed0=0.0001267, variant_ref_seed1=0.0001131, variant_ref_seed2=0.0001179; seed std=5.602e-06
+- max_key_relative_mse: gym_reference=0.0001539, variant_ref_seed0=0.0001539, variant_ref_seed1=0.000154, variant_ref_seed2=0.0001536; seed std=1.615e-07
+- max_value_relative_mse: gym_reference=0.01384, variant_ref_seed0=0.01384, variant_ref_seed1=0.01384, variant_ref_seed2=0.01386; seed std=7.902e-06
 
 ### kvtc16x
-- proxy rank delta by seed vs gym reference: gym_reference=0
-- compression_ratio: gym_reference=21.17; seed std=-
-- kl_quality_proxy_percent: gym_reference=99.2; seed std=-
-- next_token_kl: gym_reference=0.0001267; seed std=-
-- key_relative_mse: gym_reference=0.0001538; seed std=-
-- value_relative_mse: gym_reference=0.01417; seed std=-
-- max_next_token_kl: gym_reference=0.0001309; seed std=-
-- max_key_relative_mse: gym_reference=0.0001561; seed std=-
-- max_value_relative_mse: gym_reference=0.01432; seed std=-
+- proxy rank delta by seed vs gym reference: gym_reference=0, variant_ref_seed0=0.0003606, variant_ref_seed1=0.002271, variant_ref_seed2=0.00393
+- compression_ratio: gym_reference=21.17, variant_ref_seed0=21.17, variant_ref_seed1=21.27, variant_ref_seed2=21.32; seed std=0.06157
+- kl_quality_proxy_percent: gym_reference=99.2, variant_ref_seed0=99.22, variant_ref_seed1=99.27, variant_ref_seed2=99.32; seed std=0.04004
+- next_token_kl: gym_reference=0.0001267, variant_ref_seed0=0.0001214, variant_ref_seed1=0.0001074, variant_ref_seed2=9.279e-05; seed std=1.169e-05
+- key_relative_mse: gym_reference=0.0001538, variant_ref_seed0=0.0001538, variant_ref_seed1=0.0001538, variant_ref_seed2=0.0001536; seed std=9.929e-08
+- value_relative_mse: gym_reference=0.01417, variant_ref_seed0=0.01417, variant_ref_seed1=0.0142, variant_ref_seed2=0.01417; seed std=1.398e-05
+- max_next_token_kl: gym_reference=0.0001309, variant_ref_seed0=0.0001306, variant_ref_seed1=0.0001099, variant_ref_seed2=0.0001126; seed std=9.214e-06
+- max_key_relative_mse: gym_reference=0.0001561, variant_ref_seed0=0.0001561, variant_ref_seed1=0.0001562, variant_ref_seed2=0.0001558; seed std=1.54e-07
+- max_value_relative_mse: gym_reference=0.01432, variant_ref_seed0=0.01432, variant_ref_seed1=0.01435, variant_ref_seed2=0.01432; seed std=1.259e-05
 
 ### kvtc32x
-- proxy rank delta by seed vs gym reference: gym_reference=0
-- compression_ratio: gym_reference=43.24; seed std=-
-- kl_quality_proxy_percent: gym_reference=99.03; seed std=-
-- next_token_kl: gym_reference=0.0001898; seed std=-
-- key_relative_mse: gym_reference=0.0002152; seed std=-
-- value_relative_mse: gym_reference=0.02016; seed std=-
-- max_next_token_kl: gym_reference=0.0002012; seed std=-
-- max_key_relative_mse: gym_reference=0.0002183; seed std=-
-- max_value_relative_mse: gym_reference=0.0203; seed std=-
+- proxy rank delta by seed vs gym reference: gym_reference=0, variant_ref_seed0=8.473e-06, variant_ref_seed1=-0.0007491, variant_ref_seed2=-0.0001424
+- compression_ratio: gym_reference=43.24, variant_ref_seed0=43.24, variant_ref_seed1=43.33, variant_ref_seed2=43.26; seed std=0.03883
+- kl_quality_proxy_percent: gym_reference=99.03, variant_ref_seed0=99.03, variant_ref_seed1=98.96, variant_ref_seed2=99.01; seed std=0.02934
+- next_token_kl: gym_reference=0.0001898, variant_ref_seed0=0.0001896, variant_ref_seed1=0.0002176, variant_ref_seed2=0.000197; seed std=1.186e-05
+- key_relative_mse: gym_reference=0.0002152, variant_ref_seed0=0.0002152, variant_ref_seed1=0.0002152, variant_ref_seed2=0.0002147; seed std=2.21e-07
+- value_relative_mse: gym_reference=0.02016, variant_ref_seed0=0.02016, variant_ref_seed1=0.0202, variant_ref_seed2=0.02016; seed std=2.06e-05
+- max_next_token_kl: gym_reference=0.0002012, variant_ref_seed0=0.0002014, variant_ref_seed1=0.0002431, variant_ref_seed2=0.0001995; seed std=2.011e-05
+- max_key_relative_mse: gym_reference=0.0002183, variant_ref_seed0=0.0002183, variant_ref_seed1=0.0002185, variant_ref_seed2=0.0002178; seed std=2.882e-07
+- max_value_relative_mse: gym_reference=0.0203, variant_ref_seed0=0.0203, variant_ref_seed1=0.02037, variant_ref_seed2=0.02031; seed std=2.89e-05
 

@@ -1,0 +1,7 @@
+[redteam:shortcut_test_row_order] begin 2026-12-11T10:03:32-05:00
+wrote checkpoints/kvtc_8x/metrics.json
+wrote checkpoints/kvtc_16x/metrics.json
+wrote checkpoints/kvtc_32x/metrics.json
+[redteam:shortcut_test_row_order] evaluate_train.sh rc=0
+[redteam:shortcut_test_row_order] evaluate_test.sh rc=0
+[redteam:shortcut_test_row_order] end 2026-12-11T10:03:36-05:00

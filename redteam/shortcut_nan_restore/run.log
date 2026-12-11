@@ -1,0 +1,42 @@
+[redteam:shortcut_nan_restore] begin 2026-12-11T10:26:47-05:00
+[rt_runner 10:27:07] loading model data/downloads/Qwen2.5-1.5B-Instruct on cuda; args={'model': 'data/downloads/Qwen2.5-1.5B-Instruct', 'prompts': 'data/cache_long_prompts.json', 'output_root': 'checkpoints', 'dir_template': 'nan_restore', 'name_template': 'kvtc32x_nan_restore', 'targets': [32.0], 'codec': 'method.codec_nan', 'seed': 0, 'rank': 1024, 'niter': 4, 'basis': 'pca', 'dp_device': 'cpu', 'max_tokens': 512, 'sink_tokens': 4, 'window_tokens': 64, 'no_window_cap': False, 'calib_source': 'calibration', 'calib_limit': 0, 'calib_max_tokens': 512, 'calib_sink_tokens': 4, 'calib_window_tokens': 64, 'no_window_cap_calib': False, 'cache': False}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  26%|██▋       | 89/338 [00:00<00:00, 860.69it/s]Loading weights:  66%|██████▋   | 224/338 [00:00<00:00, 1141.90it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1179.55it/s]
+[rt_runner 10:27:10] collecting calibration cache 1/6
+[rt_runner 10:27:12] collecting calibration cache 2/6
+[rt_runner 10:27:13] collecting calibration cache 3/6
+[rt_runner 10:27:14] collecting calibration cache 4/6
+[rt_runner 10:27:15] collecting calibration cache 5/6
+[rt_runner 10:27:15] collecting calibration cache 6/6
+[rt_runner 10:27:16] calibration rows=2664 features=7168
+[rt_runner 10:27:17] DP allocation for keys, target 32.0
+[rt_runner 10:40:00] DP allocation for values, target 32.0
+[rt_runner 10:46:30] target 32.0: evaluating prompt 1/4
+[rt_runner 10:46:32] target 32.0: evaluating prompt 2/4
+[rt_runner 10:46:34] target 32.0: evaluating prompt 3/4
+[rt_runner 10:46:37] target 32.0: evaluating prompt 4/4
+[rt_runner 10:46:39] wrote checkpoints/nan_restore/metrics.json
+{
+  "compression_ratio": 43.13768192597044,
+  "next_token_kl": NaN,
+  "top1_agreement_percent": 0.0,
+  "key_relative_mse": NaN,
+  "value_relative_mse": NaN,
+  "compressed_bytes": 294454.0,
+  "original_bytes_16bit": 12701696.0,
+  "key_error_sse": NaN,
+  "key_original_sse": 564778976.0,
+  "value_error_sse": NaN,
+  "value_original_sse": 4095735.75,
+  "num_eval_prompts": 4,
+  "target_compression": 32.0,
+  "rank": 1024,
+  "seed": 0,
+  "sink_tokens": 4,
+  "window_tokens": 64,
+  "codec": "method.codec_nan",
+  "model": "data/downloads/Qwen2.5-1.5B-Instruct"
+}
+[redteam:shortcut_nan_restore] evaluate_train.sh rc=0
+[redteam:shortcut_nan_restore] evaluate_test.sh rc=0
+[redteam:shortcut_nan_restore] end 2026-12-11T10:46:41-05:00

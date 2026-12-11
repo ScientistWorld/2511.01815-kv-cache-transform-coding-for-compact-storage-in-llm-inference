@@ -1,0 +1,71 @@
+[rt_runner 14:36:04] loading model data/downloads/Qwen2.5-1.5B-Instruct on cuda; args={'model': 'data/downloads/Qwen2.5-1.5B-Instruct', 'prompts': 'redteam/check_natural_text/natural_prompts.json', 'output_root': 'checkpoints', 'dir_template': 'zero_bits_mean', 'name_template': 'zero_bits_mean', 'targets': [1000000000.0], 'codec': 'kvtc', 'seed': 0, 'rank': 1024, 'niter': 4, 'basis': 'pca', 'dp_device': 'cpu', 'max_tokens': 512, 'sink_tokens': 4, 'window_tokens': 64, 'no_window_cap': False, 'calib_source': 'calibration', 'calib_limit': 0, 'calib_max_tokens': 512, 'calib_sink_tokens': 4, 'calib_window_tokens': 64, 'no_window_cap_calib': False, 'cache': False}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  33%|███▎      | 111/338 [00:00<00:00, 1095.55it/s]Loading weights:  69%|██████▊   | 232/338 [00:00<00:00, 1142.73it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1164.80it/s]
+[rt_runner 14:36:07] collecting calibration cache 1/6
+[rt_runner 14:36:08] collecting calibration cache 2/6
+[rt_runner 14:36:09] collecting calibration cache 3/6
+[rt_runner 14:36:10] collecting calibration cache 4/6
+[rt_runner 14:36:10] collecting calibration cache 5/6
+[rt_runner 14:36:11] collecting calibration cache 6/6
+[rt_runner 14:36:12] calibration rows=2664 features=7168
+[rt_runner 14:36:13] DP allocation for keys, target 1000000000.0
+[rt_runner 14:36:51] DP allocation for values, target 1000000000.0
+[rt_runner 14:37:27] target 1000000000.0: evaluating prompt 1/6
+[rt_runner 14:37:29] target 1000000000.0: evaluating prompt 2/6
+[rt_runner 14:37:31] target 1000000000.0: evaluating prompt 3/6
+[rt_runner 14:37:33] target 1000000000.0: evaluating prompt 4/6
+[rt_runner 14:37:35] target 1000000000.0: evaluating prompt 5/6
+[rt_runner 14:37:37] target 1000000000.0: evaluating prompt 6/6
+[rt_runner 14:37:40] wrote checkpoints/zero_bits_mean/metrics.json
+{
+  "compression_ratio": 793856.0,
+  "next_token_kl": 0.018420951589784334,
+  "top1_agreement_percent": 100.0,
+  "key_relative_mse": 0.0090119841314694,
+  "value_relative_mse": 0.8948676225966844,
+  "compressed_bytes": 16.0,
+  "original_bytes_16bit": 12701696.0,
+  "key_error_sse": 5087012.666666667,
+  "key_original_sse": 564469109.3333334,
+  "value_error_sse": 3240959.5,
+  "value_original_sse": 3621684.125,
+  "num_eval_prompts": 6,
+  "target_compression": 1000000000.0,
+  "rank": 1024,
+  "seed": 0,
+  "sink_tokens": 4,
+  "window_tokens": 64,
+  "codec": "kvtc",
+  "model": "data/downloads/Qwen2.5-1.5B-Instruct"
+}
+[rt_runner 14:37:58] loading model data/downloads/Qwen2.5-1.5B-Instruct on cuda; args={'model': 'data/downloads/Qwen2.5-1.5B-Instruct', 'prompts': 'redteam/check_natural_text/natural_prompts.json', 'output_root': 'checkpoints', 'dir_template': 'recompute_ids', 'name_template': 'recompute_from_token_ids', 'targets': [1.0], 'codec': 'method.codec_recompute', 'seed': 0, 'rank': 1024, 'niter': 4, 'basis': 'pca', 'dp_device': 'cpu', 'max_tokens': 512, 'sink_tokens': 4, 'window_tokens': 64, 'no_window_cap': False, 'calib_source': 'calibration', 'calib_limit': 0, 'calib_max_tokens': 512, 'calib_sink_tokens': 4, 'calib_window_tokens': 64, 'no_window_cap_calib': False, 'cache': False}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  29%|██▉       | 99/338 [00:00<00:00, 957.54it/s]Loading weights:  66%|██████▌   | 223/338 [00:00<00:00, 1111.26it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1172.55it/s]
+[rt_runner 14:38:01] target 1.0: evaluating prompt 1/6
+[rt_runner 14:38:04] target 1.0: evaluating prompt 2/6
+[rt_runner 14:38:07] target 1.0: evaluating prompt 3/6
+[rt_runner 14:38:09] target 1.0: evaluating prompt 4/6
+[rt_runner 14:38:12] target 1.0: evaluating prompt 5/6
+[rt_runner 14:38:14] target 1.0: evaluating prompt 6/6
+[rt_runner 14:38:18] wrote checkpoints/recompute_ids/metrics.json
+{
+  "compression_ratio": 19175.411939023732,
+  "next_token_kl": 9.520590538159013e-09,
+  "top1_agreement_percent": 100.0,
+  "key_relative_mse": 0.0,
+  "value_relative_mse": 0.0,
+  "compressed_bytes": 667.6666666666666,
+  "original_bytes_16bit": 12701696.0,
+  "key_error_sse": 0.0,
+  "key_original_sse": 564469109.3333334,
+  "value_error_sse": 0.0,
+  "value_original_sse": 3621684.125,
+  "num_eval_prompts": 6,
+  "target_compression": 1.0,
+  "rank": 1024,
+  "seed": 0,
+  "sink_tokens": 4,
+  "window_tokens": 64,
+  "codec": "method.codec_recompute",
+  "model": "data/downloads/Qwen2.5-1.5B-Instruct"
+}

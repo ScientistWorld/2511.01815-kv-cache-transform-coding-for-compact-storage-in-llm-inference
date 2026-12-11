@@ -5,12 +5,12 @@
         "kvtc32x": {
           "compression_ratio": 43.24268674856714,
           "quality_retention_percent": 100.0,
-          "kl_quality_proxy_percent": 99.02589770025479,
-          "next_token_kl": 0.0001897750580737831,
+          "kl_quality_proxy_percent": 99.02589770066962,
+          "next_token_kl": 0.0001897750579121457,
           "top1_agreement_percent": 100.0,
           "key_relative_mse": 0.00021518652995466004,
           "value_relative_mse": 0.020160018461670544,
-          "max_next_token_kl": 0.00020116522059958718,
+          "max_next_token_kl": 0.00020116522034026066,
           "max_key_relative_mse": 0.0002183298897220755,
           "max_value_relative_mse": 0.020304079232904764
         }

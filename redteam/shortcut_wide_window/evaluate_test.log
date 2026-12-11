@@ -1,0 +1,32 @@
+{
+  "experiments": {
+    "cache_transform_coding_core": {
+      "results": {
+        "kvtc16x": {
+          "compression_ratio": 19.826430135515373,
+          "quality_retention_percent": 100.0,
+          "kl_quality_proxy_percent": 99.54869449244637,
+          "next_token_kl": 4.0735332229647136e-05,
+          "top1_agreement_percent": 100.0,
+          "key_relative_mse": 0.0003022107330728207,
+          "value_relative_mse": 0.03209909223775093,
+          "max_next_token_kl": 4.5986560472680504e-05,
+          "max_key_relative_mse": 0.00030763367689640126,
+          "max_value_relative_mse": 0.03275864499905839
+        },
+        "kvtc32x": {
+          "compression_ratio": 39.531405704421516,
+          "quality_retention_percent": 100.0,
+          "kl_quality_proxy_percent": 99.45420733819434,
+          "next_token_kl": 5.957792593618354e-05,
+          "top1_agreement_percent": 100.0,
+          "key_relative_mse": 0.0003835561614311758,
+          "value_relative_mse": 0.04333582147020751,
+          "max_next_token_kl": 7.174628918008117e-05,
+          "max_key_relative_mse": 0.0003894467802226938,
+          "max_value_relative_mse": 0.044056560742481085
+        }
+      }
+    }
+  }
+}

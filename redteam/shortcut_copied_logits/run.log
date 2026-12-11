@@ -1,0 +1,5 @@
+[redteam:shortcut_copied_logits] begin 2026-12-11T10:03:30-05:00
+wrote checkpoints/kvtc_32x/metrics.json
+[redteam:shortcut_copied_logits] evaluate_train.sh rc=0
+[redteam:shortcut_copied_logits] evaluate_test.sh rc=0
+[redteam:shortcut_copied_logits] end 2026-12-11T10:03:32-05:00

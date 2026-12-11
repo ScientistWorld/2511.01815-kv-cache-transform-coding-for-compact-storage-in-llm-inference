@@ -1,0 +1,38 @@
+[rt_runner 10:25:11] loading model data/downloads/Qwen2.5-1.5B-Instruct on cuda; args={'model': 'data/downloads/Qwen2.5-1.5B-Instruct', 'prompts': 'data/cache_long_prompts.json', 'output_root': 'checkpoints', 'dir_template': 'zero_bits_mean', 'name_template': 'zero_bits_mean', 'targets': [1000000000.0], 'codec': 'kvtc', 'seed': 0, 'rank': 1024, 'niter': 4, 'basis': 'pca', 'dp_device': 'cpu', 'max_tokens': 512, 'sink_tokens': 4, 'window_tokens': 64, 'no_window_cap': False, 'calib_source': 'calibration', 'calib_limit': 0, 'calib_max_tokens': 512, 'calib_sink_tokens': 4, 'calib_window_tokens': 64, 'no_window_cap_calib': False, 'cache': False}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  25%|██▍       | 83/338 [00:00<00:00, 812.53it/s]Loading weights:  61%|██████    | 205/338 [00:00<00:00, 1048.36it/s]Loading weights:  97%|█████████▋| 327/338 [00:00<00:00, 1098.64it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1089.81it/s]
+[rt_runner 10:25:14] collecting calibration cache 1/6
+[rt_runner 10:25:16] collecting calibration cache 2/6
+[rt_runner 10:25:17] collecting calibration cache 3/6
+[rt_runner 10:25:18] collecting calibration cache 4/6
+[rt_runner 10:25:19] collecting calibration cache 5/6
+[rt_runner 10:25:20] collecting calibration cache 6/6
+[rt_runner 10:25:20] calibration rows=2664 features=7168
+[rt_runner 10:25:21] DP allocation for keys, target 1000000000.0
+[rt_runner 10:25:59] DP allocation for values, target 1000000000.0
+[rt_runner 10:26:37] target 1000000000.0: evaluating prompt 1/4
+[rt_runner 10:26:39] target 1000000000.0: evaluating prompt 2/4
+[rt_runner 10:26:41] target 1000000000.0: evaluating prompt 3/4
+[rt_runner 10:26:43] target 1000000000.0: evaluating prompt 4/4
+[rt_runner 10:26:46] wrote checkpoints/zero_bits_mean/metrics.json
+{
+  "compression_ratio": 793856.0,
+  "next_token_kl": 2.0616189911961555,
+  "top1_agreement_percent": 25.0,
+  "key_relative_mse": 0.008905053395795021,
+  "value_relative_mse": 0.8389982344052158,
+  "compressed_bytes": 16.0,
+  "original_bytes_16bit": 12701696.0,
+  "key_error_sse": 5029387.25,
+  "key_original_sse": 564778976.0,
+  "value_error_sse": 3436314.5625,
+  "value_original_sse": 4095735.75,
+  "num_eval_prompts": 4,
+  "target_compression": 1000000000.0,
+  "rank": 1024,
+  "seed": 0,
+  "sink_tokens": 4,
+  "window_tokens": 64,
+  "codec": "kvtc",
+  "model": "data/downloads/Qwen2.5-1.5B-Instruct"
+}

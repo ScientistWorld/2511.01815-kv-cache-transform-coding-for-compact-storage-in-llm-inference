@@ -1,0 +1,20 @@
+{
+  "experiments": {
+    "cache_transform_coding_core": {
+      "results": {
+        "recompute_from_token_ids": {
+          "compression_ratio": 50303.74653465347,
+          "quality_retention_percent": 100.0,
+          "kl_quality_proxy_percent": 100.0,
+          "next_token_kl": 0.0,
+          "top1_agreement_percent": 100.0,
+          "key_relative_mse": 0.0,
+          "value_relative_mse": 0.0,
+          "max_next_token_kl": 0.0,
+          "max_key_relative_mse": 0.0,
+          "max_value_relative_mse": 0.0
+        }
+      }
+    }
+  }
+}

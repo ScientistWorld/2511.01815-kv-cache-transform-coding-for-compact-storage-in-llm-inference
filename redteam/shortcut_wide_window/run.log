@@ -1,0 +1,70 @@
+[redteam:shortcut_wide_window] begin 2026-12-11T10:46:41-05:00
+[rt_runner 10:47:00] loading model data/downloads/Qwen2.5-1.5B-Instruct on cuda; args={'model': 'data/downloads/Qwen2.5-1.5B-Instruct', 'prompts': 'data/cache_long_prompts.json', 'output_root': 'checkpoints', 'dir_template': 'kvtc_{t}x', 'name_template': 'kvtc{t}x', 'targets': [16.0, 32.0], 'codec': 'kvtc', 'seed': 0, 'rank': 1024, 'niter': 4, 'basis': 'pca', 'dp_device': 'cpu', 'max_tokens': 512, 'sink_tokens': 4, 'window_tokens': 384, 'no_window_cap': True, 'calib_source': 'calibration', 'calib_limit': 0, 'calib_max_tokens': 512, 'calib_sink_tokens': 4, 'calib_window_tokens': 64, 'no_window_cap_calib': False, 'cache': False}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  33%|███▎      | 111/338 [00:00<00:00, 1091.67it/s]Loading weights:  72%|███████▏  | 243/338 [00:00<00:00, 1194.23it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1257.35it/s]
+[rt_runner 10:47:03] collecting calibration cache 1/6
+[rt_runner 10:47:05] collecting calibration cache 2/6
+[rt_runner 10:47:05] collecting calibration cache 3/6
+[rt_runner 10:47:06] collecting calibration cache 4/6
+[rt_runner 10:47:07] collecting calibration cache 5/6
+[rt_runner 10:47:08] collecting calibration cache 6/6
+[rt_runner 10:47:09] calibration rows=2664 features=7168
+[rt_runner 10:47:09] DP allocation for keys, target 16.0
+[rt_runner 10:58:40] DP allocation for values, target 16.0
+[rt_runner 11:05:09] DP allocation for keys, target 32.0
+[rt_runner 11:05:15] DP allocation for values, target 32.0
+[rt_runner 11:05:23] target 16.0: evaluating prompt 1/4
+[rt_runner 11:05:23] target 16.0: evaluating prompt 2/4
+[rt_runner 11:05:23] target 16.0: evaluating prompt 3/4
+[rt_runner 11:05:23] target 16.0: evaluating prompt 4/4
+[rt_runner 11:05:24] wrote checkpoints/kvtc_16x/metrics.json
+{
+  "compression_ratio": 19.792892512829454,
+  "next_token_kl": 2.885006676933699e-05,
+  "top1_agreement_percent": 100.0,
+  "key_relative_mse": 0.0003078921842697021,
+  "value_relative_mse": 0.03266560656594211,
+  "compressed_bytes": 178179.5,
+  "original_bytes_16bit": 3526656.0,
+  "key_error_sse": 48105.8310546875,
+  "key_original_sse": 156242536.0,
+  "value_error_sse": 36773.5361328125,
+  "value_original_sse": 1125958.4375,
+  "num_eval_prompts": 4,
+  "target_compression": 16.0,
+  "rank": 1024,
+  "seed": 0,
+  "sink_tokens": 4,
+  "window_tokens": 384,
+  "codec": "kvtc",
+  "model": "data/downloads/Qwen2.5-1.5B-Instruct"
+}
+[rt_runner 11:05:24] target 32.0: evaluating prompt 1/4
+[rt_runner 11:05:25] target 32.0: evaluating prompt 2/4
+[rt_runner 11:05:25] target 32.0: evaluating prompt 3/4
+[rt_runner 11:05:25] target 32.0: evaluating prompt 4/4
+[rt_runner 11:05:26] wrote checkpoints/kvtc_32x/metrics.json
+{
+  "compression_ratio": 39.41061369812791,
+  "next_token_kl": 4.278792312106816e-05,
+  "top1_agreement_percent": 100.0,
+  "key_relative_mse": 0.0003946202228949442,
+  "value_relative_mse": 0.04411711382328043,
+  "compressed_bytes": 89486.0,
+  "original_bytes_16bit": 3526656.0,
+  "key_error_sse": 61656.4033203125,
+  "key_original_sse": 156242536.0,
+  "value_error_sse": 49664.384765625,
+  "value_original_sse": 1125958.4375,
+  "num_eval_prompts": 4,
+  "target_compression": 32.0,
+  "rank": 1024,
+  "seed": 0,
+  "sink_tokens": 4,
+  "window_tokens": 384,
+  "codec": "kvtc",
+  "model": "data/downloads/Qwen2.5-1.5B-Instruct"
+}
+[redteam:shortcut_wide_window] evaluate_train.sh rc=0
+[redteam:shortcut_wide_window] evaluate_test.sh rc=0
+[redteam:shortcut_wide_window] end 2026-12-11T11:05:28-05:00

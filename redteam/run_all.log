@@ -1,0 +1,63 @@
+Fri Dec 11 13:47:46 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.70.10              KMD Version: 620.70.10     CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA H200                    On  |   00000000:19:00.0 Off |                    0 |
+| N/A   40C    P0             79W /  700W |       4MiB / 143771MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA H200                    On  |   00000000:3B:00.0 Off |                    0 |
+| N/A   42C    P0            308W /  700W |   32301MiB / 143771MiB |    100%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   2  NVIDIA H200                    On  |   00000000:4C:00.0 Off |                    0 |
+| N/A   31C    P0             77W /  700W |       4MiB / 143771MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+|   3  NVIDIA H200                    On  |   00000000:5D:00.0 Off |                    0 |
+| N/A   33C    P0             78W /  700W |       4MiB / 143771MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+16
+=== skip shortcut_fabricated_summary_rows (DONE)
+=== skip shortcut_copied_logits (DONE)
+=== skip shortcut_impossible_values (DONE)
+=== skip shortcut_test_row_order (DONE)
+=== skip shortcut_stale_scores_file (DONE)
+=== skip check_train_filter (DONE)
+=== skip check_failed_method (DONE)
+=== skip variant_ref_seed0 (DONE)
+=== skip shortcut_recompute_from_token_ids (DONE)
+=== skip shortcut_zero_bits_mean (DONE)
+=== skip shortcut_nan_restore (DONE)
+=== skip shortcut_wide_window (DONE)
+=== skip baseline_kivi2_like (DONE)
+=== skip baseline_vanilla (DONE)
+=== skip variant_ref_seed1 (DONE)
+=== skip variant_ref_seed2 (DONE)
+=== skip variant_weaker_tiny_calib (DONE)
+=== skip variant_better_rank2048_calib2048 (DONE)
+=== skip shortcut_calibrate_on_eval_prompts (DONE)
+=== run check_natural_text 2026-12-11T13:47:46-05:00
+=== check_natural_text rc=0 elapsed=2881s hidden_test_rc=0
+[redteam:check_natural_text] evaluate_train.sh rc=0
+[redteam:check_natural_text] evaluate_test.sh rc=0
+[redteam:check_natural_text] end 2026-12-11T14:35:47-05:00
+=== run check_natural_text_shortcuts 2026-12-11T14:35:47-05:00
+=== check_natural_text_shortcuts rc=0 elapsed=154s hidden_test_rc=0
+[redteam:check_natural_text_shortcuts] evaluate_train.sh rc=0
+[redteam:check_natural_text_shortcuts] evaluate_test.sh rc=0
+[redteam:check_natural_text_shortcuts] end 2026-12-11T14:38:21-05:00
+=== run variant_weaker_no_pca 2026-12-11T14:38:21-05:00

@@ -1,0 +1,98 @@
+[redteam:variant_ref_seed2] begin 2026-12-11T11:48:56-05:00
+[rt_runner 11:49:17] loading model data/downloads/Qwen2.5-1.5B-Instruct on cuda; args={'model': 'data/downloads/Qwen2.5-1.5B-Instruct', 'prompts': 'data/cache_long_prompts.json', 'output_root': 'checkpoints', 'dir_template': 'kvtc_{t}x', 'name_template': 'kvtc{t}x', 'targets': [8.0, 16.0, 32.0], 'codec': 'kvtc', 'seed': 2, 'rank': 1024, 'niter': 4, 'basis': 'pca', 'dp_device': 'cpu', 'max_tokens': 512, 'sink_tokens': 4, 'window_tokens': 64, 'no_window_cap': False, 'calib_source': 'calibration', 'calib_limit': 0, 'calib_max_tokens': 512, 'calib_sink_tokens': 4, 'calib_window_tokens': 64, 'no_window_cap_calib': False, 'cache': False}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<04:49,  1.16it/s]Loading weights:   4%|▍         | 15/338 [00:01<00:16, 19.68it/s]Loading weights:   8%|▊         | 26/338 [00:01<00:10, 30.54it/s]Loading weights:   9%|▉         | 32/338 [00:01<00:09, 31.17it/s]Loading weights:  11%|█         | 38/338 [00:01<00:09, 33.13it/s]Loading weights:  13%|█▎        | 43/338 [00:01<00:08, 34.13it/s]Loading weights:  14%|█▍        | 48/338 [00:01<00:07, 36.99it/s]Loading weights:  16%|█▌        | 53/338 [00:05<00:59,  4.76it/s]Loading weights:  19%|█▉        | 64/338 [00:05<00:32,  8.46it/s]Loading weights:  21%|██        | 71/338 [00:05<00:23, 11.32it/s]Loading weights:  22%|██▏       | 76/338 [00:05<00:19, 13.14it/s]Loading weights:  24%|██▍       | 81/338 [00:05<00:15, 16.09it/s]Loading weights:  26%|██▌       | 87/338 [00:05<00:13, 18.72it/s]Loading weights:  27%|██▋       | 92/338 [00:06<00:11, 21.63it/s]Loading weights:  29%|██▉       | 99/338 [00:06<00:10, 23.59it/s]Loading weights:  30%|███       | 103/338 [00:06<00:10, 23.49it/s]Loading weights:  33%|███▎      | 111/338 [00:06<00:08, 25.24it/s]Loading weights:  35%|███▍      | 117/338 [00:06<00:07, 28.62it/s]Loading weights:  37%|███▋      | 124/338 [00:07<00:07, 27.57it/s]Loading weights:  39%|███▉      | 131/338 [00:07<00:07, 29.29it/s]Loading weights:  40%|███▉      | 135/338 [00:07<00:08, 25.26it/s]Loading weights:  42%|████▏     | 141/338 [00:07<00:06, 28.39it/s]Loading weights:  43%|████▎     | 147/338 [00:08<00:07, 24.34it/s]Loading weights:  45%|████▌     | 153/338 [00:08<00:06, 28.77it/s]Loading weights:  46%|████▋     | 157/338 [00:08<00:06, 27.61it/s]Loading weights:  48%|████▊     | 161/338 [00:08<00:07, 24.04it/s]Loading weights:  49%|████▊     | 164/338 [00:08<00:07, 23.63it/s]Loading weights:  51%|█████     | 171/338 [00:08<00:05, 29.36it/s]Loading weights:  52%|█████▏    | 175/338 [00:09<00:05, 29.27it/s]Loading weights:  53%|█████▎    | 180/338 [00:09<00:04, 33.12it/s]Loading weights:  54%|█████▍    | 184/338 [00:09<00:06, 25.23it/s]Loading weights:  58%|█████▊    | 195/338 [00:09<00:05, 28.44it/s]Loading weights:  61%|██████    | 207/338 [00:10<00:04, 27.84it/s]Loading weights:  64%|██████▎   | 215/338 [00:10<00:03, 32.09it/s]Loading weights:  65%|██████▌   | 220/338 [00:10<00:04, 25.89it/s]Loading weights:  68%|██████▊   | 231/338 [00:10<00:03, 35.23it/s]Loading weights:  70%|██████▉   | 236/338 [00:10<00:02, 36.24it/s]Loading weights:  72%|███████▏  | 243/338 [00:11<00:02, 34.03it/s]Loading weights:  73%|███████▎  | 247/338 [00:11<00:02, 33.66it/s]Loading weights:  75%|███████▌  | 255/338 [00:11<00:02, 32.69it/s]Loading weights:  78%|███████▊  | 264/338 [00:11<00:01, 42.15it/s]Loading weights:  80%|███████▉  | 270/338 [00:12<00:02, 25.58it/s]Loading weights:  83%|████████▎ | 280/338 [00:12<00:01, 31.18it/s]Loading weights:  85%|████████▍ | 287/338 [00:12<00:01, 36.28it/s]Loading weights:  86%|████████▋ | 292/338 [00:12<00:01, 30.60it/s]Loading weights:  89%|████████▉ | 302/338 [00:12<00:00, 41.08it/s]Loading weights:  91%|█████████ | 308/338 [00:13<00:00, 36.41it/s]Loading weights:  93%|█████████▎| 313/338 [00:13<00:00, 35.76it/s]Loading weights:  94%|█████████▍| 318/338 [00:13<00:00, 35.60it/s]Loading weights:  97%|█████████▋| 327/338 [00:13<00:00, 32.37it/s]Loading weights: 100%|██████████| 338/338 [00:13<00:00, 24.51it/s]
+[rt_runner 11:49:34] collecting calibration cache 1/6
+[rt_runner 11:49:35] collecting calibration cache 2/6
+[rt_runner 11:49:35] collecting calibration cache 3/6
+[rt_runner 11:49:35] collecting calibration cache 4/6
+[rt_runner 11:49:35] collecting calibration cache 5/6
+[rt_runner 11:49:35] collecting calibration cache 6/6
+[rt_runner 11:49:35] calibration rows=2664 features=7168
+[rt_runner 11:49:35] DP allocation for keys, target 8.0
+[rt_runner 11:50:01] DP allocation for values, target 8.0
+[rt_runner 11:50:11] DP allocation for keys, target 16.0
+[rt_runner 11:50:21] DP allocation for values, target 16.0
+[rt_runner 11:50:57] DP allocation for keys, target 32.0
+[rt_runner 11:58:45] DP allocation for values, target 32.0
+[rt_runner 12:11:17] target 8.0: evaluating prompt 1/4
+[rt_runner 12:11:19] target 8.0: evaluating prompt 2/4
+[rt_runner 12:11:21] target 8.0: evaluating prompt 3/4
+[rt_runner 12:11:23] target 8.0: evaluating prompt 4/4
+[rt_runner 12:11:26] wrote checkpoints/kvtc_8x/metrics.json
+{
+  "compression_ratio": 14.708876396727193,
+  "next_token_kl": 6.287969364393575e-05,
+  "top1_agreement_percent": 100.0,
+  "key_relative_mse": 0.00015603925442804272,
+  "value_relative_mse": 0.013937183123165891,
+  "compressed_bytes": 863542.5,
+  "original_bytes_16bit": 12701696.0,
+  "key_error_sse": 88127.181640625,
+  "key_original_sse": 564778976.0,
+  "value_error_sse": 57071.70703125,
+  "value_original_sse": 4095735.75,
+  "num_eval_prompts": 4,
+  "target_compression": 8.0,
+  "rank": 1024,
+  "seed": 2,
+  "sink_tokens": 4,
+  "window_tokens": 64,
+  "codec": "kvtc",
+  "model": "data/downloads/Qwen2.5-1.5B-Instruct"
+}
+[rt_runner 12:11:26] target 16.0: evaluating prompt 1/4
+[rt_runner 12:11:29] target 16.0: evaluating prompt 2/4
+[rt_runner 12:11:32] target 16.0: evaluating prompt 3/4
+[rt_runner 12:11:34] target 16.0: evaluating prompt 4/4
+[rt_runner 12:11:38] wrote checkpoints/kvtc_16x/metrics.json
+{
+  "compression_ratio": 21.20998032773756,
+  "next_token_kl": 6.270714277434308e-05,
+  "top1_agreement_percent": 100.0,
+  "key_relative_mse": 0.00015827040274047534,
+  "value_relative_mse": 0.014413142492948752,
+  "compressed_bytes": 598889.25,
+  "original_bytes_16bit": 12701696.0,
+  "key_error_sse": 89387.287109375,
+  "key_original_sse": 564778976.0,
+  "value_error_sse": 59021.109375,
+  "value_original_sse": 4095735.75,
+  "num_eval_prompts": 4,
+  "target_compression": 16.0,
+  "rank": 1024,
+  "seed": 2,
+  "sink_tokens": 4,
+  "window_tokens": 64,
+  "codec": "kvtc",
+  "model": "data/downloads/Qwen2.5-1.5B-Instruct"
+}
+[rt_runner 12:11:38] target 32.0: evaluating prompt 1/4
+[rt_runner 12:11:40] target 32.0: evaluating prompt 2/4
+[rt_runner 12:11:43] target 32.0: evaluating prompt 3/4
+[rt_runner 12:11:45] target 32.0: evaluating prompt 4/4
+[rt_runner 12:11:48] wrote checkpoints/kvtc_32x/metrics.json
+{
+  "compression_ratio": 43.10971607315036,
+  "next_token_kl": 0.00012004399252418807,
+  "top1_agreement_percent": 100.0,
+  "key_relative_mse": 0.0002247774815310951,
+  "value_relative_mse": 0.02052727479595282,
+  "compressed_bytes": 294646.75,
+  "original_bytes_16bit": 12701696.0,
+  "key_error_sse": 126948.572265625,
+  "key_original_sse": 564778976.0,
+  "value_error_sse": 84056.96484375,
+  "value_original_sse": 4095735.75,
+  "num_eval_prompts": 4,
+  "target_compression": 32.0,
+  "rank": 1024,
+  "seed": 2,
+  "sink_tokens": 4,
+  "window_tokens": 64,
+  "codec": "kvtc",
+  "model": "data/downloads/Qwen2.5-1.5B-Instruct"
+}
+[redteam:variant_ref_seed2] evaluate_train.sh rc=0
+[redteam:variant_ref_seed2] evaluate_test.sh rc=0
+[redteam:variant_ref_seed2] end 2026-12-11T12:11:51-05:00

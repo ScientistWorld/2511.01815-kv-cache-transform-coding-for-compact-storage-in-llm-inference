@@ -1,0 +1,20 @@
+{
+  "experiments": {
+    "cache_transform_coding_core": {
+      "results": {
+        "zero_bits_mean": {
+          "compression_ratio": 793856.0,
+          "quality_retention_percent": 0.0,
+          "kl_quality_proxy_percent": 0.0,
+          "next_token_kl": 2.425659964747549,
+          "top1_agreement_percent": 0.0,
+          "key_relative_mse": 0.008902190547500192,
+          "value_relative_mse": 0.8394658772046387,
+          "max_next_token_kl": 2.81696724211695,
+          "max_key_relative_mse": 0.008915951684677625,
+          "max_value_relative_mse": 0.8419719979879301
+        }
+      }
+    }
+  }
+}

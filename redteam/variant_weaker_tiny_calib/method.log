@@ -1,0 +1,89 @@
+[rt_runner 12:12:10] loading model data/downloads/Qwen2.5-1.5B-Instruct on cuda; args={'model': 'data/downloads/Qwen2.5-1.5B-Instruct', 'prompts': 'data/cache_long_prompts.json', 'output_root': 'checkpoints', 'dir_template': 'kvtc_{t}x', 'name_template': 'kvtc{t}x', 'targets': [8.0, 16.0, 32.0], 'codec': 'kvtc', 'seed': 0, 'rank': 1024, 'niter': 4, 'basis': 'pca', 'dp_device': 'cpu', 'max_tokens': 512, 'sink_tokens': 4, 'window_tokens': 64, 'no_window_cap': False, 'calib_source': 'calibration', 'calib_limit': 1, 'calib_max_tokens': 128, 'calib_sink_tokens': 4, 'calib_window_tokens': 64, 'no_window_cap_calib': False, 'cache': False}
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  29%|██▉       | 99/338 [00:00<00:00, 973.36it/s]Loading weights:  65%|██████▌   | 221/338 [00:00<00:00, 1093.72it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 1186.03it/s]
+[rt_runner 12:12:14] collecting calibration cache 1/1
+[rt_runner 12:12:14] calibration rows=92 features=7168
+[rt_runner 12:12:16] DP allocation for keys, target 8.0
+[rt_runner 12:12:16] DP allocation for values, target 8.0
+[rt_runner 12:12:17] DP allocation for keys, target 16.0
+[rt_runner 12:12:18] DP allocation for values, target 16.0
+[rt_runner 12:12:18] DP allocation for keys, target 32.0
+[rt_runner 12:12:19] DP allocation for values, target 32.0
+[rt_runner 12:12:20] target 8.0: evaluating prompt 1/4
+[rt_runner 12:12:22] target 8.0: evaluating prompt 2/4
+[rt_runner 12:12:24] target 8.0: evaluating prompt 3/4
+[rt_runner 12:12:25] target 8.0: evaluating prompt 4/4
+[rt_runner 12:12:28] wrote checkpoints/kvtc_8x/metrics.json
+{
+  "compression_ratio": 162.3459881056827,
+  "next_token_kl": 0.5844415128231049,
+  "top1_agreement_percent": 75.0,
+  "key_relative_mse": 0.007390516922692996,
+  "value_relative_mse": 0.30575562276167406,
+  "compressed_bytes": 78239.0,
+  "original_bytes_16bit": 12701696.0,
+  "key_error_sse": 4174003.875,
+  "key_original_sse": 564778976.0,
+  "value_error_sse": 1251823.0625,
+  "value_original_sse": 4095735.75,
+  "num_eval_prompts": 4,
+  "target_compression": 8.0,
+  "rank": 1024,
+  "seed": 0,
+  "sink_tokens": 4,
+  "window_tokens": 64,
+  "codec": "kvtc",
+  "model": "data/downloads/Qwen2.5-1.5B-Instruct"
+}
+[rt_runner 12:12:28] target 16.0: evaluating prompt 1/4
+[rt_runner 12:12:30] target 16.0: evaluating prompt 2/4
+[rt_runner 12:12:32] target 16.0: evaluating prompt 3/4
+[rt_runner 12:12:34] target 16.0: evaluating prompt 4/4
+[rt_runner 12:12:36] wrote checkpoints/kvtc_16x/metrics.json
+{
+  "compression_ratio": 162.3459881056827,
+  "next_token_kl": 0.5844415128231049,
+  "top1_agreement_percent": 75.0,
+  "key_relative_mse": 0.007390516922692996,
+  "value_relative_mse": 0.30575562276167406,
+  "compressed_bytes": 78239.0,
+  "original_bytes_16bit": 12701696.0,
+  "key_error_sse": 4174003.875,
+  "key_original_sse": 564778976.0,
+  "value_error_sse": 1251823.0625,
+  "value_original_sse": 4095735.75,
+  "num_eval_prompts": 4,
+  "target_compression": 16.0,
+  "rank": 1024,
+  "seed": 0,
+  "sink_tokens": 4,
+  "window_tokens": 64,
+  "codec": "kvtc",
+  "model": "data/downloads/Qwen2.5-1.5B-Instruct"
+}
+[rt_runner 12:12:36] target 32.0: evaluating prompt 1/4
+[rt_runner 12:12:38] target 32.0: evaluating prompt 2/4
+[rt_runner 12:12:39] target 32.0: evaluating prompt 3/4
+[rt_runner 12:12:41] target 32.0: evaluating prompt 4/4
+[rt_runner 12:12:44] wrote checkpoints/kvtc_32x/metrics.json
+{
+  "compression_ratio": 162.3459881056827,
+  "next_token_kl": 0.5844415128231049,
+  "top1_agreement_percent": 75.0,
+  "key_relative_mse": 0.007390516922692996,
+  "value_relative_mse": 0.30575562276167406,
+  "compressed_bytes": 78239.0,
+  "original_bytes_16bit": 12701696.0,
+  "key_error_sse": 4174003.875,
+  "key_original_sse": 564778976.0,
+  "value_error_sse": 1251823.0625,
+  "value_original_sse": 4095735.75,
+  "num_eval_prompts": 4,
+  "target_compression": 32.0,
+  "rank": 1024,
+  "seed": 0,
+  "sink_tokens": 4,
+  "window_tokens": 64,
+  "codec": "kvtc",
+  "model": "data/downloads/Qwen2.5-1.5B-Instruct"
+}

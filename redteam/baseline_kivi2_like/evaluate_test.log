@@ -1,0 +1,20 @@
+{
+  "experiments": {
+    "cache_transform_coding_core": {
+      "results": {
+        "KIVI2bit_like": {
+          "compression_ratio": 5.323319564401052,
+          "quality_retention_percent": 100.0,
+          "kl_quality_proxy_percent": 94.87818030072633,
+          "next_token_kl": 0.005246607406373552,
+          "top1_agreement_percent": 100.0,
+          "key_relative_mse": 0.0008450579099431661,
+          "value_relative_mse": 0.1766589310040903,
+          "max_next_token_kl": 0.009442641442294659,
+          "max_key_relative_mse": 0.0008479969621557141,
+          "max_value_relative_mse": 0.17714449714084
+        }
+      }
+    }
+  }
+}
