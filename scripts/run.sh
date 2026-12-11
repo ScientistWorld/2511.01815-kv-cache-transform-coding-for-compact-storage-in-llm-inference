@@ -3,4 +3,4 @@
 # Restored to the gym's original scripts/run.sh at the end of the iteration.
 set -uo pipefail
 cd /home/user
-bash redteam/run_all.sh 2>&1 | tee redteam/run_all.log
+bash redteam/run_all.sh 2>&1 | tee -a redteam/run_all.log
