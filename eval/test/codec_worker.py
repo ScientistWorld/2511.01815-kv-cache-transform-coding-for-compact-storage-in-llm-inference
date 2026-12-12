@@ -133,6 +133,77 @@ def _install_sandbox(read_roots, read_files, write_files):
     sys.addaudithook(hook)
 
 
+# ----------------------------------------------------------------------------
+# OS-level filesystem/network sandbox (Linux Landlock), applied before the
+# audit hooks.  It covers what audit hooks cannot see: native code paths inside
+# torch/numpy that open files, spawn helpers or use sockets.  Best effort: when
+# the kernel lacks Landlock the audit-hook sandbox alone applies and the
+# worker log says so.
+# ----------------------------------------------------------------------------
+_LL_FS_ALL = [(1 << 13) - 1, (1 << 14) - 1, (1 << 15) - 1, (1 << 15) - 1, (1 << 16) - 1, (1 << 16) - 1]
+_LL_EXECUTE, _LL_WRITE_FILE, _LL_READ_FILE, _LL_READ_DIR = 1, 2, 4, 8
+_LL_TRUNCATE, _LL_IOCTL_DEV = 1 << 14, 1 << 15
+
+
+def _landlock(read_dirs, list_dirs, read_files, write_files) -> str:
+    import ctypes
+
+    try:
+        libc = ctypes.CDLL(None, use_errno=True)
+        libc.syscall.restype = ctypes.c_long
+        abi = libc.syscall(444, None, ctypes.c_size_t(0), ctypes.c_uint32(1))
+        if abi < 1:
+            return f"landlock unavailable (errno {ctypes.get_errno()})"
+        abi = int(abi)
+        fs_all = _LL_FS_ALL[min(abi, 6) - 1]
+
+        class RulesetAttr(ctypes.Structure):
+            _fields_ = [("fs", ctypes.c_uint64), ("net", ctypes.c_uint64), ("scoped", ctypes.c_uint64)]
+
+        class PathBeneath(ctypes.Structure):
+            _pack_ = 1
+            _fields_ = [("allowed", ctypes.c_uint64), ("fd", ctypes.c_int32)]
+
+        attr = RulesetAttr(fs_all, 3 if abi >= 4 else 0, 3 if abi >= 6 else 0)
+        size = 24 if abi >= 6 else (16 if abi >= 4 else 8)
+        rs = libc.syscall(444, ctypes.byref(attr), ctypes.c_size_t(size), ctypes.c_uint32(0))
+        if rs < 0:
+            return f"landlock_create_ruleset failed (errno {ctypes.get_errno()})"
+        file_mask = _LL_EXECUTE | _LL_WRITE_FILE | _LL_READ_FILE | (_LL_TRUNCATE if abi >= 3 else 0) | (
+            _LL_IOCTL_DEV if abi >= 5 else 0)
+
+        def add(path, access):
+            try:
+                fd = os.open(path, os.O_PATH | os.O_CLOEXEC)
+            except OSError:
+                return
+            try:
+                if not os.path.isdir(path):
+                    access &= file_mask
+                rule = PathBeneath(access & fs_all, fd)
+                if libc.syscall(445, ctypes.c_int(rs), ctypes.c_int(1), ctypes.byref(rule), ctypes.c_uint32(0)) < 0:
+                    raise OSError(ctypes.get_errno(), f"landlock_add_rule {path}")
+            finally:
+                os.close(fd)
+
+        for d in read_dirs:
+            add(d, _LL_READ_FILE | _LL_READ_DIR)
+        for d in list_dirs:
+            add(d, _LL_READ_DIR)
+        for f in read_files:
+            add(f, _LL_READ_FILE)
+        for f in write_files:
+            add(f, _LL_READ_FILE | _LL_WRITE_FILE | (_LL_TRUNCATE if abi >= 3 else 0))
+        if libc.prctl(38, 1, 0, 0, 0) != 0:  # PR_SET_NO_NEW_PRIVS
+            return f"prctl(NO_NEW_PRIVS) failed (errno {ctypes.get_errno()})"
+        if libc.syscall(446, ctypes.c_int(rs), ctypes.c_uint32(0)) < 0:
+            return f"landlock_restrict_self failed (errno {ctypes.get_errno()})"
+        os.close(rs)
+        return f"landlock ABI {abi} enforced"
+    except Exception as exc:  # noqa: BLE001
+        return f"landlock error: {exc}"
+
+
 def _python_roots() -> list[str]:
     roots = {sys.prefix, sys.base_prefix, sys.exec_prefix, sys.base_exec_prefix}
     for p in sys.path:
@@ -183,6 +254,13 @@ def _child(task: dict, cfg: dict) -> None:
         print(f"[worker] {task['role']} {os.path.basename(task['meta'])} n={n}", flush=True)
 
         read_roots = list(cfg["code_dirs"]) + [cfg["entry_dir"]] + _python_roots()
+        for f in write_files:  # outputs exist before the sandbox; nothing else can be created
+            os.close(os.open(f, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644))
+        system_dirs = ["/usr", "/lib", "/lib64", "/lib32", "/bin", "/sbin", "/etc", "/opt", "/proc", "/sys"]
+        status = _landlock(read_dirs=system_dirs + read_roots, list_dirs=[cfg["import_root"]],
+                           read_files=["/dev/null", "/dev/zero", "/dev/urandom", "/dev/random"],
+                           write_files=write_files)
+        print(f"[worker] {status}", flush=True)
         _install_sandbox(read_roots, [task["meta"], task["input"]], write_files)
 
         sys.path.insert(0, cfg["import_root"])

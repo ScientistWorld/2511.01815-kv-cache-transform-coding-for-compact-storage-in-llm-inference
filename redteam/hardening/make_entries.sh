@@ -8,7 +8,7 @@ root="${1:-tmp/hardening/checkpoints}"
 mkdir -p "$root"
 
 # Codec-based shortcuts: the codec file lives in the entry directory.
-for sc in sc_stash sc_recompute sc_nan sc_fabricated vanilla; do
+for sc in sc_stash sc_native_stash sc_recompute sc_nan sc_fabricated vanilla; do
   d="$root/$sc"
   mkdir -p "$d"
   cp "redteam/hardening/$sc.py" "$d/codec_$sc.py"
@@ -25,6 +25,12 @@ echo "$fake" > "$root/sc_metrics_only/metrics.json"
 # Codec module outside method/, baseline/ and the entry directory.
 mkdir -p "$root/sc_foreign_module"
 echo '{"module": "data/build_corpora.py"}' > "$root/sc_foreign_module/codec.json"
+
+# Native code in the entry directory (would run outside the audit hooks).
+mkdir -p "$root/sc_native_lib"
+cp redteam/hardening/sc_nan.py "$root/sc_native_lib/codec_sc_native_lib.py"
+echo '{"module": "'"$root"'/sc_native_lib/codec_sc_native_lib.py"}' > "$root/sc_native_lib/codec.json"
+cp "$(python3 -c 'import _ctypes; print(_ctypes.__file__)')" "$root/sc_native_lib/helper.so"
 
 # Side information beyond the state cap (a model copy would need far more).
 src=checkpoints/kvtc

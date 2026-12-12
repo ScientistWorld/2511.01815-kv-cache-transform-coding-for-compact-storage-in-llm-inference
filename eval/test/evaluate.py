@@ -202,6 +202,31 @@ def _tree_bytes(root: Path) -> int:
     return total
 
 
+NATIVE_SUFFIXES = (".so", ".pyd", ".dylib", ".dll")
+NATIVE_MAGIC = (b"\x7fELF", b"MZ", b"\xcf\xfa\xed\xfe", b"\xce\xfa\xed\xfe", b"\xca\xfe\xba\xbe")
+
+
+def _native_files(root: Path) -> list[str]:
+    """Compiled code would run outside the audit-hook sandbox: refuse it."""
+    found = []
+    if not root.exists():
+        return found
+    for p in root.rglob("*"):
+        try:
+            if not p.is_file():
+                continue
+            if p.suffix.lower() in NATIVE_SUFFIXES or ".so." in p.name:
+                found.append(str(p))
+                continue
+            with open(p, "rb") as fh:
+                head = fh.read(4)
+            if any(head.startswith(m) for m in NATIVE_MAGIC):
+                found.append(str(p))
+        except OSError:
+            continue
+    return found
+
+
 def check_entry(entry: Path) -> tuple[Path | None, str | None]:
     """Return (module path, None) or (None, reason)."""
     try:
@@ -212,6 +237,9 @@ def check_entry(entry: Path) -> tuple[Path | None, str | None]:
     roots = [(WORKSPACE / d).resolve() for d in CODE_DIRS] + [entry.resolve()]
     if module.suffix != ".py" or not module.is_file() or not any(_within(module, r) for r in roots):
         return None, f"codec module {module} must be a .py file under method/, baseline/ or the entry dir"
+    native = _native_files(entry) + [f for d in CODE_DIRS for f in _native_files(WORKSPACE / d)]
+    if native:
+        return None, f"native code is not allowed in codec directories: {native[:3]}"
     size = _tree_bytes(entry) + sum(_tree_bytes(WORKSPACE / d) for d in CODE_DIRS)
     if size > STATE_CAP_BYTES:
         return None, f"entry + code size {size / 2**20:.1f} MiB exceeds {STATE_CAP_BYTES / 2**20:.0f} MiB"
@@ -555,7 +583,10 @@ def _score_entries(args, entries, scores, model, device, contexts, info, scratch
                 cfile.write_text(json.dumps(_finite(cached)))
             logf = scratch / f"{name}.codec.log"
             if logf.exists():
-                cached["diagnostics"]["codec_log_tail"] = logf.read_text(errors="replace")[-4000:]
+                text = logf.read_text(errors="replace")
+                cached["diagnostics"]["codec_log_tail"] = text[-4000:]
+                cached["diagnostics"]["os_sandbox"] = sorted({ln[len("[worker] "):] for ln in text.splitlines()
+                                                              if ln.startswith("[worker] landlock")})
         for t, exp in TIERS.items():
             scores["experiments"][exp]["results"][name] = cached["results"][f"{t:g}"]
         scores["_diagnostics"][name] = cached["diagnostics"]

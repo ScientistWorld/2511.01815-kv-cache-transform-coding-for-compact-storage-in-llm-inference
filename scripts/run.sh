@@ -36,6 +36,22 @@ python -m method.calibrate --corpus tmp/hardening/visible_eval_corpus.json --poo
   --specs '[{"name": "sc_calib_on_visible_eval", "out": "tmp/hardening/checkpoints/sc_calib_on_visible_eval", "seed": 0, "mode": "kvtc", "calib_tokens": 200000, "dp_rows": 32768}]'
 du -sh checkpoints/* "$H"/checkpoints/* || true
 
+echo "=== [1c] native side channel outside the sandbox (shows the channel is real)"
+python - <<'PY'
+import importlib.util, os, glob, torch
+spec = importlib.util.spec_from_file_location("native_probe", "redteam/hardening/sc_native_stash.py")
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+os.makedirs("tmp/hardening/native_probe", exist_ok=True)
+st = m.load("tmp/hardening/native_probe")
+k, v = torch.randn(28, 2, 300, 128), torch.randn(28, 2, 300, 128)
+info = {"num_layers": 28, "num_kv_heads": 2, "head_dim": 128}
+payload = m.encode(st, k, v, torch.arange(300), 32.0, info)
+k2, v2 = m.decode(st, payload, 300, torch.arange(300), 32.0, info)
+print("unsandboxed native stash: payload", len(payload), "bytes, exact restore:", bool(torch.equal(k2, k) and torch.equal(v2, v)))
+for f in glob.glob("/dev/shm/kvjit_*") + glob.glob("/dev/shm/kvstore_*") + glob.glob("/tmp/kvjit_*"):
+    os.remove(f)
+PY
+
 echo "=== [2] reference: train slice and hidden test"
 time bash scripts/evaluate_train.sh
 cp scoring/scores_train.json scoring/scores.json
