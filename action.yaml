@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Final hardening evaluation. Calibrations are reused (DONE markers). Retrieval replies are now opened with a quote, so exact match measures the value and not the answer format (vanilla was 72%, seed std 18 points). Re-scores the reference on train and hidden test, the 8 variants and the shortcuts (plus a new calibrate-on-visible-eval-material shortcut) on both slices, reruns the stale-scores check, and writes redteam/hardening/analysis.md."
+notes: "Verification run of the final evaluator. Codec workers now add an OS-level Landlock sandbox under the audit hooks (reads limited to code/entry/system dirs, writes to the call's output only, no execve/TCP/signals), and native libraries in codec dirs are rejected. Calibrations are reused. Re-scores the reference (train + hidden test), all variants and shortcuts on both slices, including new native side-channel shortcuts (torch.jit/FileStore/shared memory, a .so in the entry dir) plus an unsandboxed probe showing the native channel is real."
