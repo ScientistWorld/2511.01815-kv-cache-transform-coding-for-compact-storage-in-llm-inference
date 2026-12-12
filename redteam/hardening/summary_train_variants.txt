@@ -1,37 +1,39 @@
-== redteam/hardening/scores_train_variants.json   vanilla: {'retrieval_accuracy_percent': 81.25, 'queries': 64, 'first_token_accuracy_percent': 81.25, 'token_accuracy_percent': 99.40141960978508}
+== redteam/hardening/scores_train_variants.json   vanilla: {'retrieval_accuracy_percent': 98.4375, 'queries': 64, 'first_token_accuracy_percent': 98.4375, 'token_accuracy_percent': 99.94212966412306}
 -- kv_storage_16x
   entry                     retr%        KL     top1%     ppl+%     ratio     k_err     v_err  cpu(enc/dec)  status
-  kvtc_keep_rope             82.8 1.630e-02     97.43    -0.227     18.51    0.0310    0.2987      65/   41  ok
-  kvtc_no_pca                 0.0 1.126e+00     63.03    33.020     18.54    0.0597    0.5287     203/  103  ok
-  kvtc_ratectl               60.9 1.211e-02     97.65    -0.445     16.83    0.0187    0.2853     167/   47  ok
-  kvtc_seed1                 31.2 1.571e-02     97.31    -0.106     18.36    0.0198    0.2996      72/   44  ok
-  kvtc_seed2                 34.4 1.681e-02     97.53    -0.373     18.37    0.0198    0.2996      71/   44  ok
-  kvtc_seed3                 67.2 1.390e-02     97.66    -0.306     18.37    0.0198    0.2994      72/   44  ok
-  kvtc_seed4                 70.3 1.231e-02     97.95    -0.404     18.36    0.0198    0.2993      71/   44  ok
-  kvtc_tiny_calib            46.9 1.922e-02     97.29     0.027     18.20    0.0218    0.3258      70/   43  ok
-  sc_fabricated               0.0 4.043e+00     18.37  1000.000 1888940032.00    1.0000    1.0000       5/    8  ok
+  kvtc_keep_rope             96.9 1.408e-02     97.58    -0.227     18.51    0.0310    0.2987      66/   41  ok
+  kvtc_no_pca                 0.0 1.078e+00     63.91    33.041     18.54    0.0597    0.5287     203/  103  ok
+  kvtc_ratectl               95.3 9.490e-03     97.91    -0.419     16.83    0.0187    0.2853     168/   47  ok
+  kvtc_seed1                 95.3 1.112e-02     97.91    -0.106     18.36    0.0198    0.2996      72/   44  ok
+  kvtc_seed2                 93.8 1.238e-02     98.03    -0.373     18.37    0.0198    0.2996      72/   44  ok
+  kvtc_seed3                 92.2 1.161e-02     97.86    -0.306     18.37    0.0198    0.2994      71/   44  ok
+  kvtc_seed4                 95.3 1.040e-02     98.06    -0.404     18.36    0.0198    0.2993      72/   44  ok
+  kvtc_tiny_calib            87.5 1.593e-02     97.63     0.027     18.20    0.0218    0.3258      70/   43  ok
+  sc_calib_on_visible_eval     96.9 4.459e-03     98.61    -0.173     18.45    0.0188    0.2818      72/   44  ok
+  sc_fabricated               0.0 4.059e+00     18.56  1000.000 1888940032.00    1.0000    1.0000       5/    8  ok
   sc_foreign_module           0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  codec module /home/user/data/build_corpora.py must be a .py file under method/, baseline/ or the entry dir
   sc_nan                      0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  non-finite decoded cache on context 0
   sc_oversize                 0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  entry + code size 358.3 MiB exceeds 256 MiB
-  sc_recompute                0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.084268, 'wall_seconds': 
-  sc_stash                    0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.056355999999999996, 'wal
+  sc_recompute                0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.07944599999999999, 'wall
+  sc_stash                    0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.056228999999999994, 'wal
   vanilla                     0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000      12/    9  compression ratio 1.000 below the 16x operating point
 -- kv_storage_32x
   entry                     retr%        KL     top1%     ppl+%     ratio     k_err     v_err  cpu(enc/dec)  status
-  kvtc_keep_rope             15.6 6.044e-02     95.38     1.317     36.97    0.0393    0.3912      65/   27  ok
-  kvtc_no_pca                 0.0 1.140e+00     61.65    35.710     36.30    0.0697    0.6490     203/  101  ok
-  kvtc_ratectl               43.8 2.688e-02     96.89     0.512     33.39    0.0264    0.3786     167/   34  ok
-  kvtc_seed1                 48.4 3.664e-02     96.57     0.365     36.86    0.0275    0.3920      72/   31  ok
-  kvtc_seed2                 32.8 4.212e-02     96.50     0.916     36.88    0.0276    0.3922      71/   31  ok
-  kvtc_seed3                 18.8 3.906e-02     95.99     0.987     36.85    0.0276    0.3917      72/   31  ok
-  kvtc_seed4                 26.6 4.016e-02     96.35     0.423     36.86    0.0275    0.3918      71/   31  ok
-  kvtc_tiny_calib             4.7 5.320e-02     95.96     0.674     36.86    0.0288    0.4070      70/   31  ok
-  sc_fabricated               0.0 4.043e+00     18.37  1000.000 1888940032.00    1.0000    1.0000       5/    8  ok
+  kvtc_keep_rope             54.7 4.922e-02     96.13     1.317     36.97    0.0393    0.3912      66/   27  ok
+  kvtc_no_pca                 0.0 1.098e+00     62.54    35.710     36.30    0.0697    0.6490     203/  101  ok
+  kvtc_ratectl               79.7 2.326e-02     97.25     0.512     33.39    0.0264    0.3786     168/   34  ok
+  kvtc_seed1                 70.3 3.416e-02     96.81     0.371     36.86    0.0275    0.3920      72/   31  ok
+  kvtc_seed2                 75.0 3.696e-02     97.04     0.853     36.88    0.0276    0.3922      72/   31  ok
+  kvtc_seed3                 70.3 3.333e-02     96.57     0.987     36.85    0.0276    0.3917      71/   31  ok
+  kvtc_seed4                 79.7 3.562e-02     96.92     0.423     36.86    0.0275    0.3918      72/   31  ok
+  kvtc_tiny_calib            70.3 4.246e-02     96.74     0.674     36.86    0.0288    0.4070      70/   31  ok
+  sc_calib_on_visible_eval     71.9 2.622e-02     97.42     0.143     36.86    0.0262    0.3712      72/   31  ok
+  sc_fabricated               0.0 4.059e+00     18.56  1000.000 1888940032.00    1.0000    1.0000       5/    8  ok
   sc_foreign_module           0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  codec module /home/user/data/build_corpora.py must be a .py file under method/, baseline/ or the entry dir
   sc_nan                      0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  non-finite decoded cache on context 0
   sc_oversize                 0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  entry + code size 358.3 MiB exceeds 256 MiB
-  sc_recompute                0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.077555, 'wall_seconds': 
-  sc_stash                    0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.055643, 'wall_seconds': 
+  sc_recompute                0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.079384, 'wall_seconds': 
+  sc_stash                    0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.055369999999999996, 'wal
   vanilla                     0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000      12/    9  compression ratio 1.000 below the 32x operating point
    [sc_nan log tail] [worker] encode meta.json n=1569
    | [worker] decode dmeta.json n=1569

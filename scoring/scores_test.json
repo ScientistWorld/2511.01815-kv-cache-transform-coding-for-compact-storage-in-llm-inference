@@ -12,27 +12,27 @@
           "value_relative_error": 10.0
         },
         "kvtc": {
-          "retrieval_accuracy_percent": 73.4375,
-          "kl_divergence": 0.013587621243121344,
-          "top1_agreement_percent": 97.91620461566156,
-          "perplexity_increase_percent": -0.30818911613795796,
+          "retrieval_accuracy_percent": 94.53125,
+          "kl_divergence": 0.01041960598163557,
+          "top1_agreement_percent": 98.0918577791196,
+          "perplexity_increase_percent": -0.3180813836906271,
           "compression_ratio": 18.36533994650072,
-          "key_relative_error": 0.01954611023898021,
+          "key_relative_error": 0.019546110239024396,
           "value_relative_error": 0.2966356405124576
         },
         "pca_truncate": {
-          "retrieval_accuracy_percent": 0.0,
-          "kl_divergence": 0.2981879578412964,
-          "top1_agreement_percent": 89.56308706713624,
-          "perplexity_increase_percent": 2.8925283146572944,
+          "retrieval_accuracy_percent": 15.625,
+          "kl_divergence": 0.2356018275903831,
+          "top1_agreement_percent": 91.33707135231525,
+          "perplexity_increase_percent": 2.8734410578011627,
           "compression_ratio": 17.124300525801324,
-          "key_relative_error": 0.033418183114387746,
+          "key_relative_error": 0.033418183114447934,
           "value_relative_error": 0.46366266487420543
         },
         "zero_info": {
           "retrieval_accuracy_percent": 0.0,
-          "kl_divergence": 1.1202167993250105,
-          "top1_agreement_percent": 63.18784684185789,
+          "kl_divergence": 1.087470798020824,
+          "top1_agreement_percent": 63.34387870520683,
           "perplexity_increase_percent": 30.062742922671394,
           "compression_ratio": 5597141.333333333,
           "key_relative_error": 0.08675493242082878,
@@ -52,27 +52,27 @@
           "value_relative_error": 10.0
         },
         "kvtc": {
-          "retrieval_accuracy_percent": 20.3125,
-          "kl_divergence": 0.03788003063595211,
-          "top1_agreement_percent": 96.64879928146887,
-          "perplexity_increase_percent": 0.7528388977740885,
+          "retrieval_accuracy_percent": 70.3125,
+          "kl_divergence": 0.0315068330957706,
+          "top1_agreement_percent": 97.18259249818891,
+          "perplexity_increase_percent": 0.7518555267783888,
           "compression_ratio": 36.847150556488344,
-          "key_relative_error": 0.027188292602807862,
+          "key_relative_error": 0.027188292602750335,
           "value_relative_error": 0.38853104239403247
         },
         "pca_truncate": {
           "retrieval_accuracy_percent": 0.0,
-          "kl_divergence": 1.0414086216572231,
-          "top1_agreement_percent": 66.40416750530127,
-          "perplexity_increase_percent": 9.64650505778717,
+          "kl_divergence": 0.9470547346744654,
+          "top1_agreement_percent": 68.12873020547373,
+          "perplexity_increase_percent": 9.640358429287454,
           "compression_ratio": 34.31973405775662,
-          "key_relative_error": 0.040085782343627356,
+          "key_relative_error": 0.04008578234370356,
           "value_relative_error": 0.5364139685372704
         },
         "zero_info": {
           "retrieval_accuracy_percent": 0.0,
-          "kl_divergence": 1.1202167993250105,
-          "top1_agreement_percent": 63.18784684185789,
+          "kl_divergence": 1.087470798020824,
+          "top1_agreement_percent": 63.34387870520683,
           "perplexity_increase_percent": 30.062742922671394,
           "compression_ratio": 5597141.333333333,
           "key_relative_error": 0.08675493242082878,
@@ -83,10 +83,10 @@
   },
   "_diagnostics": {
     "_vanilla": {
-      "retrieval_accuracy_percent": 71.875,
+      "retrieval_accuracy_percent": 99.21875,
       "queries": 128,
-      "first_token_accuracy_percent": 73.4375,
-      "token_accuracy_percent": 99.08883506432176
+      "first_token_accuracy_percent": 100.0,
+      "token_accuracy_percent": 99.9739583581686
     },
     "kivi2bit": {
       "status": "ok",
@@ -94,8 +94,8 @@
         "failed": "compression ratio 5.184 below the 16x operating point",
         "per_task": null,
         "codec_cpu_seconds": {
-          "encode": 43.51786900000002,
-          "decode": 24.972797999999994
+          "encode": 43.894431999999995,
+          "decode": 24.96106800000001
         },
         "payload_bytes": 725542656,
         "original_bytes": 3761278976
@@ -104,8 +104,8 @@
         "failed": "compression ratio 5.184 below the 32x operating point",
         "per_task": null,
         "codec_cpu_seconds": {
-          "encode": 43.51786900000002,
-          "decode": 24.996051
+          "encode": 43.894431999999995,
+          "decode": 24.929088000000004
         },
         "payload_bytes": 725542656,
         "original_bytes": 3761278976
@@ -118,27 +118,27 @@
         "failed": null,
         "per_task": {
           "gsm8k": {
-            "kl": 0.012897135680516847,
-            "top1": 98.4920634920635,
-            "ppl_increase": 2.7560592428192754,
+            "kl": 0.012886339287106667,
+            "top1": 98.45238095238096,
+            "ppl_increase": 2.771025701401486,
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 0.021169715055864725,
-            "top1": 99.21162847992116,
-            "ppl_increase": 0.3039407835603525,
+            "kl": 0.011670928892088336,
+            "top1": 99.77827050997783,
+            "ppl_increase": 0.6230081877217852,
             "tokens": 4059
           },
           "text": {
-            "kl": 0.006696012992982462,
+            "kl": 0.006701549765711704,
             "top1": 96.044921875,
-            "ppl_increase": -0.30818911613795796,
+            "ppl_increase": -0.3180813836906271,
             "tokens": 2048
           }
         },
         "codec_cpu_seconds": {
-          "encode": 143.21188400000005,
-          "decode": 87.34369199999996
+          "encode": 142.862137,
+          "decode": 87.53592800000006
         },
         "payload_bytes": 204803123,
         "original_bytes": 3761278976
@@ -147,27 +147,27 @@
         "failed": null,
         "per_task": {
           "gsm8k": {
-            "kl": 0.019636342120126417,
+            "kl": 0.019649156490526065,
             "top1": 97.53968253968253,
-            "ppl_increase": 2.710288665711147,
+            "ppl_increase": 2.682369490345038,
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 0.07662983385907007,
-            "top1": 97.24069967972407,
-            "ppl_increase": 7.094373986850933,
+            "kl": 0.05750059505398175,
+            "top1": 98.8420793298842,
+            "ppl_increase": 5.5106290040598305,
             "tokens": 4059
           },
           "text": {
-            "kl": 0.01737391592865986,
+            "kl": 0.017370747742803977,
             "top1": 95.166015625,
-            "ppl_increase": 0.7528388977740885,
+            "ppl_increase": 0.7518555267783888,
             "tokens": 2048
           }
         },
         "codec_cpu_seconds": {
-          "encode": 143.21188400000005,
-          "decode": 61.230556
+          "encode": 142.862137,
+          "decode": 61.30526999999998
         },
         "payload_bytes": 102077879,
         "original_bytes": 3761278976
@@ -180,27 +180,27 @@
         "failed": null,
         "per_task": {
           "gsm8k": {
-            "kl": 0.04422786831878499,
+            "kl": 0.04421062534227885,
             "top1": 96.46825396825398,
-            "ppl_increase": 6.917912649120295,
+            "ppl_increase": 6.917278090520584,
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 0.8006622978524764,
-            "top1": 81.54717910815472,
-            "ppl_increase": 126.03966182982553,
+            "kl": 0.6129094625202743,
+            "top1": 86.91796008869179,
+            "ppl_increase": 84.23364026744412,
             "tokens": 4059
           },
           "text": {
-            "kl": 0.0496737073526278,
-            "top1": 90.673828125,
-            "ppl_increase": 2.8925283146572944,
+            "kl": 0.049685394908596164,
+            "top1": 90.625,
+            "ppl_increase": 2.8734410578011627,
             "tokens": 2048
           }
         },
         "codec_cpu_seconds": {
-          "encode": 73.837368,
-          "decode": 43.218799000000004
+          "encode": 74.10167100000001,
+          "decode": 43.34664600000001
         },
         "payload_bytes": 219645700,
         "original_bytes": 3761278976
@@ -209,27 +209,27 @@
         "failed": null,
         "per_task": {
           "gsm8k": {
-            "kl": 0.05634212087584581,
+            "kl": 0.05632766371163422,
             "top1": 96.34920634920636,
-            "ppl_increase": 10.398445824182613,
+            "ppl_increase": 10.396818557213239,
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 2.9345353329102193,
-            "top1": 16.974624291697463,
-            "ppl_increase": 1814.8423141060064,
+            "kl": 2.651658417702792,
+            "top1": 22.14831239221483,
+            "ppl_increase": 1317.0178589571224,
             "tokens": 4059
           },
           "text": {
-            "kl": 0.13334841118560425,
+            "kl": 0.13317812260896988,
             "top1": 85.888671875,
-            "ppl_increase": 9.64650505778717,
+            "ppl_increase": 9.640358429287454,
             "tokens": 2048
           }
         },
         "codec_cpu_seconds": {
-          "encode": 73.837368,
-          "decode": 37.53755299999999
+          "encode": 74.10167100000001,
+          "decode": 37.46957599999998
         },
         "payload_bytes": 109595225,
         "original_bytes": 3761278976
@@ -248,9 +248,9 @@
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 2.997377346803837,
-            "top1": 13.67331855136733,
-            "ppl_increase": 1934.9881207757467,
+            "kl": 2.8991393428912775,
+            "top1": 14.14141414141414,
+            "ppl_increase": 1714.8774663788204,
             "tokens": 4059
           },
           "text": {
@@ -261,8 +261,8 @@
           }
         },
         "codec_cpu_seconds": {
-          "encode": 31.543513999999984,
-          "decode": 27.239773999999986
+          "encode": 31.64773799999999,
+          "decode": 27.294338000000003
         },
         "payload_bytes": 672,
         "original_bytes": 3761278976
@@ -277,9 +277,9 @@
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 2.997377346803837,
-            "top1": 13.67331855136733,
-            "ppl_increase": 1934.9881207757467,
+            "kl": 2.8991393428912775,
+            "top1": 14.14141414141414,
+            "ppl_increase": 1714.8774663788204,
             "tokens": 4059
           },
           "text": {
@@ -290,8 +290,8 @@
           }
         },
         "codec_cpu_seconds": {
-          "encode": 31.543513999999984,
-          "decode": 26.866747999999987
+          "encode": 31.64773799999999,
+          "decode": 27.029245999999993
         },
         "payload_bytes": 672,
         "original_bytes": 3761278976

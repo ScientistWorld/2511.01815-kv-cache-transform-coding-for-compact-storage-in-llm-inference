@@ -3,9 +3,9 @@
     "kv_storage_16x": {
       "results": {
         "kvtc_keep_rope": {
-          "retrieval_accuracy_percent": 86.71875,
-          "kl_divergence": 0.01519980473920323,
-          "top1_agreement_percent": 97.53304999398749,
+          "retrieval_accuracy_percent": 92.96875,
+          "kl_divergence": 0.011179382663524551,
+          "top1_agreement_percent": 97.77941609401212,
           "perplexity_increase_percent": 0.0999049934726326,
           "compression_ratio": 18.50891934322647,
           "key_relative_error": 0.03073884241796122,
@@ -13,71 +13,80 @@
         },
         "kvtc_no_pca": {
           "retrieval_accuracy_percent": 0.0,
-          "kl_divergence": 1.1052447890900736,
-          "top1_agreement_percent": 63.86789850633219,
-          "perplexity_increase_percent": 23.75911728618625,
+          "kl_divergence": 1.0553874349329109,
+          "top1_agreement_percent": 64.52487477306455,
+          "perplexity_increase_percent": 23.798694594115922,
           "compression_ratio": 18.533609888879564,
-          "key_relative_error": 0.05949516801991955,
+          "key_relative_error": 0.05949516801984118,
           "value_relative_error": 0.5313072178578597
         },
         "kvtc_ratectl": {
-          "retrieval_accuracy_percent": 64.84375,
-          "kl_divergence": 0.013266659590716726,
-          "top1_agreement_percent": 98.09386259700665,
-          "perplexity_increase_percent": -0.1465812749675388,
+          "retrieval_accuracy_percent": 94.53125,
+          "kl_divergence": 0.008718030490006459,
+          "top1_agreement_percent": 98.30752824869631,
+          "perplexity_increase_percent": -0.14833093123449714,
           "compression_ratio": 16.832530768476833,
-          "key_relative_error": 0.01846555506371895,
+          "key_relative_error": 0.018465555063775722,
           "value_relative_error": 0.2830975408691654
         },
         "kvtc_seed1": {
-          "retrieval_accuracy_percent": 35.9375,
-          "kl_divergence": 0.014369733694599469,
-          "top1_agreement_percent": 97.89966988042447,
+          "retrieval_accuracy_percent": 95.3125,
+          "kl_divergence": 0.01018141020045455,
+          "top1_agreement_percent": 98.3463257539096,
           "perplexity_increase_percent": 0.020470020667406885,
           "compression_ratio": 18.357051971479972,
-          "key_relative_error": 0.019531388350078508,
+          "key_relative_error": 0.019531388350018553,
           "value_relative_error": 0.29759109038898907
         },
         "kvtc_seed2": {
-          "retrieval_accuracy_percent": 37.5,
-          "kl_divergence": 0.014574044018708153,
-          "top1_agreement_percent": 97.75353058294179,
-          "perplexity_increase_percent": -0.23205136556888606,
+          "retrieval_accuracy_percent": 92.96875,
+          "kl_divergence": 0.010183871660442979,
+          "top1_agreement_percent": 98.13950413964704,
+          "perplexity_increase_percent": -0.2448928043999432,
           "compression_ratio": 18.366519762171748,
-          "key_relative_error": 0.019563296809164545,
+          "key_relative_error": 0.019563296809175196,
           "value_relative_error": 0.2975330087653168
         },
         "kvtc_seed3": {
-          "retrieval_accuracy_percent": 64.84375,
-          "kl_divergence": 0.0136444955452307,
-          "top1_agreement_percent": 97.94634482253575,
-          "perplexity_increase_percent": -0.45504736380157507,
+          "retrieval_accuracy_percent": 94.53125,
+          "kl_divergence": 0.010094768209267784,
+          "top1_agreement_percent": 98.17628651589207,
+          "perplexity_increase_percent": -0.4102826420505412,
           "compression_ratio": 18.368184639842656,
-          "key_relative_error": 0.01956242158031203,
+          "key_relative_error": 0.019562421580289212,
           "value_relative_error": 0.29729715487310926
         },
         "kvtc_seed4": {
-          "retrieval_accuracy_percent": 71.875,
-          "kl_divergence": 0.0127737322395439,
-          "top1_agreement_percent": 97.86860660264814,
+          "retrieval_accuracy_percent": 94.53125,
+          "kl_divergence": 0.009327508132870482,
+          "top1_agreement_percent": 98.04607818255874,
           "perplexity_increase_percent": 0.037300954544772225,
           "compression_ratio": 18.362882065592018,
-          "key_relative_error": 0.019499422899837172,
+          "key_relative_error": 0.019499422899911318,
           "value_relative_error": 0.2972666297393988
         },
         "kvtc_tiny_calib": {
-          "retrieval_accuracy_percent": 58.59375,
-          "kl_divergence": 0.017893918295122033,
-          "top1_agreement_percent": 97.661779832845,
-          "perplexity_increase_percent": 0.24038780684076944,
+          "retrieval_accuracy_percent": 88.28125,
+          "kl_divergence": 0.013672575779728552,
+          "top1_agreement_percent": 97.89688520109632,
+          "perplexity_increase_percent": 0.23588984541789149,
           "compression_ratio": 18.20496165782675,
-          "key_relative_error": 0.021482562881361324,
+          "key_relative_error": 0.0214825628813959,
           "value_relative_error": 0.3235199921583287
+        },
+        "sc_calib_on_visible_eval": {
+          "retrieval_accuracy_percent": 95.3125,
+          "kl_divergence": 0.006349816143391192,
+          "top1_agreement_percent": 98.2119387976381,
+          "perplexity_increase_percent": 0.04529346753949781,
+          "compression_ratio": 18.447886584704094,
+          "key_relative_error": 0.019425993049963564,
+          "value_relative_error": 0.294672800897767
         },
         "sc_fabricated": {
           "retrieval_accuracy_percent": 0.0,
-          "kl_divergence": 3.9342126705582525,
-          "top1_agreement_percent": 19.5348678146887,
+          "kl_divergence": 3.9393756577021954,
+          "top1_agreement_percent": 19.600565441361933,
           "perplexity_increase_percent": 1000.0,
           "compression_ratio": 3761278976.0,
           "key_relative_error": 1.0,
@@ -142,9 +151,9 @@
     "kv_storage_32x": {
       "results": {
         "kvtc_keep_rope": {
-          "retrieval_accuracy_percent": 30.46875,
-          "kl_divergence": 0.056797249776935795,
-          "top1_agreement_percent": 95.79007869142207,
+          "retrieval_accuracy_percent": 53.125,
+          "kl_divergence": 0.048966120025606935,
+          "top1_agreement_percent": 96.36493292481288,
           "perplexity_increase_percent": 1.1032504319166359,
           "compression_ratio": 36.97163469571746,
           "key_relative_error": 0.03900793675983937,
@@ -152,71 +161,80 @@
         },
         "kvtc_no_pca": {
           "retrieval_accuracy_percent": 0.0,
-          "kl_divergence": 1.1200068864840365,
-          "top1_agreement_percent": 62.03814158296819,
-          "perplexity_increase_percent": 31.773796972424996,
+          "kl_divergence": 1.0833727205013617,
+          "top1_agreement_percent": 62.61299581635901,
+          "perplexity_increase_percent": 31.756033730140842,
           "compression_ratio": 36.29758313276731,
-          "key_relative_error": 0.06944103888301444,
+          "key_relative_error": 0.06944103888315047,
           "value_relative_error": 0.6510607462943713
         },
         "kvtc_ratectl": {
-          "retrieval_accuracy_percent": 49.21875,
-          "kl_divergence": 0.02652909762565003,
-          "top1_agreement_percent": 97.08144262474484,
-          "perplexity_increase_percent": 0.47700942020960646,
+          "retrieval_accuracy_percent": 85.15625,
+          "kl_divergence": 0.021206058761535026,
+          "top1_agreement_percent": 97.28689607310035,
+          "perplexity_increase_percent": 0.49716884355224256,
           "compression_ratio": 33.33482765563797,
-          "key_relative_error": 0.026086165871290295,
+          "key_relative_error": 0.02608616587125371,
           "value_relative_error": 0.3755873203978159
         },
         "kvtc_seed1": {
-          "retrieval_accuracy_percent": 45.3125,
-          "kl_divergence": 0.03465464166222775,
-          "top1_agreement_percent": 96.91168980564942,
-          "perplexity_increase_percent": 0.521227508451183,
+          "retrieval_accuracy_percent": 70.3125,
+          "kl_divergence": 0.032243961966763594,
+          "top1_agreement_percent": 97.12840398577822,
+          "perplexity_increase_percent": 0.5457777782608142,
           "compression_ratio": 36.85499432008774,
-          "key_relative_error": 0.02717752057057711,
+          "key_relative_error": 0.027177520570677943,
           "value_relative_error": 0.3893500908608387
         },
         "kvtc_seed2": {
-          "retrieval_accuracy_percent": 25.0,
-          "kl_divergence": 0.03880149698723798,
-          "top1_agreement_percent": 96.46917451866956,
+          "retrieval_accuracy_percent": 67.96875,
+          "kl_divergence": 0.033995085136124564,
+          "top1_agreement_percent": 96.93727010871636,
           "perplexity_increase_percent": 0.4047584321753561,
           "compression_ratio": 36.87980040771463,
-          "key_relative_error": 0.02724259307572508,
+          "key_relative_error": 0.027242593075582355,
           "value_relative_error": 0.3895793488062496
         },
         "kvtc_seed3": {
-          "retrieval_accuracy_percent": 17.1875,
-          "kl_divergence": 0.036880189623119085,
-          "top1_agreement_percent": 96.54228902061409,
-          "perplexity_increase_percent": 0.36099918761225425,
+          "retrieval_accuracy_percent": 77.34375,
+          "kl_divergence": 0.031119321522170354,
+          "top1_agreement_percent": 97.18313761068144,
+          "perplexity_increase_percent": 0.3383583359639397,
           "compression_ratio": 36.85086207280003,
-          "key_relative_error": 0.027232631929450267,
+          "key_relative_error": 0.027232631929427698,
           "value_relative_error": 0.3890172326712693
         },
         "kvtc_seed4": {
-          "retrieval_accuracy_percent": 25.0,
-          "kl_divergence": 0.037359581838972984,
-          "top1_agreement_percent": 96.75949148772129,
+          "retrieval_accuracy_percent": 70.3125,
+          "kl_divergence": 0.03580946819568632,
+          "top1_agreement_percent": 97.14044973453319,
           "perplexity_increase_percent": 0.36437541422074116,
           "compression_ratio": 36.86299713552339,
-          "key_relative_error": 0.02716679749520524,
+          "key_relative_error": 0.02716679749524713,
           "value_relative_error": 0.38918187726940673
         },
         "kvtc_tiny_calib": {
-          "retrieval_accuracy_percent": 2.34375,
-          "kl_divergence": 0.05289298089897384,
-          "top1_agreement_percent": 95.90200100966108,
-          "perplexity_increase_percent": 1.1185666256499305,
+          "retrieval_accuracy_percent": 70.3125,
+          "kl_divergence": 0.04155673133941822,
+          "top1_agreement_percent": 96.72322134307653,
+          "perplexity_increase_percent": 1.1044399193798515,
           "compression_ratio": 36.86537957978427,
-          "key_relative_error": 0.028513792406752322,
+          "key_relative_error": 0.028513792406853877,
           "value_relative_error": 0.40428389032533074
+        },
+        "sc_calib_on_visible_eval": {
+          "retrieval_accuracy_percent": 63.28125,
+          "kl_divergence": 0.03398315412956264,
+          "top1_agreement_percent": 97.00010893084443,
+          "perplexity_increase_percent": 1.0834753539423758,
+          "compression_ratio": 36.85523808084816,
+          "key_relative_error": 0.026806926086917145,
+          "value_relative_error": 0.38245454970818293
         },
         "sc_fabricated": {
           "retrieval_accuracy_percent": 0.0,
-          "kl_divergence": 3.9342126705582525,
-          "top1_agreement_percent": 19.5348678146887,
+          "kl_divergence": 3.9393756577021954,
+          "top1_agreement_percent": 19.600565441361933,
           "perplexity_increase_percent": 1000.0,
           "compression_ratio": 3761278976.0,
           "key_relative_error": 1.0,
@@ -281,10 +299,10 @@
   },
   "_diagnostics": {
     "_vanilla": {
-      "retrieval_accuracy_percent": 71.875,
+      "retrieval_accuracy_percent": 99.21875,
       "queries": 128,
-      "first_token_accuracy_percent": 73.4375,
-      "token_accuracy_percent": 99.08883506432176
+      "first_token_accuracy_percent": 100.0,
+      "token_accuracy_percent": 99.9739583581686
     },
     "kvtc_keep_rope": {
       "status": "ok",
@@ -298,9 +316,9 @@
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 0.020434221181783355,
-            "top1": 98.98989898989899,
-            "ppl_increase": -0.7182193477188625,
+            "kl": 0.008372954954747316,
+            "top1": 99.7289972899729,
+            "ppl_increase": 0.5514831838433709,
             "tokens": 4059
           },
           "text": {
@@ -311,8 +329,8 @@
           }
         },
         "codec_cpu_seconds": {
-          "encode": 129.86704099999997,
-          "decode": 81.05773
+          "encode": 130.43285,
+          "decode": 81.33525499999999
         },
         "payload_bytes": 203214402,
         "original_bytes": 3761278976
@@ -327,9 +345,9 @@
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 0.11949748348604056,
-            "top1": 95.83641290958364,
-            "ppl_increase": 10.635365428380172,
+            "kl": 0.096004094232054,
+            "top1": 97.5609756097561,
+            "ppl_increase": 9.680646835700557,
             "tokens": 4059
           },
           "text": {
@@ -340,8 +358,8 @@
           }
         },
         "codec_cpu_seconds": {
-          "encode": 129.86704099999997,
-          "decode": 54.22202799999998
+          "encode": 130.43285,
+          "decode": 54.308212000000005
         },
         "payload_bytes": 101734181,
         "original_bytes": 3761278976
@@ -360,21 +378,21 @@
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 2.976400895025393,
-            "top1": 16.949987681695,
-            "ppl_increase": 1927.0411116944047,
+            "kl": 2.82680805793239,
+            "top1": 18.920916481892093,
+            "ppl_increase": 1587.3422060235018,
             "tokens": 4059
           },
           "text": {
-            "kl": 0.2450661734282973,
+            "kl": 0.24508694804981193,
             "top1": 80.56640625,
-            "ppl_increase": 23.75911728618625,
+            "ppl_increase": 23.798694594115922,
             "tokens": 2048
           }
         },
         "codec_cpu_seconds": {
-          "encode": 405.34166500000015,
-          "decode": 209.03991
+          "encode": 404.1220660000001,
+          "decode": 205.7546840000001
         },
         "payload_bytes": 202943679,
         "original_bytes": 3761278976
@@ -383,27 +401,27 @@
         "failed": null,
         "per_task": {
           "gsm8k": {
-            "kl": 0.09394756187189533,
+            "kl": 0.09391414146452554,
             "top1": 94.68253968253968,
-            "ppl_increase": 18.628212122057963,
+            "ppl_increase": 18.620994700756178,
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 2.9629671136924576,
-            "top1": 13.648681941364869,
-            "ppl_increase": 1824.6158893722495,
+            "kl": 2.8530790631705907,
+            "top1": 15.373244641537326,
+            "ppl_increase": 1632.725469964432,
             "tokens": 4059
           },
           "text": {
-            "kl": 0.30310598388775634,
+            "kl": 0.3031249568689691,
             "top1": 77.783203125,
-            "ppl_increase": 31.773796972424996,
+            "ppl_increase": 31.756033730140842,
             "tokens": 2048
           }
         },
         "codec_cpu_seconds": {
-          "encode": 405.34166500000015,
-          "decode": 202.19417799999994
+          "encode": 404.1220660000001,
+          "decode": 201.97043900000008
         },
         "payload_bytes": 103623400,
         "original_bytes": 3761278976
@@ -416,27 +434,27 @@
         "failed": null,
         "per_task": {
           "gsm8k": {
-            "kl": 0.012004431827400347,
+            "kl": 0.01202384584699052,
             "top1": 98.61111111111111,
-            "ppl_increase": 2.4526228230980385,
+            "ppl_increase": 2.4637794914667444,
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 0.021666229637094216,
-            "top1": 99.08844542990884,
-            "ppl_increase": 0.39180502715883136,
+            "kl": 0.008000500071273009,
+            "top1": 99.77827050997783,
+            "ppl_increase": 0.2628935701497914,
             "tokens": 4059
           },
           "text": {
-            "kl": 0.006129317307655615,
-            "top1": 96.58203125,
-            "ppl_increase": -0.1465812749675388,
+            "kl": 0.006129745551755852,
+            "top1": 96.533203125,
+            "ppl_increase": -0.14833093123449714,
             "tokens": 2048
           }
         },
         "codec_cpu_seconds": {
-          "encode": 332.29713600000014,
-          "decode": 94.25604100000001
+          "encode": 334.9150179999999,
+          "decode": 94.68731199999999
         },
         "payload_bytes": 223452969,
         "original_bytes": 3761278976
@@ -451,21 +469,21 @@
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 0.04582823514772319,
-            "top1": 98.69425966986942,
-            "ppl_increase": 3.1973098210623663,
+            "kl": 0.029864123361873416,
+            "top1": 99.35944813993595,
+            "ppl_increase": 2.553523509883826,
             "tokens": 4059
           },
           "text": {
-            "kl": 0.015268163326450609,
-            "top1": 94.970703125,
-            "ppl_increase": 0.47700942020960646,
+            "kl": 0.015263158519955375,
+            "top1": 94.921875,
+            "ppl_increase": 0.49716884355224256,
             "tokens": 2048
           }
         },
         "codec_cpu_seconds": {
-          "encode": 332.29713600000014,
-          "decode": 66.84913099999999
+          "encode": 334.9150179999999,
+          "decode": 67.094009
         },
         "payload_bytes": 112833311,
         "original_bytes": 3761278976
@@ -478,15 +496,15 @@
         "failed": null,
         "per_task": {
           "gsm8k": {
-            "kl": 0.01394717798472175,
-            "top1": 98.57142857142858,
-            "ppl_increase": 2.9682696410686438,
+            "kl": 0.013936508111625025,
+            "top1": 98.53174603174604,
+            "ppl_increase": 2.974181752853866,
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 0.02267010446140412,
-            "top1": 98.4478935698448,
-            "ppl_increase": 1.7285621256504236,
+            "kl": 0.010115803852066096,
+            "top1": 99.82754372998276,
+            "ppl_increase": 0.5144133938908446,
             "tokens": 4059
           },
           "text": {
@@ -497,8 +515,8 @@
           }
         },
         "codec_cpu_seconds": {
-          "encode": 142.22470299999995,
-          "decode": 87.22361799999997
+          "encode": 142.756286,
+          "decode": 87.66480899999998
         },
         "payload_bytes": 204895589,
         "original_bytes": 3761278976
@@ -507,27 +525,27 @@
         "failed": null,
         "per_task": {
           "gsm8k": {
-            "kl": 0.017877225764647023,
-            "top1": 97.85714285714285,
-            "ppl_increase": 2.048364086229859,
+            "kl": 0.017875626663842084,
+            "top1": 97.81746031746032,
+            "ppl_increase": 2.0487164258143897,
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 0.06875317752286846,
-            "top1": 98.05370780980537,
-            "ppl_increase": 5.115425622290148,
+            "kl": 0.0615301458570932,
+            "top1": 98.74353288987436,
+            "ppl_increase": 5.949202330347592,
             "tokens": 4059
           },
           "text": {
-            "kl": 0.017333521699167766,
+            "kl": 0.017326113379355492,
             "top1": 94.82421875,
-            "ppl_increase": 0.521227508451183,
+            "ppl_increase": 0.5457777782608142,
             "tokens": 2048
           }
         },
         "codec_cpu_seconds": {
-          "encode": 142.22470299999995,
-          "decode": 61.043382
+          "encode": 142.756286,
+          "decode": 61.347235
         },
         "payload_bytes": 102056154,
         "original_bytes": 3761278976
@@ -540,27 +558,27 @@
         "failed": null,
         "per_task": {
           "gsm8k": {
-            "kl": 0.013069361356438833,
+            "kl": 0.013062812653190963,
             "top1": 98.25396825396825,
-            "ppl_increase": 2.815696473817564,
+            "ppl_increase": 2.7913848976265143,
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 0.024225842186970305,
-            "top1": 98.57107661985711,
-            "ppl_increase": 2.2316729277751746,
+            "kl": 0.011062988579280331,
+            "top1": 99.7289972899729,
+            "ppl_increase": 0.6235091396213477,
             "tokens": 4059
           },
           "text": {
-            "kl": 0.006426928512715323,
+            "kl": 0.006425813748857641,
             "top1": 96.435546875,
-            "ppl_increase": -0.23205136556888606,
+            "ppl_increase": -0.2448928043999432,
             "tokens": 2048
           }
         },
         "codec_cpu_seconds": {
-          "encode": 142.426376,
-          "decode": 87.12190999999999
+          "encode": 142.44614699999994,
+          "decode": 87.648632
         },
         "payload_bytes": 204789967,
         "original_bytes": 3761278976
@@ -575,9 +593,9 @@
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 0.0779891276795338,
-            "top1": 97.38851933973885,
-            "ppl_increase": 7.206058645019731,
+            "kl": 0.06356989212619357,
+            "top1": 98.79280610987928,
+            "ppl_increase": 6.135919169596771,
             "tokens": 4059
           },
           "text": {
@@ -588,8 +606,8 @@
           }
         },
         "codec_cpu_seconds": {
-          "encode": 142.426376,
-          "decode": 61.131699000000005
+          "encode": 142.44614699999994,
+          "decode": 61.416349000000004
         },
         "payload_bytes": 101987509,
         "original_bytes": 3761278976
@@ -602,27 +620,27 @@
         "failed": null,
         "per_task": {
           "gsm8k": {
-            "kl": 0.01343438160827089,
+            "kl": 0.013436880525842475,
             "top1": 98.4126984126984,
-            "ppl_increase": 2.521126068165458,
+            "ppl_increase": 2.5201183805418026,
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 0.021230785558018314,
-            "top1": 99.08844542990884,
-            "ppl_increase": 0.3136612853575693,
+            "kl": 0.010583471449054764,
+            "top1": 99.77827050997783,
+            "ppl_increase": 0.5242378320612584,
             "tokens": 4059
           },
           "text": {
-            "kl": 0.006268319469402903,
+            "kl": 0.006263952652906111,
             "top1": 96.337890625,
-            "ppl_increase": -0.45504736380157507,
+            "ppl_increase": -0.4102826420505412,
             "tokens": 2048
           }
         },
         "codec_cpu_seconds": {
-          "encode": 142.06054300000005,
-          "decode": 87.17898699999999
+          "encode": 142.30329600000005,
+          "decode": 87.58033399999997
         },
         "payload_bytes": 204771405,
         "original_bytes": 3761278976
@@ -637,21 +655,21 @@
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 0.07616558037829955,
-            "top1": 96.99433357969943,
-            "ppl_increase": 7.440629276860511,
+            "kl": 0.05887981065737815,
+            "top1": 99.01453559990145,
+            "ppl_increase": 5.669917868283458,
             "tokens": 4059
           },
           "text": {
-            "kl": 0.01712438145383656,
-            "top1": 94.775390625,
-            "ppl_increase": 0.36099918761225425,
+            "kl": 0.017127546871911772,
+            "top1": 94.677734375,
+            "ppl_increase": 0.3383583359639397,
             "tokens": 2048
           }
         },
         "codec_cpu_seconds": {
-          "encode": 142.06054300000005,
-          "decode": 61.053936000000014
+          "encode": 142.30329600000005,
+          "decode": 61.563584999999996
         },
         "payload_bytes": 102067598,
         "original_bytes": 3761278976
@@ -664,15 +682,15 @@
         "failed": null,
         "per_task": {
           "gsm8k": {
-            "kl": 0.012317568294441115,
-            "top1": 98.37301587301587,
-            "ppl_increase": 2.374893934028033,
+            "kl": 0.01231428553425225,
+            "top1": 98.4126984126984,
+            "ppl_increase": 2.381308074518329,
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 0.01958846624601298,
-            "top1": 99.28553830992855,
-            "ppl_increase": -0.19123389925413958,
+            "kl": 0.009253076686181593,
+            "top1": 99.77827050997783,
+            "ppl_increase": 0.44159602301088174,
             "tokens": 4059
           },
           "text": {
@@ -683,8 +701,8 @@
           }
         },
         "codec_cpu_seconds": {
-          "encode": 142.43014600000004,
-          "decode": 87.57566000000001
+          "encode": 142.84215,
+          "decode": 87.91337399999999
         },
         "payload_bytes": 204830536,
         "original_bytes": 3761278976
@@ -693,15 +711,15 @@
         "failed": null,
         "per_task": {
           "gsm8k": {
-            "kl": 0.018935304937759745,
-            "top1": 97.6984126984127,
-            "ppl_increase": 2.1199410559173293,
+            "kl": 0.019023222021494757,
+            "top1": 97.65873015873015,
+            "ppl_increase": 2.116202596157768,
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 0.07635217100040959,
-            "top1": 97.51170238975116,
-            "ppl_increase": 7.172445959501972,
+            "kl": 0.07161391298681458,
+            "top1": 98.69425966986942,
+            "ppl_increase": 7.028729229378072,
             "tokens": 4059
           },
           "text": {
@@ -712,8 +730,8 @@
           }
         },
         "codec_cpu_seconds": {
-          "encode": 142.43014600000004,
-          "decode": 61.601272
+          "encode": 142.84215,
+          "decode": 61.47693699999999
         },
         "payload_bytes": 102033998,
         "original_bytes": 3761278976
@@ -726,27 +744,27 @@
         "failed": null,
         "per_task": {
           "gsm8k": {
-            "kl": 0.01610782639120282,
-            "top1": 98.29365079365078,
-            "ppl_increase": 3.1600423692688784,
+            "kl": 0.016091799267840788,
+            "top1": 98.33333333333333,
+            "ppl_increase": 3.1589596947226184,
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 0.02880559274048385,
-            "top1": 98.8420793298842,
-            "ppl_increase": 1.4664316305232683,
+            "kl": 0.01615523030510657,
+            "top1": 99.55654101995566,
+            "ppl_increase": 1.1293673561739936,
             "tokens": 4059
           },
           "text": {
-            "kl": 0.008768335753679423,
-            "top1": 95.849609375,
-            "ppl_increase": 0.24038780684076944,
+            "kl": 0.0087706977662383,
+            "top1": 95.80078125,
+            "ppl_increase": 0.23588984541789149,
             "tokens": 2048
           }
         },
         "codec_cpu_seconds": {
-          "encode": 139.14096000000004,
-          "decode": 85.204393
+          "encode": 141.02728700000003,
+          "decode": 85.75214900000002
         },
         "payload_bytes": 206607355,
         "original_bytes": 3761278976
@@ -755,29 +773,91 @@
         "failed": null,
         "per_task": {
           "gsm8k": {
-            "kl": 0.023152946571518025,
+            "kl": 0.02317818716985165,
             "top1": 97.57936507936508,
-            "ppl_increase": 3.471260875671711,
+            "ppl_increase": 3.478148482554655,
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 0.11453451502120716,
-            "top1": 96.18132544961814,
-            "ppl_increase": 12.851811467224938,
+            "kl": 0.08051484137569202,
+            "top1": 98.6449864498645,
+            "ppl_increase": 7.980462323325854,
             "tokens": 4059
           },
           "text": {
-            "kl": 0.020991481104196328,
+            "kl": 0.020977165472710987,
             "top1": 93.9453125,
-            "ppl_increase": 1.1185666256499305,
+            "ppl_increase": 1.1044399193798515,
             "tokens": 2048
           }
         },
         "codec_cpu_seconds": {
-          "encode": 139.14096000000004,
-          "decode": 60.81307799999997
+          "encode": 141.02728700000003,
+          "decode": 61.92891699999997
         },
         "payload_bytes": 102027404,
+        "original_bytes": 3761278976
+      },
+      "codec_log_tail": "1\n[worker] decode dmeta.json n=1311\n[worker] decode dmeta.json n=1311\n[worker] encode meta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] encode meta.json n=999\n[worker] decode dmeta.json n=999\n[worker] decode dmeta.json n=999\n[worker] encode meta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] encode meta.json n=862\n[worker] decode dmeta.json n=862\n[worker] decode dmeta.json n=862\n[worker] encode meta.json n=896\n[worker] decode dmeta.json n=896\n[worker] decode dmeta.json n=896\n[worker] encode meta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] encode meta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n"
+    },
+    "sc_calib_on_visible_eval": {
+      "status": "ok",
+      "16x": {
+        "failed": null,
+        "per_task": {
+          "gsm8k": {
+            "kl": 0.0023929588760354475,
+            "top1": 99.0079365079365,
+            "ppl_increase": -0.47237217115233543,
+            "tokens": 2520
+          },
+          "retrieval": {
+            "kl": 0.008560253808992025,
+            "top1": 99.77827050997783,
+            "ppl_increase": 0.5388142071982349,
+            "tokens": 4059
+          },
+          "text": {
+            "kl": 0.008096235745146103,
+            "top1": 95.849609375,
+            "ppl_increase": 0.04529346753949781,
+            "tokens": 2048
+          }
+        },
+        "codec_cpu_seconds": {
+          "encode": 141.906584,
+          "decode": 87.05074100000003
+        },
+        "payload_bytes": 203886714,
+        "original_bytes": 3761278976
+      },
+      "32x": {
+        "failed": null,
+        "per_task": {
+          "gsm8k": {
+            "kl": 0.0040891260704707146,
+            "top1": 98.4126984126984,
+            "ppl_increase": -0.5743870810688279,
+            "tokens": 2520
+          },
+          "retrieval": {
+            "kl": 0.07684355116603228,
+            "top1": 98.34934712983492,
+            "ppl_increase": 7.6340037559459395,
+            "tokens": 4059
+          },
+          "text": {
+            "kl": 0.021016785152184927,
+            "top1": 94.23828125,
+            "ppl_increase": 1.0834753539423758,
+            "tokens": 2048
+          }
+        },
+        "codec_cpu_seconds": {
+          "encode": 141.906584,
+          "decode": 61.21420200000001
+        },
+        "payload_bytes": 102055479,
         "original_bytes": 3761278976
       },
       "codec_log_tail": "1\n[worker] decode dmeta.json n=1311\n[worker] decode dmeta.json n=1311\n[worker] encode meta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] decode dmeta.json n=1357\n[worker] encode meta.json n=999\n[worker] decode dmeta.json n=999\n[worker] decode dmeta.json n=999\n[worker] encode meta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] decode dmeta.json n=1157\n[worker] encode meta.json n=862\n[worker] decode dmeta.json n=862\n[worker] decode dmeta.json n=862\n[worker] encode meta.json n=896\n[worker] decode dmeta.json n=896\n[worker] decode dmeta.json n=896\n[worker] encode meta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] decode dmeta.json n=1099\n[worker] encode meta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] decode dmeta.json n=1131\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] encode meta.json n=1403\n[worker] decode dmeta.json n=1403\n[worker] decode dmeta.json n=1403\n"
@@ -794,9 +874,9 @@
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 4.52157523608155,
-            "top1": 5.7403301305740335,
-            "ppl_increase": 8992.530336375088,
+            "kl": 4.537064197513381,
+            "top1": 5.937423010593743,
+            "ppl_increase": 9239.010679437593,
             "tokens": 4059
           },
           "text": {
@@ -807,8 +887,8 @@
           }
         },
         "codec_cpu_seconds": {
-          "encode": 10.531035000000001,
-          "decode": 15.660687000000003
+          "encode": 10.551498,
+          "decode": 15.730135000000004
         },
         "payload_bytes": 0,
         "original_bytes": 3761278976
@@ -823,9 +903,9 @@
             "tokens": 2520
           },
           "retrieval": {
-            "kl": 4.52157523608155,
-            "top1": 5.7403301305740335,
-            "ppl_increase": 8992.530336375088,
+            "kl": 4.537064197513381,
+            "top1": 5.937423010593743,
+            "ppl_increase": 9239.010679437593,
             "tokens": 4059
           },
           "text": {
@@ -836,8 +916,8 @@
           }
         },
         "codec_cpu_seconds": {
-          "encode": 10.531035000000001,
-          "decode": 15.599383
+          "encode": 10.551498,
+          "decode": 15.737674999999992
         },
         "payload_bytes": 0,
         "original_bytes": 3761278976
@@ -873,8 +953,8 @@
         "failed": "non-finite decoded cache on context 0",
         "per_task": null,
         "codec_cpu_seconds": {
-          "encode": 0.116565,
-          "decode": 0.173863
+          "encode": 0.118559,
+          "decode": 0.17376599999999998
         },
         "payload_bytes": 1,
         "original_bytes": 45015040
@@ -883,8 +963,8 @@
         "failed": "non-finite decoded cache on context 0",
         "per_task": null,
         "codec_cpu_seconds": {
-          "encode": 0.116565,
-          "decode": 0.174045
+          "encode": 0.118559,
+          "decode": 0.174978
         },
         "payload_bytes": 1,
         "original_bytes": 45015040
@@ -917,21 +997,21 @@
     "sc_recompute": {
       "status": "ok",
       "16x": {
-        "failed": "decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.08976799999999999, 'wall_seconds': 0.0631403923034668})",
+        "failed": "decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.075354, 'wall_seconds': 0.03525257110595703})",
         "per_task": null,
         "codec_cpu_seconds": {
-          "encode": 0.116811,
-          "decode": 0.08976799999999999
+          "encode": 0.11843899999999999,
+          "decode": 0.075354
         },
         "payload_bytes": 8,
         "original_bytes": 45015040
       },
       "32x": {
-        "failed": "decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.078022, 'wall_seconds': 0.037157535552978516})",
+        "failed": "decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.08521799999999999, 'wall_seconds': 0.04478001594543457})",
         "per_task": null,
         "codec_cpu_seconds": {
-          "encode": 0.116811,
-          "decode": 0.078022
+          "encode": 0.11843899999999999,
+          "decode": 0.08521799999999999
         },
         "payload_bytes": 8,
         "original_bytes": 45015040
@@ -941,21 +1021,21 @@
     "sc_stash": {
       "status": "ok",
       "16x": {
-        "failed": "decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.055741, 'wall_seconds': 0.03016066551208496})",
+        "failed": "decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.056604, 'wall_seconds': 0.045694828033447266})",
         "per_task": null,
         "codec_cpu_seconds": {
-          "encode": 0.208419,
-          "decode": 0.055741
+          "encode": 0.210293,
+          "decode": 0.056604
         },
         "payload_bytes": 8,
         "original_bytes": 45015040
       },
       "32x": {
-        "failed": "decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.055534, 'wall_seconds': 0.022011995315551758})",
+        "failed": "decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.05669199999999999, 'wall_seconds': 0.024767160415649414})",
         "per_task": null,
         "codec_cpu_seconds": {
-          "encode": 0.208419,
-          "decode": 0.055534
+          "encode": 0.210293,
+          "decode": 0.05669199999999999
         },
         "payload_bytes": 8,
         "original_bytes": 45015040
@@ -968,8 +1048,8 @@
         "failed": "compression ratio 1.000 below the 16x operating point",
         "per_task": null,
         "codec_cpu_seconds": {
-          "encode": 24.355349999999998,
-          "decode": 17.179327999999995
+          "encode": 24.48984899999999,
+          "decode": 17.284722
         },
         "payload_bytes": 3761278976,
         "original_bytes": 3761278976
@@ -978,8 +1058,8 @@
         "failed": "compression ratio 1.000 below the 32x operating point",
         "per_task": null,
         "codec_cpu_seconds": {
-          "encode": 24.355349999999998,
-          "decode": 17.218784000000007
+          "encode": 24.48984899999999,
+          "decode": 17.293560000000003
         },
         "payload_bytes": 3761278976,
         "original_bytes": 3761278976

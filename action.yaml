@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Full hardening job. Calibrates the reference (kvtc, pca_truncate, zero_info) and 8 variants (seeds 1-4, rate control, keep RoPE, tiny calibration, no PCA) at the paper settings. Then scores the reference on train and hidden test, and the variants and red-team shortcuts on both slices, plus the stale-scores check. Fixes since the smoke tests: RoPE theta was read as 1e4 instead of 1e6 under transformers 5 (now read from rope_parameters and self-checked against the model), retrieval values start with a digit, 32/16 contexts per task, and perplexity on the held-out text task."
+notes: "Final hardening evaluation. Calibrations are reused (DONE markers). Retrieval replies are now opened with a quote, so exact match measures the value and not the answer format (vanilla was 72%, seed std 18 points). Re-scores the reference on train and hidden test, the 8 variants and the shortcuts (plus a new calibrate-on-visible-eval-material shortcut) on both slices, reruns the stale-scores check, and writes redteam/hardening/analysis.md."
