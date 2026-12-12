@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Verification run of the final evaluator (retry). The previous job stopped at the unsandboxed native-channel probe (torch.jit.trace internal assert, FileStore timeout) before any evaluation. The probe now uses torch.jit.script/save/load and cannot abort the job. Re-scores the reference (train + hidden test), all variants and shortcuts under the Landlock + audit-hook sandbox."
+notes: "Hardening complete (see HARDENING.md). Final check job 5576ff99-781: every red-team shortcut and the new native-code channel (closed by a Landlock OS sandbox plus a native-library ban) score as failed, with WORST in every metric. The rate-controlled better variant beats the reference by +2.85 rank, with paired KL -17%/-33% (4-5 seed spreads). The seed std of the rank is 0.50. Weaker variants rank below the reference. Reference kvtc on the hidden test: 16x KL 0.0104 and retrieval 94.5%; 32x KL 0.0316 and retrieval 70.3%. The paper's ordering is reproduced: kvtc > pca_truncate > kivi2bit (gated), and zero_info. Headroom bound is +14.7 rank. The score files come from reference runs only. reference.json holds the test values plus spreads, with the paper numbers under _ keys. run.sh reproduces the reference end to end, and validate.py --post-design passes."
