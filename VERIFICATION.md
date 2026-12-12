@@ -1,5 +1,20 @@
 # Verification Report
 
+## Iteration 11 (hardening): supersedes the sections below
+
+The sections below describe the earlier artifact-based gym, which iteration 11
+replaced. The current state:
+- `python validate.py --post-design` passes.
+- `scoring/scores_{train,test}.json` come from reference runs only (job
+  `5576ff99-781`).
+- Every red-team shortcut scores the worst value.
+- The paper's direction is reproduced under seed noise.
+
+See `HARDENING.md`.
+
+---
+
+
 ## Initial Assessment
 
 The workspace entered this final check with a previously claimed `core_claim_plus`, but the active repository state had been downgraded to `method_runs` after a method-fidelity audit. The implementation now includes RoPE-aware key handling and artifact-only scoring.

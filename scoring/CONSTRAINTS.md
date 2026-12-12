@@ -13,7 +13,9 @@ Hold these fixed. They are enforced by `eval/` or are part of the problem:
     charged per cache, but it is limited to 256 MiB and must not depend on the
     evaluated contexts.
 - **Execution.** Codecs run on the CPU in fresh processes, with 120 s of CPU
-  time per call, and may only read their own code and state. They must not use
+  time per call. They may only read their own code and state, and must be pure
+  Python on top of the installed packages: compiled libraries in codec
+  directories are rejected. They must not use
   the model at decode time, nor any other way of recomputing the cache from
   text. Storing a cache means storing its contents.
 - **Data.** Any calibration or fitting uses the provided corpora or other data

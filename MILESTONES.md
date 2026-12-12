@@ -48,5 +48,20 @@
 - KL remained below `1.9e-04` on train/test slices and `python validate.py --compare` plus `python validate.py --post-design` both passed after the rerun.
 - The active milestone is restored to `core_claim_plus`.
 
+### [2026-12-12] - core_claim_plus
+- Hardening (iteration 11). The hidden test now runs each codec (`load`/`encode`/`decode`) in a CPU-only sandbox: Python audit hooks plus Landlock. It counts payload bytes itself and scores model-output fidelity at fixed 16x and 32x storage operating points. The metrics are KL, retrieval exact match, top-1 agreement and text perplexity on held-out retrieval, GSM8K and text contexts. Every red-team shortcut now scores the worst value (see `HARDENING.md`).
+- Restored the paper's settings:
+  - 200K calibration positions from FineWeb + OpenR1-Math, with DP on the first 32K rows;
+  - exact full-rank PCA;
+  - the DP over {1,16,64,256,1024} x {None, int2, int4, fp8} with 16-bit shift and scale;
+  - DEFLATE;
+  - s = 4, w = 128;
+  - RoPE removal with the correct θ (a transformers-5 config bug had used 1e4).
+- Hidden test results for kvtc:
+  - 16x: 18.4x, KL 0.0104, retrieval 94.5% (99.2% uncompressed), top-1 98.1%.
+  - 32x: 36.8x, KL 0.0316, retrieval 70.3%, top-1 97.2%.
+  - It beats the paper's -DPQ ablation (retrieval 15.6% / 0%). KIVI-2bit cannot reach 16x.
+- Paper ablation directions hold under seed noise (rank std 0.50): keep-RoPE −4.4, tiny calibration −4.5, no PCA −707. A rate-controlled variant ranks +2.85.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

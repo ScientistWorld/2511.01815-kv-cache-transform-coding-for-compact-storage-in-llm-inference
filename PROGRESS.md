@@ -78,3 +78,18 @@
 - Paper: calibration uses 160K-200K tokens and large Llama/Mistral/Qwen reasoning models. Current job: short tracked prompts and Qwen2.5-1.5B-Instruct for a first runnable smoke test, because the goal of this turn is to verify the actual codec end-to-end before scaling.
 - Paper: keys are compressed before/without rotary positional distortion. Current code now removes RoPE from Hugging Face key-cache tensors before kvtc calibration/compression and reapplies RoPE before cache reuse; job `67727c44-d6f` validated the corrected path.
 - Paper: Table 2 reports downstream task averages over long-context Llama/Mistral/Qwen evaluations. Current scores use a compact next-token cache-fidelity proxy on a small prompt set; this keeps the storage/fidelity constraint measurable without rerunning the paper's full benchmark suite.
+
+## Iteration 11 (hardening): deviations from the paper after this iteration
+
+- **Calibration** now follows the paper: 50/50 FineWeb / OpenR1-Math documents
+  of 1K–4K tokens, 200K sampled positions, DP on the first 32K rows, and exact
+  full-rank PCA (p = 7168).
+- **Remaining scale-downs:**
+  - Qwen2.5-1.5B-Instruct instead of 8–12B models;
+  - contexts of about 1.4–1.7K tokens;
+  - the downstream suite is replaced by teacher-forced fidelity probes of the
+    same kinds (LITM-style retrieval, GSM8K 8-shot, held-out perplexity), at
+    the paper's 16x and 32x operating points.
+- **Codec:** keys have RoPE removed with the correct θ = 1e6. A transformers-5
+  config issue had silently used 1e4; calibration and the evaluator now
+  self-check this.

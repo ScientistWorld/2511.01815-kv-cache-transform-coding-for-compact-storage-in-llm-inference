@@ -1,22 +1,31 @@
-# Design Notes
+# Design Notes (current design; iteration 11 hardening)
 
-## Checked
+The earlier artifact-based design (method-written `metrics.json` with
+`per_prompt` rows) was removed. `redteam/REPORT.md` showed that any score could
+be fabricated under it. `HARDENING.md` gives the full rationale, numbers and
+remaining risks.
 
-- Read `eval/train/evaluate.py` and `eval/test/evaluate.py` side by side. The test script uses `eval/test`, writes `scoring/scores_test.json`, and checks against `scoring/scores_train.json` when present.
-- Checked for train/test cross-imports and hardcoded method defaults. The scripts enumerate `checkpoints/*/metrics.json` by default and the evaluators read method-written artifacts rather than importing `method/`.
-- Checked `scoring/reference.json` for paper-agreement metrics. The metrics measure compression and restored-cache fidelity, not closeness to published numbers.
-- Confirmed `scoring/scores_train.json` and `scoring/scores_test.json` are absent.
-- Ran `bash -n` on `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh`.
+- **Interface.**
+  - A codec entry is `checkpoints/<name>/codec.json` naming a module with
+    `load`, `encode` and `decode`.
+  - `eval/train` and `eval/test` are independent copies. They share no code
+    and never import `method/`.
+  - Each runs the codec in a sandboxed CPU child process:
+    `eval/*/codec_worker.py`, which uses audit hooks plus Landlock.
+- **Who controls what.** The evaluator fixes:
+  - the model, contexts, queries and seeds;
+  - the sink and window (4 / 128);
+  - the operating points (16x, 32x) and the byte accounting;
+  - the failure values and the test size (96 hidden and 48 visible contexts).
 
-## Changed
-
-- Recomputed slice-level `compression_ratio` from `original_bytes_16bit` and `compressed_bytes` instead of trusting the reported per-prompt ratio average.
-- Added `compression_accounting_error` to penalize artifacts whose reported compression ratios disagree with byte-derived ratios.
-- Added tail-risk metrics: `max_next_token_kl`, `min_top1_agreement_percent`, `max_key_relative_mse`, and `max_value_relative_mse`. These make it harder to optimize only mean fidelity while hiding a bad prompt.
-- Added required `description` fields for all metrics in `scoring/reference.json`.
-
-## Runtime Concerns For The Runner
-
-- The current produced artifacts have only four `per_prompt` rows, so each slice scores two rows. The added worst-case metrics help, but the split remains statistically small; if runtime allows, the next runner should regenerate metrics with more evaluation prompts before relying on train/test gaps.
-- `top1_agreement_percent` and `quality_retention_percent` saturated at 100% in the recorded reproduction. KL and reconstruction-error metrics are the main differentiators unless a future method changes the top token.
-- The split is artifact-based and lightweight, but it can only score rows the method already wrote. Future methods must keep writing `per_prompt` rows with byte counts and fidelity metrics for both train and test scoring to work.
+  The method only provides the codec and its state (256 MiB cap).
+- **Scoring.**
+  - The primary metric is KL, with coefficients KL −0.4, retrieval 0.3,
+    top-1 0.2 and perplexity −0.1.
+  - Spreads are the reference's seed std (5 seeds), stored in
+    `scoring/reference.json`.
+  - The paper's numbers are kept under `_paper_*` keys.
+- **Self-checks.**
+  - The RoPE parameters handed to codecs are verified against the model's
+    layer-0 `k_proj` output at evaluator start-up.
+  - The sandbox status per entry is recorded in `_diagnostics`.

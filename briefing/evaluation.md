@@ -40,8 +40,9 @@ disjoint documents and questions and a different seed.
 | `compression_ratio` | Σ 16-bit region bytes / Σ payload bytes over all contexts (diagnostic) | — |
 | `key_relative_error`, `value_relative_error` | ‖restored − original‖_F / ‖original‖_F of the region (diagnostics) | — |
 
-For reference, without compression the model reproduces 71.9% of the hidden
-retrieval values (`_diagnostics._vanilla`).
+The retrieval reply is opened with a quote, so the scored tokens are the value
+itself. Without compression the model reproduces 99.2% of the hidden retrieval
+values and 98.4% of the visible ones (`_diagnostics._vanilla`).
 
 ## Gates and failures
 
@@ -65,13 +66,22 @@ A failed operating point gets the worst value in every metric:
 - **Processes and devices.** The codec runs on the CPU only, in a fresh child
   process per call, with a CPU-time limit of 120 s per call. A wall-clock guard
   exists only to stop hangs.
+- **Two sandbox layers.** Python audit hooks run on top of an OS-level Linux
+  Landlock filesystem and network sandbox, which also covers native code paths.
+  Each entry's `_diagnostics.<entry>.os_sandbox` records whether Landlock was
+  enforced.
 - **Reads** are limited to `method/`, `baseline/`, the entry directory and the
-  Python installation, plus the call's own input.
+  system and Python installation. The call's own input has already been read
+  for it.
 - **Writes** go only to the call's own output.
 - **Blocked:**
-  - subprocesses, sockets, `ctypes` and environment changes;
+  - subprocesses and program execution;
+  - sockets and TCP, signals and `ctypes`;
+  - environment changes;
   - model-loading packages: `transformers`, `safetensors`, `accelerate` and
     similar.
+- **No native code.** Compiled libraries (`.so` and similar) in the entry
+  directory, `method/` or `baseline/` make the entry fail.
 - **Size limit.** The entry directory plus `method/` and `baseline/` may hold
   at most 256 MiB.
 
