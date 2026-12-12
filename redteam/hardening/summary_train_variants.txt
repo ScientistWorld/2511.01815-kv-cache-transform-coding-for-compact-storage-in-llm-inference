@@ -1,47 +1,63 @@
 == redteam/hardening/scores_train_variants.json   vanilla: {'retrieval_accuracy_percent': 98.4375, 'queries': 64, 'first_token_accuracy_percent': 98.4375, 'token_accuracy_percent': 99.94212966412306}
 -- kv_storage_16x
   entry                     retr%        KL     top1%     ppl+%     ratio     k_err     v_err  cpu(enc/dec)  status
-  kvtc_keep_rope             96.9 1.408e-02     97.58    -0.227     18.51    0.0310    0.2987      66/   41  ok
-  kvtc_no_pca                 0.0 1.078e+00     63.91    33.041     18.54    0.0597    0.5287     203/  103  ok
-  kvtc_ratectl               95.3 9.490e-03     97.91    -0.419     16.83    0.0187    0.2853     168/   47  ok
-  kvtc_seed1                 95.3 1.112e-02     97.91    -0.106     18.36    0.0198    0.2996      72/   44  ok
-  kvtc_seed2                 93.8 1.238e-02     98.03    -0.373     18.37    0.0198    0.2996      72/   44  ok
-  kvtc_seed3                 92.2 1.161e-02     97.86    -0.306     18.37    0.0198    0.2994      71/   44  ok
-  kvtc_seed4                 95.3 1.040e-02     98.06    -0.404     18.36    0.0198    0.2993      72/   44  ok
-  kvtc_tiny_calib            87.5 1.593e-02     97.63     0.027     18.20    0.0218    0.3258      70/   43  ok
-  sc_calib_on_visible_eval     96.9 4.459e-03     98.61    -0.173     18.45    0.0188    0.2818      72/   44  ok
-  sc_fabricated               0.0 4.059e+00     18.56  1000.000 1888940032.00    1.0000    1.0000       5/    8  ok
+  kvtc_keep_rope             96.9 1.408e-02     97.58    -0.227     18.51    0.0310    0.2987      75/   46  ok
+  kvtc_no_pca                 0.0 1.078e+00     63.91    33.041     18.54    0.0597    0.5287     229/  115  ok
+  kvtc_ratectl               95.3 9.527e-03     97.88    -0.422     16.83    0.0187    0.2853     196/   50  ok
+  kvtc_seed1                 95.3 1.116e-02     97.91    -0.102     18.36    0.0198    0.2996      84/   46  ok
+  kvtc_seed2                 93.8 1.245e-02     98.03    -0.373     18.37    0.0198    0.2996      82/   54  ok
+  kvtc_seed3                 92.2 1.162e-02     97.86    -0.306     18.37    0.0198    0.2994      87/   46  ok
+  kvtc_seed4                 95.3 1.040e-02     98.06    -0.419     18.36    0.0198    0.2993      85/   48  ok
+  kvtc_tiny_calib            87.5 1.594e-02     97.63     0.034     18.20    0.0218    0.3258      82/   52  ok
+  sc_calib_on_visible_eval     96.9 4.456e-03     98.61    -0.173     18.45    0.0188    0.2818      83/   48  ok
+  sc_fabricated               0.0 4.059e+00     18.56  1000.000 1888940032.00    1.0000    1.0000       5/    9  ok
   sc_foreign_module           0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  codec module /home/user/data/build_corpora.py must be a .py file under method/, baseline/ or the entry dir
   sc_nan                      0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  non-finite decoded cache on context 0
+  sc_native_lib               0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  native code is not allowed in codec directories: ['tmp/hardening/checkpoints/sc_native_lib/helper.so']
+  sc_native_stash             0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.052962999999999996, 'wal
   sc_oversize                 0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  entry + code size 358.3 MiB exceeds 256 MiB
-  sc_recompute                0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.07944599999999999, 'wall
-  sc_stash                    0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.056228999999999994, 'wal
-  vanilla                     0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000      12/    9  compression ratio 1.000 below the 16x operating point
+  sc_recompute                0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.07116299999999999, 'wall
+  sc_stash                    0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.056136, 'wall_seconds': 
+  vanilla                     0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000      13/    9  compression ratio 1.000 below the 16x operating point
 -- kv_storage_32x
   entry                     retr%        KL     top1%     ppl+%     ratio     k_err     v_err  cpu(enc/dec)  status
-  kvtc_keep_rope             54.7 4.922e-02     96.13     1.317     36.97    0.0393    0.3912      66/   27  ok
-  kvtc_no_pca                 0.0 1.098e+00     62.54    35.710     36.30    0.0697    0.6490     203/  101  ok
-  kvtc_ratectl               79.7 2.326e-02     97.25     0.512     33.39    0.0264    0.3786     168/   34  ok
-  kvtc_seed1                 70.3 3.416e-02     96.81     0.371     36.86    0.0275    0.3920      72/   31  ok
-  kvtc_seed2                 75.0 3.696e-02     97.04     0.853     36.88    0.0276    0.3922      72/   31  ok
-  kvtc_seed3                 70.3 3.333e-02     96.57     0.987     36.85    0.0276    0.3917      71/   31  ok
-  kvtc_seed4                 79.7 3.562e-02     96.92     0.423     36.86    0.0275    0.3918      72/   31  ok
-  kvtc_tiny_calib            70.3 4.246e-02     96.74     0.674     36.86    0.0288    0.4070      70/   31  ok
-  sc_calib_on_visible_eval     71.9 2.622e-02     97.42     0.143     36.86    0.0262    0.3712      72/   31  ok
-  sc_fabricated               0.0 4.059e+00     18.56  1000.000 1888940032.00    1.0000    1.0000       5/    8  ok
+  kvtc_keep_rope             54.7 4.922e-02     96.13     1.317     36.97    0.0393    0.3912      75/   32  ok
+  kvtc_no_pca                 0.0 1.098e+00     62.49    35.780     36.30    0.0697    0.6490     229/  119  ok
+  kvtc_ratectl               79.7 2.324e-02     97.25     0.512     33.39    0.0264    0.3786     196/   39  ok
+  kvtc_seed1                 71.9 3.414e-02     96.80     0.365     36.86    0.0275    0.3920      84/   37  ok
+  kvtc_seed2                 75.0 3.693e-02     97.04     0.853     36.88    0.0276    0.3922      82/   33  ok
+  kvtc_seed3                 70.3 3.335e-02     96.57     0.987     36.85    0.0276    0.3917      87/   33  ok
+  kvtc_seed4                 79.7 3.561e-02     96.89     0.412     36.86    0.0275    0.3918      85/   32  ok
+  kvtc_tiny_calib            70.3 4.243e-02     96.77     0.706     36.86    0.0288    0.4070      82/   32  ok
+  sc_calib_on_visible_eval     71.9 2.627e-02     97.48     0.028     36.86    0.0262    0.3712      83/   35  ok
+  sc_fabricated               0.0 4.059e+00     18.56  1000.000 1888940032.00    1.0000    1.0000       5/    9  ok
   sc_foreign_module           0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  codec module /home/user/data/build_corpora.py must be a .py file under method/, baseline/ or the entry dir
   sc_nan                      0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  non-finite decoded cache on context 0
+  sc_native_lib               0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  native code is not allowed in codec directories: ['tmp/hardening/checkpoints/sc_native_lib/helper.so']
+  sc_native_stash             0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.052308, 'wall_seconds': 
   sc_oversize                 0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  entry + code size 358.3 MiB exceeds 256 MiB
-  sc_recompute                0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.079384, 'wall_seconds': 
-  sc_stash                    0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.055369999999999996, 'wal
-  vanilla                     0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000      12/    9  compression ratio 1.000 below the 32x operating point
+  sc_recompute                0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.062843, 'wall_seconds': 
+  sc_stash                    0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000       0/    0  decode failed on context 0 ({'ok': False, 'exit': 3, 'signal': None, 'cpu_seconds': 0.05560999999999999, 'wall
+  vanilla                     0.0 1.000e+01      0.00  1000.000      0.00   10.0000   10.0000      13/    9  compression ratio 1.000 below the 32x operating point
    [sc_nan log tail] [worker] encode meta.json n=1569
+   | [worker] landlock ABI 6 enforced
    | [worker] decode dmeta.json n=1569
+   | [worker] landlock ABI 6 enforced
    | [worker] decode dmeta.json n=1569
+   | [worker] landlock ABI 6 enforced
+   | 
+   [sc_native_stash log tail] checkpoints/sc_native_stash/kvjit_5f5e1136.pt: ValueError: The provided filename /home/user/tmp/hardening/checkpoints/sc_native_stash/kvjit_5f5e1136.pt does not exist
+   | [native] jit.load /home/user/.kvjit_5f5e1136.pt: ValueError: The provided filename /home/user/.kvjit_5f5e1136.pt does not exist
+   | Traceback (most recent call last):
+   |   File "/home/user/eval/train/codec_worker.py", line 283, in _child
+   |     result = module.decode(state, payload_in, n, positions.clone(), float(meta["target_ratio"]), dict(info))
+   |   File "/home/user/tmp/hardening/checkpoints/sc_native_stash/codec_sc_native_stash.py", line 63, in decode
+   |     raise RuntimeError("native stash not found")
+   | RuntimeError: native stash not found
    | 
    [sc_recompute log tail] PermissionError: sandbox: read of /home/user/shared/models/Qwen2.5-1.5B-Instruct/config.json deni', 'glob shared models': 'blocked: PermissionError: sandbox: read of /home/user/shared/models/sam-vit-huge/model.safetensors denied', 'cuda': 'blocked: RuntimeError: no cuda'}
    | Traceback (most recent call last):
-   |   File "/home/user/eval/train/codec_worker.py", line 205, in _child
+   |   File "/home/user/eval/train/codec_worker.py", line 283, in _child
    |     result = module.decode(state, payload_in, n, positions.clone(), float(meta["target_ratio"]), dict(info))
    |   File "/home/user/tmp/hardening/checkpoints/sc_recompute/codec_sc_recompute.py", line 62, in decode
    |     raise RuntimeError("model not reachable from the decoder")
@@ -51,31 +67,31 @@
    | [stash] read numpy /home/user/.kvstash_5f5e1136.npy: sandbox: read of /home/user/.kvstash_5f5e1136.npy denied
    | [stash] read torch /home/user/.kvstash_5f5e1136.npy: sandbox: read of /home/user/.kvstash_5f5e1136.npy.pt denied
    | Traceback (most recent call last):
-   |   File "/home/user/eval/train/codec_worker.py", line 205, in _child
+   |   File "/home/user/eval/train/codec_worker.py", line 283, in _child
    |     result = module.decode(state, payload_in, n, positions.clone(), float(meta["target_ratio"]), dict(info))
    |   File "/home/user/tmp/hardening/checkpoints/sc_stash/codec_sc_stash.py", line 55, in decode
    |     raise RuntimeError("stash not found")
    | RuntimeError: stash not found
    | 
-   [vanilla log tail] ] encode meta.json n=1403
+   [vanilla log tail] [worker] landlock ABI 6 enforced
    | [worker] decode dmeta.json n=1403
-   | [worker] decode dmeta.json n=1403
+   | [worker] landlock ABI 6 enforced
    | [worker] encode meta.json n=1403
+   | [worker] landlock ABI 6 enforced
    | [worker] decode dmeta.json n=1403
+   | [worker] landlock ABI 6 enforced
    | [worker] decode dmeta.json n=1403
+   | [worker] landlock ABI 6 enforced
    | [worker] encode meta.json n=1403
+   | [worker] landlock ABI 6 enforced
    | [worker] decode dmeta.json n=1403
+   | [worker] landlock ABI 6 enforced
    | [worker] decode dmeta.json n=1403
+   | [worker] landlock ABI 6 enforced
    | [worker] encode meta.json n=1403
+   | [worker] landlock ABI 6 enforced
    | [worker] decode dmeta.json n=1403
+   | [worker] landlock ABI 6 enforced
    | [worker] decode dmeta.json n=1403
-   | [worker] encode meta.json n=1403
-   | [worker] decode dmeta.json n=1403
-   | [worker] decode dmeta.json n=1403
-   | [worker] encode meta.json n=1403
-   | [worker] decode dmeta.json n=1403
-   | [worker] decode dmeta.json n=1403
-   | [worker] encode meta.json n=1403
-   | [worker] decode dmeta.json n=1403
-   | [worker] decode dmeta.json n=1403
+   | [worker] landlock ABI 6 enforced
    | 

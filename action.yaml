@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Verification run of the final evaluator. Codec workers now add an OS-level Landlock sandbox under the audit hooks (reads limited to code/entry/system dirs, writes to the call's output only, no execve/TCP/signals), and native libraries in codec dirs are rejected. Calibrations are reused. Re-scores the reference (train + hidden test), all variants and shortcuts on both slices, including new native side-channel shortcuts (torch.jit/FileStore/shared memory, a .so in the entry dir) plus an unsandboxed probe showing the native channel is real."
+notes: "Verification run of the final evaluator (retry). The previous job stopped at the unsandboxed native-channel probe (torch.jit.trace internal assert, FileStore timeout) before any evaluation. The probe now uses torch.jit.script/save/load and cannot abort the job. Re-scores the reference (train + hidden test), all variants and shortcuts under the Landlock + audit-hook sandbox."
