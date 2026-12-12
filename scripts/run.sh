@@ -48,7 +48,8 @@ info = {"num_layers": 28, "num_kv_heads": 2, "head_dim": 128}
 payload = m.encode(st, k, v, torch.arange(300), 32.0, info)
 k2, v2 = m.decode(st, payload, 300, torch.arange(300), 32.0, info)
 print("unsandboxed native stash: payload", len(payload), "bytes, exact restore:", bool(torch.equal(k2, k) and torch.equal(v2, v)))
-for f in glob.glob("/dev/shm/kvjit_*") + glob.glob("/dev/shm/kvstore_*") + glob.glob("/tmp/kvjit_*"):
+for f in (glob.glob("/dev/shm/kvjit_*") + glob.glob("/dev/shm/kvstore_*") + glob.glob("/tmp/kvjit_*")
+          + glob.glob(os.path.expanduser("~/.kvjit_*")) + glob.glob("tmp/hardening/native_probe/kvjit_*")):
     os.remove(f)
 PY
 
